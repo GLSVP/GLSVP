@@ -7,13 +7,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const fondSonore = document.getElementById('fond-sonore');
 
     const pistesAudio = [
-        { fichier: "musiques/Visiteurs.mp3", nom: "Visiteurs" },
-        { fichier: "musiques/Les portes.mp3", nom: "Les portes" },
-        { fichier: "musiques/Broderie.mp3", nom: "Broderie" },
-        { fichier: "musiques/Menestrel.mp3", nom: "Menestrel" },
-        { fichier: "musiques/Le passage.mp3", nom: "Le passage" },
-        { fichier: "musiques/Emile.mp3", nom: "Emile" },
-        { fichier: "musiques/Interdits.mp3", nom: "Interdits" },
+        { fichier: "musiques_opt/Visiteurs.mp3", nom: "Visiteurs" },
+        { fichier: "musiques_opt/Les_portes.mp3", nom: "Les portes" },
+        { fichier: "musiques_opt/Broderie.mp3", nom: "Broderie" },
+        { fichier: "musiques_opt/Menestrel.mp3", nom: "Menestrel" },
+        { fichier: "musiques_opt/Le_passage.mp3", nom: "Le passage" },
+        { fichier: "musiques_opt/Emile.mp3", nom: "Emile" },
+        { fichier: "musiques_opt/Interdits.mp3", nom: "Interdits" },
     ];
 
     let fileDeLecture = [];
