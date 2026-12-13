@@ -10,9 +10,6 @@
   electricite: [
     ...Array.from({ length: 327 }, (_, i) => `images/diapo-(${i + 1}).jpg`),
   ],
-  electronique: [
-     ...Array.from({ length: 327 }, (_, i) => `images/diapo-(${i + 1}).jpg`),
-  ],
   informatique: [
       ...Array.from({ length: 327 }, (_, i) => `images/diapo-(${i + 1}).jpg`),
   ],
