@@ -35,4 +35,5 @@ const catalogueImages = {
     "images_webp/diapo-325.webp", "images_webp/diapo-326.webp", "images_webp/diapo-327.webp",
   ],
   flng: Array.from({ length: 6 }, (_, i) => `images_webp/diapo-${i + 328}.webp`),
+  geopolitique: Array.from({ length: 6 }, (_, i) => `images_webp/diapo-${i + 328}.webp`),
 };
