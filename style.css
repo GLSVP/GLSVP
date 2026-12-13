@@ -434,6 +434,14 @@ main img:hover {
     line-height: 1.4;
 }
 
+.geopolitics-date {
+    color: #fdba74;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
 .geopolitics-card p {
     margin: 0;
     line-height: 1.65;
