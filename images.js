@@ -28,6 +28,9 @@
   thermodynamique: [
     ...Array.from({ length: 327 }, (_, i) => `images_webp/diapo-${i + 1}.webp`),
   ],
+  electronique: [
+    ...Array.from({ length: 327 }, (_, i) => `images_webp/diapo-${i + 1}.webp`),
+  ],
   "floating liquified natural gas": [
     ...Array.from({ length: 6 }, (_, i) => `images_webp/diapo-${i + 328}.webp`),
   ]
