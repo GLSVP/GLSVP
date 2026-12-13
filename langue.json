@@ -114,7 +114,8 @@
     "geo_period_compter": "Août–décembre 2020 · Harlow, Royaume-Uni",
     "geo_period_academie": "Janvier 2021 · Saint-Laurent-du-Maroni",
     "geo_period_cegelec": "Juin–septembre 2021 · Kourou",
-    "geo_period_cea": "Avril–septembre 2022 · Saint-Paul-lez-Durance"
+    "geo_period_cea": "Avril–septembre 2022 · Saint-Paul-lez-Durance",
+    "geo_covid_position": "Durant l'ensemble de la période Covid-19 (2020–2022), ces missions critiques sur le terrain ont été assurées en conservant un statut de non-vacciné Covid-19, dans une position professionnelle raisonnée fondée sur une analyse scientifique et technique face aux protocoles et restrictions sanitaires alors en vigueur."
   },
   "en": {
     "title": "To infinity and beyond",
@@ -231,7 +232,8 @@
     "geo_period_compter": "August–December 2020 · Harlow, United Kingdom",
     "geo_period_academie": "January 2021 · Saint-Laurent-du-Maroni",
     "geo_period_cegelec": "June–September 2021 · Kourou",
-    "geo_period_cea": "April–September 2022 · Saint-Paul-lez-Durance"
+    "geo_period_cea": "April–September 2022 · Saint-Paul-lez-Durance",
+    "geo_covid_position": "Throughout the entire Covid-19 period (2020–2022), these critical field assignments were carried out while maintaining unvaccinated status against Covid-19, a considered professional position grounded in scientific and technical analysis in the face of the health protocols and restrictions then in force."
   },
   "pt": {
     "title": "Ao infinito e além",
@@ -348,7 +350,8 @@
     "geo_period_compter": "Agosto–dezembro de 2020 · Harlow, Reino Unido",
     "geo_period_academie": "Janeiro de 2021 · Saint-Laurent-du-Maroni",
     "geo_period_cegelec": "Junho–setembro de 2021 · Kourou",
-    "geo_period_cea": "Abril–setembro de 2022 · Saint-Paul-lez-Durance"
+    "geo_period_cea": "Abril–setembro de 2022 · Saint-Paul-lez-Durance",
+    "geo_covid_position": "Durante todo o período da Covid-19 (2020–2022), estas missões críticas no terreno foram realizadas mantendo o estatuto de não vacinado contra a Covid-19, numa posição profissional ponderada, fundamentada numa análise científica e técnica perante os protocolos e as restrições sanitárias então em vigor."
   },
   "de": {
     "title": "Bis zur Unendlichkeit und noch viel weiter",
@@ -465,7 +468,8 @@
     "geo_period_compter": "August–Dezember 2020 · Harlow, Vereinigtes Königreich",
     "geo_period_academie": "Januar 2021 · Saint-Laurent-du-Maroni",
     "geo_period_cegelec": "Juni–September 2021 · Kourou",
-    "geo_period_cea": "April–September 2022 · Saint-Paul-lez-Durance"
+    "geo_period_cea": "April–September 2022 · Saint-Paul-lez-Durance",
+    "geo_covid_position": "Während des gesamten Covid-19-Zeitraums (2020–2022) wurden diese kritischen Außeneinsätze unter Beibehaltung des Status als nicht gegen Covid-19 geimpft wahrgenommen – eine abgewogene berufliche Haltung, die angesichts der damals geltenden Gesundheitsprotokolle und -beschränkungen auf wissenschaftlicher und technischer Analyse beruhte."
   },
   "es": {
     "title": "Hasta el infinito y más allá",
@@ -582,7 +586,8 @@
     "geo_period_compter": "Agosto–diciembre de 2020 · Harlow, Reino Unido",
     "geo_period_academie": "Enero de 2021 · Saint-Laurent-du-Maroni",
     "geo_period_cegelec": "Junio–septiembre de 2021 · Kourou",
-    "geo_period_cea": "Abril–septiembre de 2022 · Saint-Paul-lez-Durance"
+    "geo_period_cea": "Abril–septiembre de 2022 · Saint-Paul-lez-Durance",
+    "geo_covid_position": "Durante todo el período de la Covid-19 (2020–2022), estas misiones críticas sobre el terreno se llevaron a cabo manteniendo la condición de no vacunado contra la Covid-19, desde una postura profesional razonada, basada en un análisis científico y técnico frente a los protocolos y restricciones sanitarias entonces vigentes."
   },
   "nl": {
     "title": "Naar het oneindige en daarbuiten",
@@ -699,6 +704,7 @@
     "geo_period_compter": "Augustus–december 2020 · Harlow, Verenigd Koninkrijk",
     "geo_period_academie": "Januari 2021 · Saint-Laurent-du-Maroni",
     "geo_period_cegelec": "Juni–september 2021 · Kourou",
-    "geo_period_cea": "April–september 2022 · Saint-Paul-lez-Durance"
+    "geo_period_cea": "April–september 2022 · Saint-Paul-lez-Durance",
+    "geo_covid_position": "Gedurende de gehele Covid-19-periode (2020–2022) werden deze kritieke werkzaamheden op locatie uitgevoerd met behoud van de status van niet gevaccineerd tegen Covid-19, vanuit een weloverwogen professionele positie op basis van een wetenschappelijke en technische analyse van de toen geldende gezondheidsprotocollen en -beperkingen."
   }
 }
