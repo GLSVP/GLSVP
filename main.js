@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================================================
     // On s'assure que le tableau "images" existe via votre fichier externe images.js
     // On récupère le nom de la page via l'attribut data-page du <body> (par défaut : 'accueil')
-    const pageActuelle = document.body.dataset.page || 'accueil';
+    const pageActuelle = document.body.dataset.page || 'index';
     const images = (typeof catalogueImages !== 'undefined' && catalogueImages[pageActuelle])
         ? catalogueImages[pageActuelle]
         : [];

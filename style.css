@@ -279,22 +279,34 @@ main img:hover {
    ========================================================================= */
 /* Conteneur pour aligner et espacer les boutons */
 .discipline-link {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     justify-content: center;
-    gap: 12px;
+    gap: 8px;
+    width: calc(100% - 32px);
+    max-width: 1280px;
+    box-sizing: border-box;
     margin: 20px auto;
 }
 
 /* Style individuel de chaque bouton */
 .btn-discipline {
-    display: inline-block;
-    padding: 10px 18px;
+    display: flex;
+    min-width: 0;
+    min-height: 60px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 10px;
     color: #ffffff !important;
     background-color: #141cb4;
     text-decoration: none;
     font-family: 'Segoe UI', sans-serif;
-    font-size: 14px;
+    font-size: clamp(0.72rem, 0.9vw, 0.88rem);
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 6px;
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
@@ -303,6 +315,74 @@ main img:hover {
 .btn-discipline:hover {
     background-color: #0d137a;
     transform: translateY(-2px);
+}
+
+.btn-discipline.active {
+    background-color: #f97316;
+    border-color: #fb923c;
+    color: #10162c !important;
+    font-weight: 700;
+}
+
+.experience-card {
+    padding: 1rem 1.5rem;
+    color: #ffffff;
+    text-align: left;
+}
+
+.experience-card section {
+    margin: 1.25rem 0;
+}
+
+.experience-card section h2 {
+    margin: 0 0 0.5rem;
+    padding-left: 0.75rem;
+    border-left: 3px solid #f97316;
+    color: #ffffff;
+    font-size: 1.15rem;
+}
+
+.experience-card section p {
+    margin: 0;
+    color: #ffffff;
+    line-height: 1.7;
+}
+
+@media (max-width: 1024px) {
+    .discipline-link {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .discipline-link {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: calc(100% - 24px);
+        gap: 6px;
+        margin: 14px auto;
+    }
+
+    .btn-discipline {
+        min-height: 56px;
+        padding: 8px;
+        font-size: 0.75rem;
+    }
+
+    .experience-card {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .discipline-link {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 520px;
+    }
+
+    .btn-discipline {
+        min-height: 46px;
+        font-size: 0.85rem;
+    }
 }
 
 .carte-discipline {
