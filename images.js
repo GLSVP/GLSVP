@@ -18,5 +18,4 @@ const catalogueImages = {
   "exp-vyncke": imagesDiaporama,
   "exp-weiss": imagesDiaporama,
   flng: imagesDiaporama,
-  geopolitique: imagesDiaporama,
 };
