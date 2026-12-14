@@ -188,17 +188,42 @@ document.addEventListener('DOMContentLoaded', () => {
         const response = await fetch('langue.json');
         if (!response.ok) throw new Error('Erreur de chargement du fichier de langues');
         translations = await response.json();
+
+        const savedEdits = getSavedTranslationEdits();
+        Object.keys(savedEdits).forEach(lang => {
+            if (!translations[lang] || !savedEdits[lang] || typeof savedEdits[lang] !== 'object') return;
+            Object.keys(savedEdits[lang]).forEach(key => {
+                if (Object.prototype.hasOwnProperty.call(translations[lang], key)
+                    && typeof savedEdits[lang][key] === 'string') {
+                    translations[lang][key] = savedEdits[lang][key];
+                }
+            });
+        });
+
         applyTranslations(currentLang);
+        window.dispatchEvent(new CustomEvent('glsvp-translations-loaded'));
     } catch (error) {
         console.error('Impossible de charger les traductions:', error);
     }
+    }
+
+    function getSavedTranslationEdits() {
+        const saved = localStorage.getItem('glsvp_translation_edits');
+        if (!saved) return {};
+        try {
+            const edits = JSON.parse(saved);
+            return edits && typeof edits === 'object' && !Array.isArray(edits) ? edits : {};
+        } catch (error) {
+            console.error('Impossible de lire les traductions modifiées:', error);
+            return {};
+        }
     }
 
     function applyTranslations(lang) {
     const elementsToTranslate = document.querySelectorAll('[data-translate]');
     elementsToTranslate.forEach(element => {
         const key = element.getAttribute('data-translate');
-        if (translations[lang] && translations[lang][key]) {
+        if (translations[lang] && Object.prototype.hasOwnProperty.call(translations[lang], key)) {
             element.textContent = translations[lang][key];
         }
     });
@@ -209,10 +234,30 @@ document.addEventListener('DOMContentLoaded', () => {
     currentLang = lang;
     localStorage.setItem('userLanguage', lang);
     applyTranslations(lang);
+    window.dispatchEvent(new CustomEvent('glsvp-language-changed', { detail: { lang } }));
+    };
+
+    window.glsvpTranslationManager = {
+        ready: null,
+        getTranslations: () => translations,
+        getCurrentLanguage: () => currentLang,
+        setTranslation: (lang, key, value) => {
+            if (!translations[lang]
+                || !Object.prototype.hasOwnProperty.call(translations[lang], key)
+                || typeof value !== 'string') {
+                throw new Error(`Clé de traduction inconnue ou valeur invalide : ${lang}.${key}`);
+            }
+
+            translations[lang][key] = value;
+            const edits = getSavedTranslationEdits();
+            if (!edits[lang] || typeof edits[lang] !== 'object') edits[lang] = {};
+            edits[lang][key] = value;
+            localStorage.setItem('glsvp_translation_edits', JSON.stringify(edits));
+        }
     };
 
     // Lancement initial des langues
-    loadTranslations();
+    window.glsvpTranslationManager.ready = loadTranslations();
 
     // Redirection mobile passerelle
     const lienPasserelle = document.querySelector(".lien-passerelle");
