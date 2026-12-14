@@ -1,4 +1,4 @@
-﻿{
+{
   "fr": {
     "title": "Vers l'infini et l'au-delà",
     "subtitle": "En attendant une reprise de mission nous nous amusons à faire une page internet avec l'IA",
@@ -12,7 +12,7 @@
     "share_desc": "Pour envoyer un fichier en toute sécurité, cliquez juste :",
     "share_btn": "📄 Déposer un fichier",
     "music_label": "      Bonjour, ...",
-    "btn_accueil": "Accueil",
+    "btn_accueil": "lieuccAAccueil",
     "btn_FLNG": "Floating Liquefied Natural Gas (FLNG)",
     "FLNG_title": "Floating Liquified Natural Gas",
     "FLNG_intro": "EN COURS",
@@ -37,7 +37,7 @@
     "exp-seelex_title": "Consultant – SEELEX | 02/2023–10/2026",
     "exp-seelex_context": "Contrat et lieu : Portage – Gréoux-les-Bains – France",
     "exp-seelex_missions": "Intervention au Maroc, en Guyane, à Nevers, en Alsace puis à Salon-de-Provence pour divers projets industriels.",
-    "exp-seelex_skills": "Sécurité VCA, électrique BT, nucléaire PR 1 CR.",
+    "exp-seelex_skills": "Sécurité VCA, électrique HT/BT",
     "exp-seelex_results": "Interventions au Maroc, en Guyane, à Nevers, en Alsace et à Salon-de-Provence.",
     "exp-cea_title": "Ingénieur recherche – CEA | 04/2022–09/2022",
     "exp-cea_context": "Contrat et lieu : CDD – Saint-Paul-lez-Durance – France",
@@ -47,12 +47,12 @@
     "exp-cegelec_title": "Cadre scientifique / Ingénieur mise en service – Cegelec Projet espace | 06/2021–09/2021",
     "exp-cegelec_context": "Contrat et lieu : CDD – Kourou – Guyane",
     "exp-cegelec_missions": "Support opérationnel pour la mise en service de réseaux Hélium et Azote sur le projet ELA 4, la nouvelle base de lancement spatial pour Ariane 6 au Centre Spatial Guyanais.",
-    "exp-cegelec_skills": "Sécurité VCA, électrique BT, nucléaire PR 1 CR.",
+    "exp-cegelec_skills": "Sécurité VCA, électrique HT/BT",
     "exp-cegelec_results": "Réseaux Hélium et Azote de la base ELA 4 pour Ariane 6.",
     "exp-academie-guyane_title": "Enseignant contractuel Physique/Chimie – Académie de Guyane | 01/2021",
     "exp-academie-guyane_context": "Contrat et lieu : CDD – Saint-Laurent-du-Maroni – France (Guyane)",
     "exp-academie-guyane_missions": "Support éducatif en physique et chimie pour des lycéens de première au Lycée Polyvalent Lumina Sophie.",
-    "exp-academie-guyane_skills": "Sécurité VCA, électrique BT, nucléaire PR 1 CR.",
+    "exp-academie-guyane_skills": "Sécurité VCA, électrique HT/BT",
     "exp-academie-guyane_results": "Soutien en physique-chimie aux éléves de premiére du Lycée Polyvalent Lumina Sophie.",
     "exp-compter_title": "Ingénieur / Technicien mise en service – Compte-R | 08/2020–12/2020",
     "exp-compter_context": "Contrat et lieu : CDI – Arlanc – France",
