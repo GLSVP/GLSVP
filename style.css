@@ -296,6 +296,34 @@ body[data-page^="exp-"] .top-floating-nav {
     margin-top: 0px;
 }
 
+body[data-page="index"] .top-floating-nav {
+    position: fixed;
+    top: 20px;
+    left: 130px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    z-index: 999999 !important;
+}
+
+body[data-page="index"] .top-floating-nav .cv-floating-box,
+body[data-page="index"] .top-floating-nav .contact-floating-box {
+    position: relative !important;
+    top: auto;
+    left: auto;
+    min-width: 0;
+}
+
+body[data-page="index"] .top-floating-nav .btn-cv {
+    margin-left: 0;
+}
+
+body[data-page="index"] .contact-floating-box .dropdown-content {
+    left: 0;
+    top: 100%;
+    margin-top: 0;
+}
+
 @media (max-width: 600px) {
     body[data-page^="exp-"] .top-floating-nav {
         display: flex;
@@ -332,6 +360,11 @@ body[data-page^="exp-"] .top-floating-nav {
     }
 
     body[data-page="index"] .cv-floating-box {
+        left: 12px;
+    }
+
+    body[data-page="index"] .top-floating-nav {
+        top: 10px;
         left: 12px;
     }
 
