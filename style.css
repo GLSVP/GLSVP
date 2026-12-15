@@ -1046,6 +1046,17 @@ body[data-page^="exp-"] .lien-passerelle {
         text-shadow: 0 0 10px #000000, 0 0 20px #000000;
     }
 
+    .periodic-header > h1 {
+        top: 22px !important;
+        left: 50%;
+        right: auto;
+        width: 45%;
+        max-width: 160px;
+        transform: translateX(-50%);
+        font-size: 0.95rem !important;
+        line-height: 1.2;
+    }
+
     /* Redimensionnement général pour le confort mobile */
     .chem-el { font-size: 0.95rem; }
     .chem-el span { font-size: 0.55rem; }
@@ -1129,6 +1140,14 @@ body[data-page^="exp-"] .lien-passerelle {
     flex-shrink: 0;
     }
 }
+
+@media (max-width: 599px) {
+    .element-tooltip {
+        width: min(320px, calc(100vw - 24px));
+        max-width: calc(100vw - 24px);
+    }
+}
+
 .hero-intro h2, .hero-intro p {
     color: #000000; /* Ou #1e293b pour un noir légèrement adouci */
 }

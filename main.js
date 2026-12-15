@@ -284,7 +284,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const bounds = element.getBoundingClientRect();
         const tooltipBounds = elementTooltip.getBoundingClientRect();
         const margin = 12;
-        const maxLeft = Math.max(margin, window.innerWidth - tooltipBounds.width - margin);
+        const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+        const maxLeft = Math.max(margin, viewportWidth - tooltipBounds.width - margin);
         const left = Math.min(
             Math.max(margin, bounds.left + bounds.width / 2 - tooltipBounds.width / 2),
             maxLeft
