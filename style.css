@@ -1011,4 +1011,6 @@ body[data-page^="exp-"] .lien-passerelle {
     flex-shrink: 0;
     }
 }
-
+.hero-intro h2, .hero-intro p {
+    color: #000000; /* Ou #1e293b pour un noir légèrement adouci */
+}
