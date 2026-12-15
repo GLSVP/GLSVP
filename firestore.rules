@@ -1,0 +1,24 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /questions/{questionId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll([
+          'page', 'name', 'message', 'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'page', 'name', 'message', 'createdAt'
+        ])
+        && request.resource.data.page is string
+        && request.resource.data.page.matches('exp-[a-z0-9-]+\\.html')
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 500
+        && request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+  }
+}

@@ -348,6 +348,113 @@ main img:hover {
     line-height: 1.7;
 }
 
+.questions-wall {
+    margin-top: 2rem;
+    padding: 1rem;
+    border-left: 3px solid #f97316;
+    background: rgba(10, 25, 110, 0.7);
+    color: #ffffff;
+}
+
+.questions-wall h2 {
+    margin: 0 0 1rem;
+    color: #ffffff;
+    font-size: 1.15rem;
+}
+
+.questions-list {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.question-entry {
+    padding: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.15);
+    color: #ffffff;
+}
+
+.question-entry header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    margin-bottom: 0.35rem;
+    padding: 0;
+    background: transparent;
+    color: #ffffff;
+    text-align: left;
+}
+
+.question-entry time {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.85rem;
+}
+
+.question-entry p {
+    margin: 0;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.questions-form {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.questions-form input,
+.questions-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.2);
+    color: #ffffff;
+    font: inherit;
+}
+
+.questions-form input::placeholder,
+.questions-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.questions-form textarea {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+.questions-form button {
+    justify-self: start;
+    padding: 0.6rem 1rem;
+    border: 1px solid #fb923c;
+    border-radius: 5px;
+    background: #f97316;
+    color: #10162c;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.questions-form button:hover {
+    background: #fb923c;
+}
+
+.questions-form button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.questions-status {
+    min-height: 1.4em;
+    margin: 0;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
 @media (max-width: 1024px) {
     .discipline-link {
         grid-template-columns: repeat(3, minmax(0, 1fr));
