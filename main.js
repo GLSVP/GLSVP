@@ -241,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ready: null,
         getTranslations: () => translations,
         getCurrentLanguage: () => currentLang,
+        getTranslation: key => translations[currentLang]?.[key] || null,
         setTranslation: (lang, key, value) => {
             if (!translations[lang]
                 || !Object.prototype.hasOwnProperty.call(translations[lang], key)
