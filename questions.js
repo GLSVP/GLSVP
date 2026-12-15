@@ -46,7 +46,7 @@ const fallbackTranslations = {
     questions_published: 'Votre question a été publiée.',
     questions_submitting: 'Publication en cours…',
     questions_submit: 'Publier la question',
-    questions_title: 'Questions ???',
+    questions_title: 'Questions / Commentaires :',
     questions_visitor: 'Visiteur'
 };
 const dateLocales = {
