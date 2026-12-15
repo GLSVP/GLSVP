@@ -18,13 +18,17 @@ header {
 }
 
 main {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 750px;
+    margin: 2rem auto;
+}
+
+main {
     position: relative !important;
     overflow: visible !important; /* Laisse dépasser les menus déroulants */
-    max-width: 750px;             
     width: 100% !important;        
-    margin: 2rem auto;
     padding: 2rem 1rem;
-    box-sizing: border-box;
     background: #141cb4;
     border-radius: 12px;          
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
@@ -350,8 +354,8 @@ main img:hover {
 
 .questions-wall {
     box-sizing: border-box;
-    width: 100%;
-    max-width: 750px;
+    width: calc(100% - 2rem);
+    max-width: calc(750px - 2rem);
     margin: 2rem auto;
     padding: 1rem 1.5rem;
     border-left: 3px solid #f97316;
