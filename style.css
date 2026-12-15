@@ -759,6 +759,64 @@ body[data-page="index"] .contact-floating-box .dropdown-content {
     overflow: hidden;
 }
 
+.periodic-hint {
+    margin: 0;
+    padding: 8px 16px 0;
+    color: rgba(255, 255, 255, 0.72);
+    background: #000000;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.element-tooltip {
+    position: fixed;
+    z-index: 9999;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: min(320px, calc(100vw - 24px));
+    padding: 14px 16px;
+    border: 1px solid #f59e0b;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    font-family: Arial, sans-serif;
+    line-height: 1.45;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.element-tooltip.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.element-tooltip-symbol {
+    flex: 0 0 auto;
+    color: #f59e0b;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.45rem;
+    font-weight: bold;
+}
+
+.element-tooltip-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.element-tooltip-name {
+    font-weight: 700;
+}
+
+.element-tooltip-description {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.9rem;
+}
+
 /* Style de base de chaque cellule d'élément */
 .chem-el {
     grid-column: var(--c);
@@ -772,7 +830,7 @@ body[data-page="index"] .contact-floating-box .dropdown-content {
     color: #ffffff;
     opacity: 0.75;
     transition: all 0.25s ease;
-    cursor: help;
+    cursor: pointer;
     user-select: none;
 }
 
@@ -929,15 +987,10 @@ body[data-page^="exp-"] .lien-passerelle {
     .periodic-header {
         /* Création d'une grille de 12 colonnes régulières */
         grid-template-columns: repeat(12, minmax(20px, 1fr));
-        grid-template-rows: repeat(3, 1fr); /* Périodes 1, 2 et 3 uniquement */
-        height: 230px;
+        grid-template-rows: repeat(4, 1fr);
+        height: 290px;
         gap: 14px 4px;
         padding: 60px 15px 15px 15px;
-    }
-
-    /* 1. Suppression de la quatrième ligne entière */
-    .periodic-header .chem-el[style*="--r: 4"] {
-        display: none !important;
     }
 
     /* ==========================================================================
@@ -951,10 +1004,10 @@ body[data-page^="exp-"] .lien-passerelle {
     /* ==========================================================================
        BLOC DROITE : 4 colonnes propulsées contre la bordure (Places 9 à 12)
        ========================================================================== */
-    .periodic-header .chem-el[style*="--c: 15"] { grid-column: 10; }   /* Azote (N, P) */
-    .periodic-header .chem-el[style*="--c: 16"] { grid-column: 11; }  /* Oxygène (O, S) */
-    .periodic-header .chem-el[style*="--c: 17"] { grid-column: 12; }  /* Halogènes (F, Cl) */
-    .periodic-header .chem-el[style*="--c: 18"] { grid-column: 13; }  /* Gaz nobles (He, Ne, Ar) */
+    .periodic-header .chem-el[style*="--c: 15"] { grid-column: 9; }   /* Azote (N, P) */
+    .periodic-header .chem-el[style*="--c: 16"] { grid-column: 10; }  /* Oxygène (O, S) */
+    .periodic-header .chem-el[style*="--c: 17"] { grid-column: 11; }  /* Halogènes (F, Cl) */
+    .periodic-header .chem-el[style*="--c: 18"] { grid-column: 12; }  /* Gaz nobles (He, Ne, Ar) */
 
     /* ==========================================================================
        ZONE CENTRALE : Parfaitement équilibrée (Places 5 à 8)

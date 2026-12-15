@@ -260,6 +260,103 @@ document.addEventListener('DOMContentLoaded', () => {
     // Lancement initial des langues
     window.glsvpTranslationManager.ready = loadTranslations();
 
+    // ======================================================================
+    // 4. TABLEAU PÉRIODIQUE INTERACTIF
+    // ======================================================================
+    const elementTooltip = document.getElementById('element-tooltip');
+    const chemicalElements = document.querySelectorAll('.periodic-header .chem-el');
+    let activeChemicalElement = null;
+    let tooltipPinned = false;
+
+    function updateElementTooltip(element) {
+        const symbol = element.textContent.trim().replace(/^\d+/, '');
+        const translation = window.glsvpTranslationManager.getTranslation(`element_${symbol}`);
+        const [name, ...descriptionParts] = (translation || '').split(' — ');
+        const description = descriptionParts.join(' — ');
+
+        elementTooltip.querySelector('.element-tooltip-symbol').textContent = symbol;
+        elementTooltip.querySelector('.element-tooltip-name').textContent = name || symbol;
+        elementTooltip.querySelector('.element-tooltip-description').textContent = description;
+        element.setAttribute('aria-label', [symbol, name, description].filter(Boolean).join(' — '));
+    }
+
+    function positionElementTooltip(element) {
+        const bounds = element.getBoundingClientRect();
+        const tooltipBounds = elementTooltip.getBoundingClientRect();
+        const margin = 12;
+        const left = Math.min(
+            Math.max(margin, bounds.left + bounds.width / 2 - tooltipBounds.width / 2),
+            window.innerWidth - tooltipBounds.width - margin
+        );
+        const top = bounds.top - tooltipBounds.height - margin >= margin
+            ? bounds.top - tooltipBounds.height - margin
+            : Math.min(bounds.bottom + margin, window.innerHeight - tooltipBounds.height - margin);
+
+        elementTooltip.style.left = `${left}px`;
+        elementTooltip.style.top = `${top}px`;
+    }
+
+    function showElementTooltip(element, pinned) {
+        activeChemicalElement = element;
+        tooltipPinned = pinned;
+        updateElementTooltip(element);
+        elementTooltip.classList.add('is-visible');
+        elementTooltip.setAttribute('aria-hidden', 'false');
+        positionElementTooltip(element);
+    }
+
+    function hideElementTooltip() {
+        activeChemicalElement = null;
+        tooltipPinned = false;
+        elementTooltip.classList.remove('is-visible');
+        elementTooltip.setAttribute('aria-hidden', 'true');
+    }
+
+    chemicalElements.forEach(element => {
+        element.tabIndex = 0;
+        element.setAttribute('role', 'button');
+        element.setAttribute('aria-describedby', 'element-tooltip');
+
+        element.addEventListener('pointerenter', event => {
+            if (event.pointerType === 'mouse') showElementTooltip(element, false);
+        });
+        element.addEventListener('pointerleave', event => {
+            if (event.pointerType === 'mouse' && !tooltipPinned
+                && document.activeElement !== element) {
+                hideElementTooltip();
+            }
+        });
+        element.addEventListener('focus', () => showElementTooltip(element, false));
+        element.addEventListener('blur', () => {
+            if (!tooltipPinned) hideElementTooltip();
+        });
+        element.addEventListener('click', () => showElementTooltip(element, true));
+    });
+
+    document.addEventListener('click', event => {
+        if (activeChemicalElement && !event.target.closest('.chem-el')) {
+            hideElementTooltip();
+        }
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && activeChemicalElement) hideElementTooltip();
+    });
+    window.addEventListener('resize', () => {
+        if (activeChemicalElement) positionElementTooltip(activeChemicalElement);
+    });
+    window.addEventListener('glsvp-language-changed', () => {
+        if (activeChemicalElement) {
+            updateElementTooltip(activeChemicalElement);
+            positionElementTooltip(activeChemicalElement);
+        }
+    });
+    window.addEventListener('glsvp-translations-loaded', () => {
+        if (activeChemicalElement) {
+            updateElementTooltip(activeChemicalElement);
+            positionElementTooltip(activeChemicalElement);
+        }
+    });
+
     // Redirection mobile passerelle
     const lienPasserelle = document.querySelector(".lien-passerelle");
 
