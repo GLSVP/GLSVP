@@ -91,6 +91,20 @@ main .dropdown:hover {
     z-index: 2;
 }
 
+body[data-page^="exp-"] .bug-container {
+    max-width: calc(750px - 2rem);
+    box-sizing: border-box;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+body[data-page^="exp-"] .bug-container::after {
+    inset: 0;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-left: 3px solid #f97316;
+    border-radius: inherit;
+}
+
 .slideshow-layer {
     position: absolute;
     top: 0;
@@ -251,6 +265,10 @@ main img:hover {
     z-index: 999999 !important; 
 }
 
+body[data-page^="exp-"] .top-floating-nav {
+    display: contents;
+}
+
 .btn-cv {
     font-family: 'Segoe UI', sans-serif;
     color: #ffffff !important;
@@ -276,6 +294,62 @@ main img:hover {
     left: 0;
     top: 100%;
     margin-top: 0px;
+}
+
+@media (max-width: 600px) {
+    body[data-page^="exp-"] .top-floating-nav {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 10px 12px;
+    }
+
+    body[data-page^="exp-"] .top-floating-nav .lang-floating-box,
+    body[data-page^="exp-"] .top-floating-nav .cv-floating-box {
+        position: relative !important;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        min-width: 0;
+    }
+
+    body[data-page^="exp-"] .top-floating-nav button.lang-link {
+        margin-right: 0;
+    }
+
+    body[data-page^="exp-"] .top-floating-nav .btn-cv {
+        margin-left: 0;
+    }
+
+    body[data-page="index"] .cv-floating-box,
+    body[data-page="index"] .lang-floating-box {
+        top: 10px;
+    }
+
+    body[data-page="index"] .cv-floating-box {
+        left: 12px;
+    }
+
+    body[data-page="index"] .btn-cv {
+        margin-left: 0;
+    }
+
+    body[data-page="index"] .lang-floating-box {
+        right: 12px;
+    }
+
+    body[data-page="index"] .lang-floating-box button.lang-link {
+        margin-right: 0;
+    }
+
+    body[data-page="index"] .periodic-header {
+        margin-top: 44px;
+    }
 }
 
 /* ==========================================================================
@@ -330,6 +404,8 @@ main img:hover {
 
 .experience-card {
     padding: 1rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     color: #ffffff;
     text-align: left;
 }
@@ -358,8 +434,10 @@ main img:hover {
     max-width: calc(750px - 2rem);
     margin: 2rem auto;
     padding: 1rem 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-left: 3px solid #f97316;
     border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     background: rgba(10, 25, 110, 0.7);
     color: #ffffff;
     text-align: left;
@@ -728,7 +806,40 @@ main img:hover {
 .lien-passerelle {
   display: flex;
   align-items: center;
-  flex-shrink: 0;
+}
+
+body[data-page^="exp-"] .video-centre {
+  box-sizing: border-box;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 100%;
+  max-width: 260px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 3px solid #f97316;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+body[data-page^="exp-"] .choix-musique {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 20px;
+}
+
+body[data-page^="exp-"] .groupe-audio-gauche {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  min-width: 0;
+}
+
+body[data-page^="exp-"] .lien-passerelle {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
 }
 
   /* Conserve ton zoom parfait pour couper les bandes noires */
@@ -828,6 +939,54 @@ main img:hover {
     padding: 5px;
     gap: 5px;
       }
+
+    body[data-page="index"] .choix-musique {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        box-sizing: border-box;
+        width: 100%;
+        padding: 5px 12px;
+        gap: 6px;
+    }
+
+    body[data-page="index"] .groupe-audio-gauche {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        min-width: 0;
+        margin-right: 0;
+        transform: none;
+    }
+
+    body[data-page="index"] #select-audio,
+    body[data-page="index"] #fond-sonore {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin-left: 0;
+    }
+
+    body[data-page="index"] .video-centre {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: center;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 260px;
+    }
+
+    body[data-page="index"] .lien-passerelle {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+    }
+
+    body[data-page^="exp-"] .choix-musique {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 5px;
+    }
 
     .groupe-audio-gauche {
     flex: 1;
