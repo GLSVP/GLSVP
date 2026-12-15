@@ -324,6 +324,24 @@ body[data-page="index"] .contact-floating-box .dropdown-content {
     margin-top: 0;
 }
 
+.contact-floating-box .dropdown-content a.contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff !important;
+}
+
+.contact-floating-box .dropdown-content a.contact-link:hover {
+    color: #fff !important;
+}
+
+.contact-link .contact-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+}
+
 @media (max-width: 600px) {
     body[data-page^="exp-"] .top-floating-nav {
         display: flex;
