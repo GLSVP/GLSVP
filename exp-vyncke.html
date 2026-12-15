@@ -102,6 +102,17 @@
             <section><h2 data-translate="exp_missions_label">Missions réalisées</h2><p data-translate="exp-vyncke_missions">Expérience terrain sur différentes étapes de projets de chaudières biomasse : montage, mise en service, réglages, maintenance et dépannage (erections, commissionings, tunings, maintenances, trouble-shootings).</p></section>
             <section><h2 data-translate="exp_skills_label">Habilitations</h2><p data-translate="exp-vyncke_skills">Sécurité VCA, électrique BT, nucléaire PR 1 CR.</p></section>
             <section><h2 data-translate="exp_results_label">Repères du CV</h2><p data-translate="exp-vyncke_results">Projets de chaudiéres biomasse : montage, mise en service, réglages, maintenance et dépannage.</p></section>
+            <section class="questions-wall" aria-labelledby="questions-title">
+                <h2 id="questions-title">Questions ???</h2>
+                <div id="questions-list" class="questions-list" aria-live="polite"></div>
+                <p id="questions-list-status" class="questions-status" role="status">Chargement des questions…</p>
+                <form id="questions-form" class="questions-form">
+                    <input type="text" name="name" maxlength="80" placeholder="Prénom / pseudo ou entreprise (facultatif)" aria-label="Prénom, pseudo ou entreprise (facultatif)">
+                    <textarea name="message" maxlength="500" required placeholder="Votre question (500 caractères maximum)" aria-label="Votre question" aria-describedby="questions-form-status"></textarea>
+                    <button type="submit">Publier la question</button>
+                    <p id="questions-form-status" class="questions-status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
         </article>
     </main>
 
@@ -155,6 +166,7 @@
     <script src="images.js"></script>
     <script src="main.js"></script>
     <script src="editor.js"></script>
+    <script type="module" src="questions.js"></script>
     <script>
         // Gestion propre de l'écouteur de traduction pour remplacer les anciens onclick
         document.querySelectorAll('[data-lang]').forEach(link => {
