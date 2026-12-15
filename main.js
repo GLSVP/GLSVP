@@ -284,13 +284,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const bounds = element.getBoundingClientRect();
         const tooltipBounds = elementTooltip.getBoundingClientRect();
         const margin = 12;
+        const maxLeft = Math.max(margin, window.innerWidth - tooltipBounds.width - margin);
         const left = Math.min(
             Math.max(margin, bounds.left + bounds.width / 2 - tooltipBounds.width / 2),
-            window.innerWidth - tooltipBounds.width - margin
+            maxLeft
         );
-        const top = bounds.top - tooltipBounds.height - margin >= margin
-            ? bounds.top - tooltipBounds.height - margin
-            : Math.min(bounds.bottom + margin, window.innerHeight - tooltipBounds.height - margin);
+        const maxTop = Math.max(margin, window.innerHeight - tooltipBounds.height - margin);
+        const aboveTop = bounds.top - tooltipBounds.height - margin;
+        const top = aboveTop >= margin
+            ? aboveTop
+            : Math.min(Math.max(margin, bounds.bottom + margin), maxTop);
 
         elementTooltip.style.left = `${left}px`;
         elementTooltip.style.top = `${top}px`;

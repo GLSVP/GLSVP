@@ -21,6 +21,7 @@
 </head>
 <body data-page="index">
 
+    <header class="periodic-header">
     <!-- Boîte flottante de gestion des langues (Haut Droite) -->
     <div class="dropdown lang-floating-box">
         <button class="lang-link">Langues</button>
@@ -81,10 +82,6 @@
         </div>
     </div>
 
-    <p class="periodic-hint" data-translate="periodic_hint">Survolez ou cliquez sur un élément chimique pour découvrir ce qui me définit</p>
-
-    <!-- En-tête Vidéo principal -->
-    <header class="periodic-header">
         <video autoplay="" loop="" muted="" playsinline="" class="bg-video">
             <source src="videos_opt/Flamme.mp4" type="video/mp4">
         </video>
@@ -139,6 +136,7 @@
     <div class="chem-el halogen" style="--c: 17; --r: 4;" title="Brome"><span>35</span>Br</div>
     <div class="chem-el noble" style="--c: 18; --r: 4;" title="Krypton"><span>36</span>Kr</div>
     
+        <p class="periodic-hint" data-translate="periodic_hint">Survolez les cases pour en savoir plus</p>
     </header>
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-symbol"></span>
