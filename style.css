@@ -444,6 +444,14 @@ main img:hover {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 
+@media (min-width: 681px) {
+    .discipline-link .nav-dropdown-menu {
+        top: auto;
+        bottom: 100%;
+        margin-bottom: 8px;
+    }
+}
+
 .nav-dropdown.is-open .nav-dropdown-menu {
     display: grid;
     gap: 4px;
