@@ -274,9 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const [name, ...descriptionParts] = (translation || '').split(' — ');
         const description = descriptionParts.join(' — ');
 
-        elementTooltip.querySelector('.element-tooltip-symbol').textContent = symbol;
         elementTooltip.querySelector('.element-tooltip-name').textContent = name || symbol;
-        elementTooltip.querySelector('.element-tooltip-description').textContent = description;
         element.setAttribute('aria-label', [symbol, name, description].filter(Boolean).join(' — '));
     }
 
