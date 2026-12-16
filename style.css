@@ -318,8 +318,8 @@ body[data-page="index"] .top-floating-nav {
 }
 
 body[data-page="index"] .lang-floating-box {
-    position: absolute !important;
-    top: 10px;
+    position: fixed !important;
+    top: 20px;
     right: 20px;
 }
 
@@ -349,7 +349,7 @@ body[data-page="index"] .top-floating-nav .btn-cv {
 }
 
 .contact-floating-box .dropdown-content a.contact-link:hover {
-    color: #fff !important;
+    color: #007bff !important;
 }
 
 .contact-link .contact-icon {
