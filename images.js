@@ -1,7 +1,12 @@
 // Catalogue complet des images utilisées par les diaporamas.
 const imagePathSegments = window.location.pathname.split('/').filter(Boolean);
-const imageBasePath = ['experiences', 'competences', 'formations', 'projets']
-  .some(directory => imagePathSegments.includes(directory)) ? '../' : '';
+const imageRootDirectoryIndex = imagePathSegments.findIndex(
+  segment => ['experiences', 'competences', 'formations', 'projets'].includes(segment),
+);
+const imageDirectoryDepth = imageRootDirectoryIndex === -1
+  ? 0
+  : imagePathSegments.length - imageRootDirectoryIndex - 1;
+const imageBasePath = '../'.repeat(imageDirectoryDepth);
 const imagesDiaporama = Array.from(
   { length: 333 },
   (_, i) => `${imageBasePath}images_webp/diapo-${i + 1}.webp`,

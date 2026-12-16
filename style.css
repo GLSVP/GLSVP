@@ -466,6 +466,66 @@ main img:hover {
     border-color: #fb923c;
 }
 
+.nav-experience-menu {
+    box-sizing: border-box;
+    width: min(420px, 92vw);
+    min-width: min(320px, 92vw);
+    max-width: 92vw;
+    max-height: 65vh;
+    overflow-y: auto;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.nav-period {
+    min-width: 0;
+}
+
+.nav-period-toggle {
+    display: flex;
+    width: 100%;
+    min-height: 42px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 5px;
+    background: #202b4a;
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.nav-period-toggle::after {
+    content: "▾";
+    margin-left: 12px;
+}
+
+.nav-period-toggle[aria-expanded="true"]::after {
+    content: "▴";
+}
+
+.nav-period-toggle:hover,
+.nav-period-toggle.active {
+    border-color: #fb923c;
+    background: #303e61;
+}
+
+.nav-period-list {
+    display: none;
+    gap: 4px;
+    padding: 5px 0 5px 12px;
+}
+
+.nav-period.is-open .nav-period-list {
+    display: grid;
+}
+
+.nav-period-list .btn-discipline {
+    width: 100%;
+    min-width: 0;
+}
+
 .experience-card {
     padding: 1rem 1.5rem;
     border-radius: 12px;
@@ -631,6 +691,12 @@ main img:hover {
         min-width: 0;
         max-width: none;
         margin-top: 4px;
+    }
+
+    .nav-dropdown-menu.nav-experience-menu {
+        width: 92vw;
+        min-width: min(320px, 92vw);
+        max-width: 92vw;
     }
 
     .experience-card {

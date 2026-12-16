@@ -1,7 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
     const pageDirectories = ['experiences', 'competences', 'formations', 'projets'];
     const pathSegments = window.location.pathname.split('/').filter(Boolean);
-    const basePath = pathSegments.some(segment => pageDirectories.includes(segment)) ? '../' : '';
+    const rootDirectoryIndex = pathSegments.findIndex(segment => pageDirectories.includes(segment));
+    const directoryDepth = rootDirectoryIndex === -1
+        ? 0
+        : pathSegments.length - rootDirectoryIndex - 1;
+    const basePath = '../'.repeat(directoryDepth);
 
     function renderMainNavigation() {
         const navigation = document.querySelector('nav.discipline-link');
@@ -12,18 +16,39 @@ document.addEventListener('DOMContentLoaded', () => {
                 key: 'btn_experiences',
                 label: 'Expériences',
                 directory: 'experiences',
-                pages: [
-                    ['exp-seelex.html', 'btn_exp_seelex', '02/2023–10/2026 | Consultant | SEELEX'],
-                    ['exp-cea.html', 'btn_exp_cea', '04/2022–09/2022 | Ingénieur recherche | CEA'],
-                    ['exp-cegelec.html', 'btn_exp_cegelec', '06/2021–09/2021 | Ingénieur mise en service | Cegelec'],
-                    ['exp-academie-guyane.html', 'btn_exp_academie_guyane', '01/2021 | Enseignant | Académie de Guyane'],
-                    ['exp-compter.html', 'btn_exp_compter', '08/2020–12/2020 | Mise en service | Compte-R'],
-                    ['exp-cnim.html', 'btn_exp_cnim', '01/2020–03/2020 | Mise en service | CNIM'],
-                    ['exp-tereos.html', 'btn_exp_tereos', '05/2019–09/2019 | Coordinateur de chantier | Tereos'],
-                    ['exp-john-cockerill.html', 'btn_exp_john_cockerill', '06/2018–09/2018 | SAV | John Cockerill'],
-                    ['exp-leroux-lotz.html', 'btn_exp_leroux_lotz', '07/2017–09/2017 | Supervision montage | Leroux et Lotz'],
-                    ['exp-vyncke.html', 'btn_exp_vyncke', '11/2013–06/2017 | Field Supervisor | Vyncke'],
-                    ['exp-weiss.html', 'btn_exp_weiss', '03/2013–08/2013 | Stage de fin d’étude | WEISS France']
+                periods: [
+                    {
+                        directory: '2022-2026',
+                        key: 'btn_exp_period_2022_2026',
+                        label: '2022 – 2026',
+                        pages: [
+                            ['exp-seelex.html', 'btn_exp_seelex', '02/2023–10/2026 | Consultant | SEELEX'],
+                            ['exp-cea.html', 'btn_exp_cea', '04/2022–09/2022 | Ingénieur recherche | CEA']
+                        ]
+                    },
+                    {
+                        directory: '2018-2021',
+                        key: 'btn_exp_period_2018_2021',
+                        label: '2018 – 2021',
+                        pages: [
+                            ['exp-cegelec.html', 'btn_exp_cegelec', '06/2021–09/2021 | Ingénieur mise en service | Cegelec'],
+                            ['exp-academie-guyane.html', 'btn_exp_academie_guyane', '01/2021 | Enseignant | Académie de Guyane'],
+                            ['exp-compter.html', 'btn_exp_compter', '08/2020–12/2020 | Mise en service | Compte-R'],
+                            ['exp-cnim.html', 'btn_exp_cnim', '01/2020–03/2020 | Mise en service | CNIM'],
+                            ['exp-tereos.html', 'btn_exp_tereos', '05/2019–09/2019 | Coordinateur de chantier | Tereos']
+                        ]
+                    },
+                    {
+                        directory: '2013-2018',
+                        key: 'btn_exp_period_2013_2018',
+                        label: '2013 – 2018',
+                        pages: [
+                            ['exp-john-cockerill.html', 'btn_exp_john_cockerill', '06/2018–09/2018 | SAV | John Cockerill'],
+                            ['exp-leroux-lotz.html', 'btn_exp_leroux_lotz', '07/2017–09/2017 | Supervision montage | Leroux et Lotz'],
+                            ['exp-vyncke.html', 'btn_exp_vyncke', '11/2013–06/2017 | Field Supervisor | Vyncke'],
+                            ['exp-weiss.html', 'btn_exp_weiss', '03/2013–08/2013 | Stage de fin d’étude | WEISS France']
+                        ]
+                    }
                 ]
             },
             {
@@ -89,9 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const menu = document.createElement('div');
             menu.className = 'nav-dropdown-menu';
 
-            group.pages.forEach(([filename, translationKey, label]) => {
+            const addPageLink = (filename, translationKey, label, parent) => {
                 const link = document.createElement('a');
-                link.href = `${basePath}${group.directory}/${filename}`;
+                const directory = parent
+                    ? `${group.directory}/${parent.directory}/`
+                    : `${group.directory}/`;
+                link.href = `${basePath}${directory}${filename}`;
                 link.className = 'btn-discipline';
                 link.dataset.translate = translationKey;
                 link.textContent = label;
@@ -99,9 +127,63 @@ document.addEventListener('DOMContentLoaded', () => {
                     link.classList.add('active');
                     link.setAttribute('aria-current', 'page');
                     toggle.classList.add('active');
+                    if (parent) {
+                        parent.element.classList.add('active', 'is-open');
+                        parent.button.classList.add('active');
+                        parent.button.setAttribute('aria-expanded', 'true');
+                        dropdown.classList.add('is-open');
+                        toggle.setAttribute('aria-expanded', 'true');
+                    }
                 }
-                menu.appendChild(link);
-            });
+                (parent ? parent.list : menu).appendChild(link);
+            };
+
+            if (group.periods) {
+                menu.classList.add('nav-experience-menu');
+                group.periods.forEach(period => {
+                    const periodContainer = document.createElement('section');
+                    periodContainer.className = 'nav-period';
+
+                    const periodButton = document.createElement('button');
+                    periodButton.type = 'button';
+                    periodButton.className = 'nav-period-toggle';
+                    periodButton.dataset.translate = period.key;
+                    periodButton.textContent = period.label;
+                    periodButton.setAttribute('aria-expanded', 'false');
+
+                    const periodList = document.createElement('div');
+                    periodList.className = 'nav-period-list';
+                    periodList.id = `nav-period-${period.directory}`;
+                    periodButton.setAttribute('aria-controls', periodList.id);
+                    const periodState = {
+                        directory: period.directory,
+                        element: periodContainer,
+                        button: periodButton,
+                        list: periodList
+                    };
+
+                    period.pages.forEach(([filename, translationKey, label]) => {
+                        addPageLink(filename, translationKey, label, periodState);
+                    });
+
+                    periodButton.addEventListener('click', () => {
+                        const shouldOpen = !periodContainer.classList.contains('is-open');
+                        menu.querySelectorAll('.nav-period').forEach(other => {
+                            other.classList.remove('is-open');
+                            other.querySelector('.nav-period-toggle').setAttribute('aria-expanded', 'false');
+                        });
+                        periodContainer.classList.toggle('is-open', shouldOpen);
+                        periodButton.setAttribute('aria-expanded', String(shouldOpen));
+                    });
+
+                    periodContainer.append(periodButton, periodList);
+                    menu.appendChild(periodContainer);
+                });
+            } else {
+                group.pages.forEach(([filename, translationKey, label]) => {
+                    addPageLink(filename, translationKey, label, null);
+                });
+            }
 
             dropdown.append(toggle, menu);
             navigation.appendChild(dropdown);
@@ -182,7 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { fichier: `${basePath}musiques_opt/Emile.mp3`, nom: "Emile" },
         { fichier: `${basePath}musiques_opt/Interdits.mp3`, nom: "Interdits" },
     ];
-    const identifiantAudio = fichier => fichier.replace(/^\.\.\//, '');
+    const identifiantAudio = fichier => fichier.replace(/^(\.\.\/)+/, '');
 
     let fileDeLecture = [];
     let indexActuelDansFile = 0;
