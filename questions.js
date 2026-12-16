@@ -20,7 +20,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const page = window.location.pathname.split('/').pop();
+const page = window.location.pathname.split('/').filter(Boolean).pop() || 'index.html';
 const questionCollection = collection(db, 'questions');
 const questionsQuery = query(questionCollection, where('page', '==', page));
 const list = document.querySelector('#questions-list');

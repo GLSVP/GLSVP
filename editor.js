@@ -194,7 +194,7 @@
         if (!panelOpen || !(event.target instanceof Element)) return;
         const link = event.target.closest('a[href]');
         if (!link || link.getAttribute('href').startsWith('#')) return;
-        const destination = new URL(link.href, window.location.href);
+        const destination = new URL(link.getAttribute('href'), window.location.href);
         if (destination.origin !== window.location.origin || !/\.html?$/i.test(destination.pathname)) return;
         destination.searchParams.set('edit', 'true');
         link.href = destination.href;

@@ -1,4 +1,171 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const pageDirectories = ['experiences', 'competences', 'formations', 'projets'];
+    const pathSegments = window.location.pathname.split('/').filter(Boolean);
+    const basePath = pathSegments.some(segment => pageDirectories.includes(segment)) ? '../' : '';
+
+    function renderMainNavigation() {
+        const navigation = document.querySelector('nav.discipline-link');
+        if (!navigation) return;
+
+        const groups = [
+            {
+                key: 'btn_experiences',
+                label: 'Expériences',
+                directory: 'experiences',
+                pages: [
+                    ['exp-seelex.html', 'btn_exp_seelex', '02/2023–10/2026 | Consultant | SEELEX'],
+                    ['exp-cea.html', 'btn_exp_cea', '04/2022–09/2022 | Ingénieur recherche | CEA'],
+                    ['exp-cegelec.html', 'btn_exp_cegelec', '06/2021–09/2021 | Ingénieur mise en service | Cegelec'],
+                    ['exp-academie-guyane.html', 'btn_exp_academie_guyane', '01/2021 | Enseignant | Académie de Guyane'],
+                    ['exp-compter.html', 'btn_exp_compter', '08/2020–12/2020 | Mise en service | Compte-R'],
+                    ['exp-cnim.html', 'btn_exp_cnim', '01/2020–03/2020 | Mise en service | CNIM'],
+                    ['exp-tereos.html', 'btn_exp_tereos', '05/2019–09/2019 | Coordinateur de chantier | Tereos'],
+                    ['exp-john-cockerill.html', 'btn_exp_john_cockerill', '06/2018–09/2018 | SAV | John Cockerill'],
+                    ['exp-leroux-lotz.html', 'btn_exp_leroux_lotz', '07/2017–09/2017 | Supervision montage | Leroux et Lotz'],
+                    ['exp-vyncke.html', 'btn_exp_vyncke', '11/2013–06/2017 | Field Supervisor | Vyncke'],
+                    ['exp-weiss.html', 'btn_exp_weiss', '03/2013–08/2013 | Stage de fin d’étude | WEISS France']
+                ]
+            },
+            {
+                key: 'btn_competences',
+                label: 'Compétences techniques',
+                directory: 'competences',
+                pages: [
+                    ['comp-automatisme.html', 'btn_comp_automatisme', 'Automatisme'],
+                    ['comp-process.html', 'btn_comp_process', 'Process industriel'],
+                    ['comp-qhse.html', 'btn_comp_qhse', 'QHSE']
+                ]
+            },
+            {
+                key: 'btn_formations',
+                label: 'Formations et diplômes',
+                directory: 'formations',
+                pages: [
+                    ['form-diplomes.html', 'btn_form_diplomes', 'Diplômes'],
+                    ['form-habilitations.html', 'btn_form_habilitations', 'Habilitations']
+                ]
+            },
+            {
+                key: 'btn_projets',
+                label: 'Projets et installations',
+                directory: 'projets',
+                pages: [
+                    ['proj-nucleaire-spatial.html', 'btn_proj_nucleaire_spatial', 'Nucléaire et spatial'],
+                    ['proj-energie-biomasse.html', 'btn_proj_energie_biomasse', 'Énergie et biomasse'],
+                    ['proj-industrie-metallurgie.html', 'btn_proj_industrie_metallurgie', 'Industrie et métallurgie']
+                ]
+            }
+        ];
+
+        navigation.replaceChildren();
+
+        const homeLink = document.createElement('a');
+        homeLink.href = `${basePath}index.html`;
+        homeLink.className = 'btn-discipline';
+        homeLink.dataset.translate = 'btn_accueil';
+        homeLink.textContent = 'Accueil';
+        const directoryIndex = window.location.pathname.endsWith('/')
+            && !pathSegments.some(segment => pageDirectories.includes(segment));
+        if (pathSegments.length === 0
+            || pathSegments[pathSegments.length - 1] === 'index.html'
+            || directoryIndex) {
+            homeLink.classList.add('active');
+            homeLink.setAttribute('aria-current', 'page');
+        }
+        navigation.appendChild(homeLink);
+
+        groups.forEach(group => {
+            const dropdown = document.createElement('div');
+            dropdown.className = 'nav-dropdown';
+
+            const toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'btn-discipline nav-dropdown-toggle';
+            toggle.dataset.translate = group.key;
+            toggle.textContent = group.label;
+            toggle.setAttribute('aria-haspopup', 'true');
+            toggle.setAttribute('aria-expanded', 'false');
+
+            const menu = document.createElement('div');
+            menu.className = 'nav-dropdown-menu';
+
+            group.pages.forEach(([filename, translationKey, label]) => {
+                const link = document.createElement('a');
+                link.href = `${basePath}${group.directory}/${filename}`;
+                link.className = 'btn-discipline';
+                link.dataset.translate = translationKey;
+                link.textContent = label;
+                if (new URL(link.href, window.location.href).pathname === window.location.pathname) {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                    toggle.classList.add('active');
+                }
+                menu.appendChild(link);
+            });
+
+            dropdown.append(toggle, menu);
+            navigation.appendChild(dropdown);
+
+            const setOpen = open => {
+                dropdown.classList.toggle('is-open', open);
+                toggle.setAttribute('aria-expanded', String(open));
+            };
+            toggle.addEventListener('click', event => {
+                if (event.detail > 0
+                    && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    return;
+                }
+                const shouldOpen = !dropdown.classList.contains('is-open');
+                navigation.querySelectorAll('.nav-dropdown').forEach(other => {
+                    other.classList.remove('is-open');
+                    other.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
+                });
+                setOpen(shouldOpen);
+            });
+            dropdown.addEventListener('pointerenter', event => {
+                if (event.pointerType === 'mouse'
+                    && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    navigation.querySelectorAll('.nav-dropdown').forEach(other => {
+                        if (other !== dropdown) {
+                            other.classList.remove('is-open');
+                            other.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                    setOpen(true);
+                }
+            });
+            dropdown.addEventListener('pointerleave', event => {
+                if (event.pointerType === 'mouse'
+                    && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+                    && !dropdown.contains(document.activeElement)) {
+                    setOpen(false);
+                }
+            });
+            dropdown.addEventListener('focusout', event => {
+                if (!dropdown.contains(event.relatedTarget)) setOpen(false);
+            });
+        });
+
+        document.addEventListener('click', event => {
+            if (!navigation.contains(event.target)) {
+                navigation.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+                    dropdown.classList.remove('is-open');
+                    dropdown.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
+                });
+            }
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                navigation.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+                    dropdown.classList.remove('is-open');
+                    dropdown.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
+                });
+            }
+        });
+    }
+
+    renderMainNavigation();
+
     // ==========================================================================
     // 1. CONFIGURATION & LOGIQUE AUDIO (MÉLANGE ALEATOIRE SANS REDONDANCE)
     // ==========================================================================
@@ -7,14 +174,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const fondSonore = document.getElementById('fond-sonore');
 
     const pistesAudio = [
-        { fichier: "musiques_opt/Visiteurs.mp3", nom: "Visiteurs" },
-        { fichier: "musiques_opt/Les_portes.mp3", nom: "Les portes" },
-        { fichier: "musiques_opt/Broderie.mp3", nom: "Broderie" },
-        { fichier: "musiques_opt/Menestrel.mp3", nom: "Menestrel" },
-        { fichier: "musiques_opt/Le_passage.mp3", nom: "Le passage" },
-        { fichier: "musiques_opt/Emile.mp3", nom: "Emile" },
-        { fichier: "musiques_opt/Interdits.mp3", nom: "Interdits" },
+        { fichier: `${basePath}musiques_opt/Visiteurs.mp3`, nom: "Visiteurs" },
+        { fichier: `${basePath}musiques_opt/Les_portes.mp3`, nom: "Les portes" },
+        { fichier: `${basePath}musiques_opt/Broderie.mp3`, nom: "Broderie" },
+        { fichier: `${basePath}musiques_opt/Menestrel.mp3`, nom: "Menestrel" },
+        { fichier: `${basePath}musiques_opt/Le_passage.mp3`, nom: "Le passage" },
+        { fichier: `${basePath}musiques_opt/Emile.mp3`, nom: "Emile" },
+        { fichier: `${basePath}musiques_opt/Interdits.mp3`, nom: "Interdits" },
     ];
+    const identifiantAudio = fichier => fichier.replace(/^\.\.\//, '');
 
     let fileDeLecture = [];
     let indexActuelDansFile = 0;
@@ -74,7 +242,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const tempsSauvegarde = parseFloat(sessionStorage.getItem('glsvp_audio_temps')) || 0;
         const etaitEnPause = sessionStorage.getItem('glsvp_audio_pause') === 'true';
 
-        const pisteReprise = pistesAudio.find(p => p.fichier === fichierSauvegarde);
+        const pisteReprise = pistesAudio.find(
+            piste => identifiantAudio(piste.fichier) === identifiantAudio(fichierSauvegarde || '')
+        );
 
         if (pisteReprise) {
             // Synchroniser l'index de la playlist avec la piste reprise
@@ -90,7 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Sauvegarde automatique juste avant de changer de page
         window.addEventListener('beforeunload', () => {
-            sessionStorage.setItem('glsvp_audio_fichier', selectAudio.value);
+            sessionStorage.setItem('glsvp_audio_fichier', identifiantAudio(selectAudio.value));
             sessionStorage.setItem('glsvp_audio_temps', fondSonore.currentTime);
             sessionStorage.setItem('glsvp_audio_pause', fondSonore.paused);
         });
@@ -185,7 +355,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function loadTranslations() {
     try {
-        const response = await fetch('langue.json');
+        const response = await fetch(`${basePath}langue.json`);
         if (!response.ok) throw new Error('Erreur de chargement du fichier de langues');
         translations = await response.json();
 

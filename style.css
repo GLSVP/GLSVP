@@ -373,20 +373,22 @@ main img:hover {
    ========================================================================= */
 /* Conteneur pour aligner et espacer les boutons */
 .discipline-link {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     width: calc(100% - 32px);
     max-width: 1280px;
     box-sizing: border-box;
     margin: 20px auto;
+    position: relative;
+    z-index: 1000;
 }
 
 /* Style individuel de chaque bouton */
 .btn-discipline {
     display: flex;
-    min-width: 0;
+    min-width: 140px;
     min-height: 60px;
     box-sizing: border-box;
     align-items: center;
@@ -416,6 +418,52 @@ main img:hover {
     border-color: #fb923c;
     color: #10162c !important;
     font-weight: 700;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown-toggle {
+    width: 100%;
+    cursor: pointer;
+}
+
+.nav-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    min-width: 280px;
+    max-width: min(360px, calc(100vw - 24px));
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: #10162c;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.nav-dropdown.is-open .nav-dropdown-menu {
+    display: grid;
+    gap: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .nav-dropdown:hover .nav-dropdown-menu {
+        display: grid;
+        gap: 4px;
+    }
+}
+
+.nav-dropdown-menu .btn-discipline {
+    min-height: 44px;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.nav-dropdown-menu .btn-discipline.active {
+    border-color: #fb923c;
 }
 
 .experience-card {
@@ -560,24 +608,29 @@ main img:hover {
     font-size: 0.9rem;
 }
 
-@media (max-width: 1024px) {
-    .discipline-link {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
 @media (max-width: 680px) {
     .discipline-link {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         width: calc(100% - 24px);
-        gap: 6px;
+        gap: 8px;
         margin: 14px auto;
     }
 
     .btn-discipline {
+        min-width: 0;
         min-height: 56px;
         padding: 8px;
         font-size: 0.75rem;
+    }
+
+    .nav-dropdown {
+        flex: 1 1 calc(50% - 8px);
+    }
+
+    .nav-dropdown-menu {
+        position: static;
+        min-width: 0;
+        max-width: none;
+        margin-top: 4px;
     }
 
     .experience-card {
@@ -591,13 +644,16 @@ main img:hover {
 
 @media (max-width: 420px) {
     .discipline-link {
-        grid-template-columns: minmax(0, 1fr);
         max-width: 520px;
     }
 
     .btn-discipline {
         min-height: 46px;
         font-size: 0.85rem;
+    }
+
+    .nav-dropdown {
+        flex-basis: calc(50% - 8px);
     }
 }
 
