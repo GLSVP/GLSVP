@@ -265,7 +265,7 @@ main img:hover {
     z-index: 999999 !important; 
 }
 
-body[data-page^="exp-"] .top-floating-nav {
+.top-floating-nav {
     display: contents;
 }
 
@@ -296,7 +296,7 @@ body[data-page^="exp-"] .top-floating-nav {
     margin-top: 0px;
 }
 
-body[data-page^="exp-"] .contact-floating-box {
+.contact-floating-box {
     position: fixed !important;
     top: 20px;
     left: 250px;
@@ -304,34 +304,6 @@ body[data-page^="exp-"] .contact-floating-box {
 }
 
 .contact-floating-box > .btn-cv {
-    margin-left: 0;
-}
-
-body[data-page="index"] .top-floating-nav {
-    position: absolute;
-    top: 10px;
-    left: 130px;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    z-index: 999999 !important;
-}
-
-body[data-page="index"] .lang-floating-box {
-    position: fixed !important;
-    top: 20px;
-    right: 20px;
-}
-
-body[data-page="index"] .top-floating-nav .cv-floating-box,
-body[data-page="index"] .top-floating-nav .contact-floating-box {
-    position: relative !important;
-    top: auto;
-    left: auto;
-    min-width: 0;
-}
-
-body[data-page="index"] .top-floating-nav .btn-cv {
     margin-left: 0;
 }
 
@@ -360,7 +332,7 @@ body[data-page="index"] .top-floating-nav .btn-cv {
 }
 
 @media (max-width: 600px) {
-    body[data-page^="exp-"] .top-floating-nav {
+    .top-floating-nav {
         display: flex;
         flex-direction: row-reverse;
         justify-content: space-between;
@@ -372,9 +344,9 @@ body[data-page="index"] .top-floating-nav .btn-cv {
         flex-wrap: wrap;
     }
 
-    body[data-page^="exp-"] .top-floating-nav .lang-floating-box,
-    body[data-page^="exp-"] .top-floating-nav .cv-floating-box,
-    body[data-page^="exp-"] .top-floating-nav .contact-floating-box {
+    .top-floating-nav .lang-floating-box,
+    .top-floating-nav .cv-floating-box,
+    .top-floating-nav .contact-floating-box {
         position: relative !important;
         top: auto;
         right: auto;
@@ -383,38 +355,12 @@ body[data-page="index"] .top-floating-nav .btn-cv {
         min-width: 0;
     }
 
-    body[data-page^="exp-"] .top-floating-nav button.lang-link {
+    .top-floating-nav button.lang-link {
         margin-right: 0;
     }
 
-    body[data-page^="exp-"] .top-floating-nav .btn-cv {
+    .top-floating-nav .btn-cv {
         margin-left: 0;
-    }
-
-    body[data-page="index"] .cv-floating-box,
-    body[data-page="index"] .lang-floating-box {
-        top: 10px;
-    }
-
-    body[data-page="index"] .cv-floating-box {
-        left: 12px;
-    }
-
-    body[data-page="index"] .top-floating-nav {
-        top: 10px;
-        left: 12px;
-    }
-
-    body[data-page="index"] .btn-cv {
-        margin-left: 0;
-    }
-
-    body[data-page="index"] .lang-floating-box {
-        right: 12px;
-    }
-
-    body[data-page="index"] .lang-floating-box button.lang-link {
-        margin-right: 0;
     }
 
     body[data-page="index"] .periodic-header {
