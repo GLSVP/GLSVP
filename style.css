@@ -91,13 +91,19 @@ main .dropdown:hover {
     z-index: 2;
 }
 
-body[data-page^="exp-"] .bug-container {
+body[data-page^="exp-"] .bug-container,
+body[data-page^="comp-"] .bug-container,
+body[data-page^="form-"] .bug-container,
+body[data-page^="proj-"] .bug-container {
     max-width: calc(750px - 2rem);
     box-sizing: border-box;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-body[data-page^="exp-"] .bug-container::after {
+body[data-page^="exp-"] .bug-container::after,
+body[data-page^="comp-"] .bug-container::after,
+body[data-page^="form-"] .bug-container::after,
+body[data-page^="proj-"] .bug-container::after {
     inset: 0;
     box-sizing: border-box;
     border: 1px solid rgba(255, 255, 255, 0.18);
@@ -1012,7 +1018,10 @@ main img:hover {
   align-items: center;
 }
 
-body[data-page^="exp-"] .video-centre {
+body[data-page^="exp-"] .video-centre,
+body[data-page^="comp-"] .video-centre,
+body[data-page^="form-"] .video-centre,
+body[data-page^="proj-"] .video-centre {
   box-sizing: border-box;
   grid-column: 2;
   grid-row: 1;
@@ -1025,7 +1034,10 @@ body[data-page^="exp-"] .video-centre {
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-body[data-page^="exp-"] .choix-musique {
+body[data-page^="exp-"] .choix-musique,
+body[data-page^="comp-"] .choix-musique,
+body[data-page^="form-"] .choix-musique,
+body[data-page^="proj-"] .choix-musique {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   box-sizing: border-box;
@@ -1033,14 +1045,20 @@ body[data-page^="exp-"] .choix-musique {
   padding: 8px 20px;
 }
 
-body[data-page^="exp-"] .groupe-audio-gauche {
+body[data-page^="exp-"] .groupe-audio-gauche,
+body[data-page^="comp-"] .groupe-audio-gauche,
+body[data-page^="form-"] .groupe-audio-gauche,
+body[data-page^="proj-"] .groupe-audio-gauche {
   grid-column: 1;
   grid-row: 1;
   justify-self: start;
   min-width: 0;
 }
 
-body[data-page^="exp-"] .lien-passerelle {
+body[data-page^="exp-"] .lien-passerelle,
+body[data-page^="comp-"] .lien-passerelle,
+body[data-page^="form-"] .lien-passerelle,
+body[data-page^="proj-"] .lien-passerelle {
   grid-column: 3;
   grid-row: 1;
   justify-self: end;
@@ -1185,7 +1203,10 @@ body[data-page^="exp-"] .lien-passerelle {
         justify-self: end;
     }
 
-    body[data-page^="exp-"] .choix-musique {
+    body[data-page^="exp-"] .choix-musique,
+    body[data-page^="comp-"] .choix-musique,
+    body[data-page^="form-"] .choix-musique,
+    body[data-page^="proj-"] .choix-musique {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         padding: 5px;
