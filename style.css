@@ -296,6 +296,17 @@ body[data-page^="exp-"] .top-floating-nav {
     margin-top: 0px;
 }
 
+body[data-page^="exp-"] .contact-floating-box {
+    position: fixed !important;
+    top: 20px;
+    left: 250px;
+    z-index: 999999 !important;
+}
+
+.contact-floating-box > .btn-cv {
+    margin-left: 0;
+}
+
 body[data-page="index"] .top-floating-nav {
     position: absolute;
     top: 10px;
@@ -324,7 +335,7 @@ body[data-page="index"] .top-floating-nav .btn-cv {
     margin-left: 0;
 }
 
-body[data-page="index"] .contact-floating-box .dropdown-content {
+.contact-floating-box .dropdown-content {
     left: 0;
     top: 100%;
     margin-top: 0;
@@ -358,10 +369,12 @@ body[data-page="index"] .contact-floating-box .dropdown-content {
         box-sizing: border-box;
         width: 100%;
         padding: 10px 12px;
+        flex-wrap: wrap;
     }
 
     body[data-page^="exp-"] .top-floating-nav .lang-floating-box,
-    body[data-page^="exp-"] .top-floating-nav .cv-floating-box {
+    body[data-page^="exp-"] .top-floating-nav .cv-floating-box,
+    body[data-page^="exp-"] .top-floating-nav .contact-floating-box {
         position: relative !important;
         top: auto;
         right: auto;
