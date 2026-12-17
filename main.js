@@ -82,112 +82,136 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         ];
 
-        navigation.replaceChildren();
+        if (navigation.children.length === 0) {
+            const homeLink = document.createElement('a');
+            homeLink.href = `${basePath}index.html`;
+            homeLink.className = 'btn-discipline';
+            homeLink.dataset.translate = 'btn_accueil';
+            homeLink.textContent = 'Accueil';
+            navigation.appendChild(homeLink);
 
-        const homeLink = document.createElement('a');
-        homeLink.href = `${basePath}index.html`;
-        homeLink.className = 'btn-discipline';
-        homeLink.dataset.translate = 'btn_accueil';
-        homeLink.textContent = 'Accueil';
+            groups.forEach(group => {
+                const dropdown = document.createElement('div');
+                dropdown.className = 'nav-dropdown';
+
+                const toggle = document.createElement('button');
+                toggle.type = 'button';
+                toggle.className = 'btn-discipline nav-dropdown-toggle';
+                toggle.dataset.translate = group.key;
+                toggle.textContent = group.label;
+                toggle.setAttribute('aria-haspopup', 'true');
+                toggle.setAttribute('aria-expanded', 'false');
+
+                const menu = document.createElement('div');
+                menu.className = 'nav-dropdown-menu';
+
+                const addPageLink = (filename, translationKey, label, parent) => {
+                    const link = document.createElement('a');
+                    const directory = parent
+                        ? `${group.directory}/${parent.directory}/`
+                        : `${group.directory}/`;
+                    link.href = `${basePath}${directory}${filename}`;
+                    link.className = 'btn-discipline';
+                    link.dataset.translate = translationKey;
+                    link.textContent = label;
+                    (parent ? parent.list : menu).appendChild(link);
+                };
+
+                if (group.periods) {
+                    menu.classList.add('nav-experience-menu');
+                    group.periods.forEach(period => {
+                        const periodContainer = document.createElement('section');
+                        periodContainer.className = 'nav-period';
+
+                        const periodButton = document.createElement('button');
+                        periodButton.type = 'button';
+                        periodButton.className = 'nav-period-toggle';
+                        periodButton.dataset.translate = period.key;
+                        periodButton.textContent = period.label;
+                        periodButton.setAttribute('aria-expanded', 'false');
+
+                        const periodList = document.createElement('div');
+                        periodList.className = 'nav-period-list';
+                        periodList.id = `nav-period-${period.directory}`;
+                        periodButton.setAttribute('aria-controls', periodList.id);
+
+                        period.pages.forEach(([filename, translationKey, label]) => {
+                            addPageLink(filename, translationKey, label, {
+                                directory: period.directory,
+                                list: periodList
+                            });
+                        });
+
+                        periodContainer.append(periodButton, periodList);
+                        menu.appendChild(periodContainer);
+                    });
+                } else {
+                    group.pages.forEach(([filename, translationKey, label]) => {
+                        addPageLink(filename, translationKey, label, null);
+                    });
+                }
+
+                dropdown.append(toggle, menu);
+                navigation.appendChild(dropdown);
+            });
+        }
+
+        navigation.querySelectorAll('.active').forEach(element => element.classList.remove('active'));
+        navigation.querySelectorAll('[aria-current="page"]').forEach(
+            element => element.removeAttribute('aria-current')
+        );
+        navigation.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+            dropdown.classList.remove('is-open');
+            dropdown.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
+        });
+        navigation.querySelectorAll('.nav-period').forEach(period => {
+            period.classList.remove('active', 'is-open');
+            period.querySelector('.nav-period-toggle').setAttribute('aria-expanded', 'false');
+        });
+
         const directoryIndex = window.location.pathname.endsWith('/')
             && !pathSegments.some(segment => pageDirectories.includes(segment));
-        if (pathSegments.length === 0
-            || pathSegments[pathSegments.length - 1] === 'index.html'
-            || directoryIndex) {
-            homeLink.classList.add('active');
-            homeLink.setAttribute('aria-current', 'page');
-        }
-        navigation.appendChild(homeLink);
+        const currentLinks = navigation.querySelectorAll('a[href]');
+        currentLinks.forEach(link => {
+            const linkPath = new URL(link.href, window.location.href).pathname;
+            const isCurrentHome = link.dataset.translate === 'btn_accueil'
+                && (pathSegments.length === 0
+                    || pathSegments[pathSegments.length - 1] === 'index.html'
+                    || directoryIndex);
+            if (linkPath !== window.location.pathname && !isCurrentHome) return;
 
-        groups.forEach(group => {
-            const dropdown = document.createElement('div');
-            dropdown.className = 'nav-dropdown';
+            link.classList.add('active');
+            link.setAttribute('aria-current', 'page');
+            const dropdown = link.closest('.nav-dropdown');
+            if (!dropdown) return;
 
-            const toggle = document.createElement('button');
-            toggle.type = 'button';
-            toggle.className = 'btn-discipline nav-dropdown-toggle';
-            toggle.dataset.translate = group.key;
-            toggle.textContent = group.label;
-            toggle.setAttribute('aria-haspopup', 'true');
-            toggle.setAttribute('aria-expanded', 'false');
-
-            const menu = document.createElement('div');
-            menu.className = 'nav-dropdown-menu';
-
-            const addPageLink = (filename, translationKey, label, parent) => {
-                const link = document.createElement('a');
-                const directory = parent
-                    ? `${group.directory}/${parent.directory}/`
-                    : `${group.directory}/`;
-                link.href = `${basePath}${directory}${filename}`;
-                link.className = 'btn-discipline';
-                link.dataset.translate = translationKey;
-                link.textContent = label;
-                if (new URL(link.href, window.location.href).pathname === window.location.pathname) {
-                    link.classList.add('active');
-                    link.setAttribute('aria-current', 'page');
-                    toggle.classList.add('active');
-                    if (parent) {
-                        parent.element.classList.add('active', 'is-open');
-                        parent.button.classList.add('active');
-                        parent.button.setAttribute('aria-expanded', 'true');
-                        dropdown.classList.add('is-open');
-                        toggle.setAttribute('aria-expanded', 'true');
-                    }
-                }
-                (parent ? parent.list : menu).appendChild(link);
-            };
-
-            if (group.periods) {
-                menu.classList.add('nav-experience-menu');
-                group.periods.forEach(period => {
-                    const periodContainer = document.createElement('section');
-                    periodContainer.className = 'nav-period';
-
-                    const periodButton = document.createElement('button');
-                    periodButton.type = 'button';
-                    periodButton.className = 'nav-period-toggle';
-                    periodButton.dataset.translate = period.key;
-                    periodButton.textContent = period.label;
-                    periodButton.setAttribute('aria-expanded', 'false');
-
-                    const periodList = document.createElement('div');
-                    periodList.className = 'nav-period-list';
-                    periodList.id = `nav-period-${period.directory}`;
-                    periodButton.setAttribute('aria-controls', periodList.id);
-                    const periodState = {
-                        directory: period.directory,
-                        element: periodContainer,
-                        button: periodButton,
-                        list: periodList
-                    };
-
-                    period.pages.forEach(([filename, translationKey, label]) => {
-                        addPageLink(filename, translationKey, label, periodState);
-                    });
-
-                    periodButton.addEventListener('click', () => {
-                        const shouldOpen = !periodContainer.classList.contains('is-open');
-                        menu.querySelectorAll('.nav-period').forEach(other => {
-                            other.classList.remove('is-open');
-                            other.querySelector('.nav-period-toggle').setAttribute('aria-expanded', 'false');
-                        });
-                        periodContainer.classList.toggle('is-open', shouldOpen);
-                        periodButton.setAttribute('aria-expanded', String(shouldOpen));
-                    });
-
-                    periodContainer.append(periodButton, periodList);
-                    menu.appendChild(periodContainer);
-                });
-            } else {
-                group.pages.forEach(([filename, translationKey, label]) => {
-                    addPageLink(filename, translationKey, label, null);
-                });
+            dropdown.querySelector('.nav-dropdown-toggle').classList.add('active');
+            const period = link.closest('.nav-period');
+            if (period) {
+                period.classList.add('active', 'is-open');
+                period.querySelector('.nav-period-toggle').classList.add('active');
+                period.querySelector('.nav-period-toggle').setAttribute('aria-expanded', 'true');
             }
+            dropdown.classList.add('is-open');
+            dropdown.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'true');
+        });
 
-            dropdown.append(toggle, menu);
-            navigation.appendChild(dropdown);
+        navigation.querySelectorAll('.nav-period-toggle').forEach(periodButton => {
+            periodButton.addEventListener('click', () => {
+                const period = periodButton.closest('.nav-period');
+                const menu = period.closest('.nav-dropdown-menu');
+                const shouldOpen = !period.classList.contains('is-open');
+                menu.querySelectorAll('.nav-period').forEach(other => {
+                    other.classList.remove('is-open');
+                    other.querySelector('.nav-period-toggle').setAttribute('aria-expanded', 'false');
+                });
+                period.classList.toggle('is-open', shouldOpen);
+                periodButton.setAttribute('aria-expanded', String(shouldOpen));
+            });
+        });
 
+        navigation.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+            const toggle = dropdown.querySelector('.nav-dropdown-toggle');
             const setOpen = open => {
                 dropdown.classList.toggle('is-open', open);
                 toggle.setAttribute('aria-expanded', String(open));
