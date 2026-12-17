@@ -142,12 +142,20 @@
         downloadButton.textContent = 'Télécharger les traductions (JSON)';
         downloadButton.addEventListener('click', downloadTranslations);
 
+        const resetButton = document.createElement('button');
+        resetButton.type = 'button';
+        resetButton.textContent = 'Réinitialiser (JSON)';
+        resetButton.addEventListener('click', () => {
+            localStorage.removeItem('glsvp_translation_edits');
+            window.location.reload();
+        });
+
         status = document.createElement('span');
         status.id = 'glsvp-editor-status';
         status.setAttribute('role', 'status');
         status.setAttribute('aria-live', 'polite');
 
-        toolbar.append(languageLabel, languageSelect, editButton, downloadButton, status);
+        toolbar.append(languageLabel, languageSelect, editButton, downloadButton, resetButton, status);
         document.body.appendChild(toolbar);
 
         languageSelect.addEventListener('change', () => {

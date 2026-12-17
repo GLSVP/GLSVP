@@ -175,7 +175,7 @@ main img:hover {
     z-index: 1;
 }
 
-.periodic-header h1 {
+.periodic-header .header-slogan {
     position: absolute;
     top: 40px;
     left: 0;
@@ -185,6 +185,7 @@ main img:hover {
     padding: 0 15px;
     text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
     opacity: 0.1;
+    margin: 0;
 }
 
 /* ==========================================================================
@@ -903,7 +904,7 @@ main img:hover {
 }
 
 .periodic-header .bg-video,
-.periodic-header > h1 {
+.periodic-header > .header-slogan {
     pointer-events: none;
 }
 
@@ -1138,7 +1139,7 @@ body[data-page^="proj-"] .lien-passerelle {
         text-shadow: 0 0 10px #000000, 0 0 20px #000000;
     }
 
-    .periodic-header > h1 {
+    .periodic-header > .header-slogan {
         top: 22px !important;
         left: 50%;
         right: auto;
@@ -1242,6 +1243,11 @@ body[data-page^="proj-"] .lien-passerelle {
     }
 }
 
-.hero-intro h2, .hero-intro p {
+.hero-intro h1, .hero-intro h2, .hero-intro p {
     color: #000000; /* Ou #1e293b pour un noir légèrement adouci */
+}
+
+.hero-intro h1 {
+    font-size: 1.5em;
+    margin-block: 0.83em;
 }

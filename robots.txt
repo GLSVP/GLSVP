@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://glsvp.github.io/GLSVP/sitemap.xml
