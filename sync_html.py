@@ -136,6 +136,7 @@ def build_header(base: str) -> str:
 def build_nav(base: str) -> str:
     return f"""    <nav class="discipline-link" aria-label="Navigation principale">
         <a href="{base}index.html" class="btn-discipline" data-translate="btn_accueil">Accueil</a>
+
         <div class="nav-dropdown">
             <button type="button" class="btn-discipline nav-dropdown-toggle" data-translate="btn_experiences" aria-haspopup="true" aria-expanded="false">Expériences</button>
             <div class="nav-dropdown-menu nav-experience-menu">
@@ -167,6 +168,7 @@ def build_nav(base: str) -> str:
                 </section>
             </div>
         </div>
+
         <div class="nav-dropdown">
             <button type="button" class="btn-discipline nav-dropdown-toggle" data-translate="btn_competences" aria-haspopup="true" aria-expanded="false">Compétences techniques</button>
             <div class="nav-dropdown-menu">
@@ -174,6 +176,8 @@ def build_nav(base: str) -> str:
                 <a href="{base}competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="{base}competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
             </div>
+        </div>
+
         <div class="nav-dropdown">
             <button type="button" class="btn-discipline nav-dropdown-toggle" data-translate="btn_formations" aria-haspopup="true" aria-expanded="false">Formations et diplômes</button>
             <div class="nav-dropdown-menu">
@@ -181,6 +185,7 @@ def build_nav(base: str) -> str:
                 <a href="{base}formations/form-habilitations.html" class="btn-discipline" data-translate="btn_form_habilitations">Habilitations</a>
             </div>
         </div>
+
         <div class="nav-dropdown">
             <button type="button" class="btn-discipline nav-dropdown-toggle" data-translate="btn_projets" aria-haspopup="true" aria-expanded="false">Projets et installations</button>
             <div class="nav-dropdown-menu">
