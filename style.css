@@ -18,22 +18,18 @@ header {
 }
 
 main {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 750px;
-    margin: 2rem auto;
-}
-
-main {
     position: relative !important;
     overflow: visible !important; /* Laisse dépasser les menus déroulants */
-    width: 100% !important;        
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 750px;
+    margin: 2rem auto;
     padding: 2rem 1rem;
     background: #141cb4;
-    border-radius: 12px;          
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     text-align: center;
-    color:#141cb4;
+    color: #141cb4;
 }
 
 /* Éléments de premier plan à l'intérieur du main */
@@ -55,10 +51,10 @@ main .dropdown:hover {
     background-repeat: no-repeat;
     background-position: center center;
     background-size: contain;
-    background-color: #03152a; 
-    width: 100% !important;        
-    max-width: 750px;            
-    height: 60vh;                 
+    background-color: #03152a;
+    width: 100% !important;
+    max-width: 750px;
+    height: 60vh;
     border-radius: 12px;
     overflow: hidden;
     margin: 0 auto 40px auto !important;
@@ -87,7 +83,7 @@ main .dropdown:hover {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(255, 255, 255, 0.6); 
+    background: rgba(255, 255, 255, 0.6);
     z-index: 2;
 }
 
@@ -97,7 +93,7 @@ body[data-page^="form-"] .bug-container,
 body[data-page^="proj-"] .bug-container {
     max-width: calc(750px - 2rem);
     box-sizing: border-box;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 body[data-page^="exp-"] .bug-container::after,
@@ -130,13 +126,13 @@ body[data-page^="proj-"] .bug-container::after {
 
 /* Style de l'image d'illustration au centre */
 main img {
-    border-radius: 8px; 
-    display: block;             
-    margin: 0 auto;   
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     width: 100%;
-    max-width: 450px; /* Correction de l'espace */          
-    height: auto;               
+    max-width: 450px;
+    height: auto;
     opacity: 0.1;
     transition: opacity 0.2s;
 }
@@ -146,35 +142,8 @@ main img:hover {
 }
 
 /* ==========================================================================
-   HEADER VIDÉO ANIMÉS
+   HEADER VIDÉO ANIMÉ
    ========================================================================== */
-.video-header {
-    position: relative;
-    width: 100%;
-    height: 250px; 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    color: #ffffff;
-    text-align: center;
-    box-sizing: border-box;
-    padding: 20px;
-    background-color: #000000; 
-}
-
-.video-header .bg-video {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 100%;
-    height: 100%;
-    transform: translate(-50%, -50%); 
-    object-fit: cover; 
-    z-index: 1;
-}
-
 .periodic-header .header-slogan {
     position: absolute;
     top: 40px;
@@ -193,7 +162,7 @@ main img:hover {
    ========================================================================== */
 .dropdown {
     position: relative;
-    display: inline-block; 
+    display: inline-block;
 }
 
 .dropdown-content {
@@ -201,8 +170,8 @@ main img:hover {
     position: absolute;
     background-color: #000;
     min-width: 180px;
-    box-shadow: 0px 8px 16px rgba(0,0,0,0.15);
-    z-index: 999999 !important; 
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.15);
+    z-index: 999999 !important;
     border-radius: 20px;
     margin-top: 2px;
     border: 1px solid #000;
@@ -233,7 +202,7 @@ main img:hover {
     position: fixed !important;
     top: 20px;
     right: 20px;
-    z-index: 999999 !important; 
+    z-index: 999999 !important;
 }
 
 .lang-floating-box button.lang-link {
@@ -241,11 +210,11 @@ main img:hover {
     color: white !important;
     border: 1px solid white;
     padding: 5px 10px;
-    border-radius: 20px; 
+    border-radius: 20px;
     cursor: pointer;
     font-weight: bold;
     font-size: 10px;
-    box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
     font-family: 'Segoe UI', sans-serif;
     transition: transform 0.2s, background-color 0.2s;
     opacity: 0.4;
@@ -254,7 +223,7 @@ main img:hover {
 
 .lang-floating-box button.lang-link:hover {
     background-color: #05138a !important;
-    transform: scale(1.05); 
+    transform: scale(1.05);
 }
 
 .lang-floating-box .dropdown-content {
@@ -269,7 +238,7 @@ main img:hover {
     position: fixed !important;
     top: 20px;
     left: 20px;
-    z-index: 999999 !important; 
+    z-index: 999999 !important;
 }
 
 .top-floating-nav {
@@ -279,14 +248,14 @@ main img:hover {
 .btn-cv {
     font-family: 'Segoe UI', sans-serif;
     color: #ffffff !important;
-    background-color: #000000; 
+    background-color: #000000;
     border: 1px solid white;
     padding: 5px 15px;
     border-radius: 20px;
     font-weight: bold;
     font-size: 10px;
     cursor: pointer;
-    box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
     transition: transform 0.2s, background-color 0.2s;
     opacity: 0.4;
     margin-left: 110px;
@@ -377,8 +346,7 @@ main img:hover {
 
 /* ==========================================================================
    DISCIPLINES & LIENS DE PAGE
-   ========================================================================= */
-/* Conteneur pour aligner et espacer les boutons */
+   ========================================================================== */
 .discipline-link {
     display: flex;
     flex-wrap: wrap;
@@ -392,7 +360,6 @@ main img:hover {
     z-index: 1000;
 }
 
-/* Style individuel de chaque bouton */
 .btn-discipline {
     display: flex;
     min-width: 140px;
@@ -414,7 +381,6 @@ main img:hover {
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-/* Effet au passage de la souris */
 .btn-discipline:hover {
     background-color: #0d137a;
     transform: translateY(-2px);
@@ -544,7 +510,7 @@ main img:hover {
 .experience-card {
     padding: 1rem 1.5rem;
     border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     color: #ffffff;
     text-align: left;
 }
@@ -567,6 +533,9 @@ main img:hover {
     line-height: 1.7;
 }
 
+/* ==========================================================================
+   MUR DE QUESTIONS / COMMENTAIRES
+   ========================================================================== */
 .questions-wall {
     box-sizing: border-box;
     width: calc(100% - 2rem);
@@ -576,7 +545,7 @@ main img:hover {
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-left: 3px solid #f97316;
     border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     background: rgba(10, 25, 110, 0.7);
     color: #ffffff;
     text-align: left;
@@ -739,13 +708,10 @@ main img:hover {
 }
 
 .carte-discipline {
-    background-color:#141cb4
-}
-
-.carte-discipline {
     position: relative; /* Indispensable pour contenir le fond */
     overflow: hidden;   /* Coupe les images aux bords de la carte */
     z-index: 1;
+    background-color: #141cb4;
 }
 
 .carte-discipline #bg-slideshow {
@@ -757,7 +723,7 @@ main img:hover {
     z-index: -1;        /* Place le diaporama derrière le texte */
 }
 
-/* Optionnel : voile sombre pour garder le texte bien lisible */
+/* Voile sombre pour garder le texte bien lisible */
 .carte-discipline #bg-slideshow::after {
     content: "";
     position: absolute;
@@ -765,92 +731,57 @@ main img:hover {
     background: rgba(10, 25, 110, 0.7); /* Bleu semi-transparent */
 }
 
-
 .carte-discipline h1 {
     margin-top: 0;
     font-size: 2.1rem;
     color: #ffff;
     border-left: 5px solid #f97316;
     padding-left: 1rem;
-    background-color:transparent
-}
-
-.carte-discipline .accroche {
-    background-color: #ffffff;
-    padding: 1.25rem;
-    border-radius: 6px;
-    border: 1px solid #e2e8f0;
-    font-size: 1.1rem;
-    font-weight: 500;
-    color: #ffff;
-    margin: 1.5rem 0;
-    background-color:transparent
-}
-
-.liste-competences {
-    padding-left: 1.2rem;
-    line-height: 1.7;
-}
-
-.liste-competences li {
-    margin-bottom: 0.85rem;
-    color: #ffff;
-    background-color:transparent
-}
-
-.liste-competences li::marker {
-    color: #f97316;
-    font-size: 1.2em;
+    background-color: transparent;
 }
 
 /* ==========================================================================
    SECTION MUSIQUE & LECTEUR AUDIO
-   ========================================================================= */
-.choix-musique {
-    margin: 20px 0; 
-    font-family: sans-serif;
-}
-
-/* Correction du sélecteur #select-audio */
+   ========================================================================== */
 #select-audio {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  width: 140px;
-  padding: 10px 30px 10px 12px;
-  font-family: sans-serif; 
-  margin-left: 3px; 
-  font-size: 16px;
-  color: #ffffff;
-  background-color: #000;
-  border: 2px solid #0e21c8; 
-  border-radius: 6px;
-  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px top 50%;
-  background-size: 12px auto;
-  cursor: pointer;
-  transition: border-color 0.3s ease;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 140px;
+    padding: 10px 30px 10px 12px;
+    font-family: sans-serif;
+    margin-left: 3px;
+    font-size: 16px;
+    color: #ffffff;
+    background-color: #000;
+    border: 2px solid #0e21c8;
+    border-radius: 6px;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px top 50%;
+    background-size: 12px auto;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
 }
 
 #select-audio:focus,
 #select-audio:hover {
-  border-color: #f4f1f1; 
-  outline: none;
+    border-color: #f4f1f1;
+    outline: none;
 }
 
 #fond-sonore {
-  filter: invert(1); 
-  margin-top: 10px;
+    filter: invert(1);
+    margin-top: 10px;
 }
+
 /* ==========================================================================
-   MENDELEIEV
+   MENDELEÏEV
    ========================================================================== */
-/* Le Header devient une grille stricte de 18 colonnes x 4 lignes */
 .periodic-header {
     position: relative;
     width: 100%;
-    height: 280px; 
+    height: 280px;
     display: grid;
     grid-template-columns: repeat(18, minmax(30px, 1fr));
     grid-template-rows: repeat(4, 1fr);
@@ -919,7 +850,6 @@ main img:hover {
     overflow-wrap: anywhere;
 }
 
-/* Style de base de chaque cellule d'élément */
 .chem-el {
     grid-column: var(--c);
     grid-row: var(--r);
@@ -936,7 +866,6 @@ main img:hover {
     user-select: none;
 }
 
-/* Le petit numéro atomique */
 .chem-el span {
     font-size: 0.65rem;
     vertical-align: super;
@@ -944,36 +873,18 @@ main img:hover {
     opacity: 0.5;
 }
 
-/* Effet lumineux de survol */
 .chem-el:hover {
     opacity: 1;
     transform: scale(1.25);
     z-index: 10;
 }
 
-/* ZONE CENTRALE : Contraint le titre à occuper le grand espace vide des lignes 1 à 3 */
-.header-center {
-    grid-column: 3 / 17; /* S'étend de la colonne 3 à 16 */
-    grid-row: 1 / 4;    /* S'occupe des lignes 1, 2 et 3 au centre */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 2;
-    text-align: center;
-}
-
-.header-center h1 {
-    color: #ffffff;
-    font-size: 2.2rem;
-    text-shadow: 0 0 12px rgba(0, 0, 0, 0.9), 0 0 20px rgba(255, 255, 255, 0.2);
-    margin: 0;
-}
-
-/* Vidéo d'arrière-plan */
 .bg-video {
     position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     z-index: 1;
     opacity: 0.4;
@@ -986,114 +897,109 @@ main img:hover {
 .alkaline     { color: #52c41a; text-shadow: 0 0 8px rgba(82, 196, 26, 0.5); }  /* Alcalino-terreux */
 .transition   { color: #ffa940; text-shadow: 0 0 6px rgba(255, 169, 64, 0.3); }  /* Métaux de transition */
 .boron-group  { color: #ffec3d; text-shadow: 0 0 6px rgba(255, 236, 61, 0.3); }  /* Cristallogènes / Icosagènes */
-.carbon-group { color: #40a9ff; text-shadow: 0 0 6px rgba(64, 169, 255, 0.3); } 
-.pnictogen    { color: #ff4d4f; text-shadow: 0 0 6px rgba(255, 77, 79, 0.3); }   
-.chalcogen    { color: #9254de; text-shadow: 0 0 6px rgba(146, 84, 222, 0.3); }  
+.carbon-group { color: #40a9ff; text-shadow: 0 0 6px rgba(64, 169, 255, 0.3); }
+.pnictogen    { color: #ff4d4f; text-shadow: 0 0 6px rgba(255, 77, 79, 0.3); }
+.chalcogen    { color: #9254de; text-shadow: 0 0 6px rgba(146, 84, 222, 0.3); }
 .halogen      { color: #13c2c2; text-shadow: 0 0 8px rgba(19, 194, 194, 0.5); }  /* Halogènes */
 .noble        { color: #b37feb; text-shadow: 0 0 8px rgba(179, 127, 235, 0.5); }  /* Gaz nobles */
 
 /* Conteneur principal qui sépare le bloc musique (gauche) et le logo (droite) */
 .choix-musique {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px 0;
+    padding: 8px 20px;
+    font-family: sans-serif;
 }
 
 .groupe-audio-gauche {
-  transform: scale(0.7);
-  transform-origin: left center;
-  margin-right: -100px; /* Supprime le vide invisible créé par scale(0.5) */
-  flex-shrink: 0;
+    transform: scale(0.7);
+    transform-origin: left center;
+    margin-right: -100px;
+    flex-shrink: 0;
 }
 
 .video-centre {
-  width: 260px;
-  height: 75px;
-  overflow: hidden;
-  border-radius: 6px;
-  flex-shrink: 0;
+    width: 260px;
+    height: 75px;
+    overflow: hidden;
+    border-radius: 6px;
+    flex-shrink: 0;
 }
+
 .lien-passerelle {
-  display: flex;
-  align-items: center;
+    display: flex;
+    align-items: center;
 }
 
 body[data-page^="exp-"] .video-centre,
 body[data-page^="comp-"] .video-centre,
 body[data-page^="form-"] .video-centre,
 body[data-page^="proj-"] .video-centre {
-  box-sizing: border-box;
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: center;
-  width: 100%;
-  max-width: 260px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-left: 3px solid #f97316;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    width: 100%;
+    max-width: 260px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-left: 3px solid #f97316;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 body[data-page^="exp-"] .choix-musique,
 body[data-page^="comp-"] .choix-musique,
 body[data-page^="form-"] .choix-musique,
 body[data-page^="proj-"] .choix-musique {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  box-sizing: border-box;
-  width: 100%;
-  padding: 8px 20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px 20px;
 }
 
 body[data-page^="exp-"] .groupe-audio-gauche,
 body[data-page^="comp-"] .groupe-audio-gauche,
 body[data-page^="form-"] .groupe-audio-gauche,
 body[data-page^="proj-"] .groupe-audio-gauche {
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: start;
-  min-width: 0;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    min-width: 0;
 }
 
 body[data-page^="exp-"] .lien-passerelle,
 body[data-page^="comp-"] .lien-passerelle,
 body[data-page^="form-"] .lien-passerelle,
 body[data-page^="proj-"] .lien-passerelle {
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: end;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
 }
 
-  /* Conserve ton zoom parfait pour couper les bandes noires */
-  .video-centre video {
+.video-centre video {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transform: scale(3.35);
     display: block;
-  }
+}
 
 .logo-passerelle {
     max-height: 120px;
     width: auto;
     display: block;
-    
-    /* On change la méthode pour isoler le noir/couleur du fond blanc */
-    filter: invert(1); /* Inverse les couleurs : le texte foncé devient clair */
-    mix-blend-mode: screen; /* Rend le fond noir (anciennement blanc) invisible sur le bleu */
-    
+    filter: invert(1);
+    mix-blend-mode: screen;
     transition: transform 0.2s ease-in-out;
 }
 
-/* Petit effet d'interactivité au survol */
 .logo-passerelle:hover {
     transform: scale(1.15);
 }
 
-/* ==========================================================================
-   RESPONSIVE MOBILE
-   ========================================================================== */
 /* ==========================================================================
    ADAPTATION MOBILE OPTIMISÉE (Grille compacte de 12 colonnes)
    ========================================================================== */
@@ -1119,26 +1025,6 @@ body[data-page^="proj-"] .lien-passerelle {
     .periodic-header .chem-el[style*="--c: 17;"] { grid-column: 11; }
     .periodic-header .chem-el[style*="--c: 18;"] { grid-column: 12; }
 
-    .header-center {
-        grid-column: 5 / 9; /* Centrage absolu au milieu des deux blocs de 4 */
-        grid-row: 1 / 4;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        z-index: 2;
-        padding: 0 5px;
-    }
-
-    .header-center h1 {
-        font-size: 1.1rem !important;
-        line-height: 1.3;
-        white-space: normal !important;
-        max-width: 110px; /* Force un retour à la ligne propre sur la flamme */
-        margin-top: 10px;
-        text-shadow: 0 0 10px #000000, 0 0 20px #000000;
-    }
-
     .periodic-header > .header-slogan {
         top: 22px !important;
         left: 50%;
@@ -1150,17 +1036,21 @@ body[data-page^="proj-"] .lien-passerelle {
         line-height: 1.2;
     }
 
-    /* Redimensionnement général pour le confort mobile */
-    .chem-el { font-size: 0.95rem; }
-    .chem-el span { font-size: 0.55rem; }
+    .chem-el {
+        font-size: 0.95rem;
+    }
+
+    .chem-el span {
+        font-size: 0.55rem;
+    }
 
     .choix-musique {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 5px;
-    gap: 5px;
-      }
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 5px;
+        gap: 5px;
+    }
 
     body[data-page="index"] .choix-musique {
         display: grid;
@@ -1214,26 +1104,26 @@ body[data-page^="proj-"] .lien-passerelle {
     }
 
     .groupe-audio-gauche {
-    flex: 1;
-    min-width: 0; /* Permet au bloc de rétrécir sous sa largeur minimale */
-    z-index: 100
+        flex: 1;
+        min-width: 0;
+        z-index: 100;
     }
 
     .groupe-audio-gauche label,
     .groupe-audio-gauche select {
-    font-size: 0.75rem;
+        font-size: 0.75rem;
     }
 
     .groupe-audio-gauche audio {
-    width: 100%;
-    max-width: 210px; /* Réduit la largeur du lecteur natif */
-    height: 32px;
+        width: 100%;
+        max-width: 210px;
+        height: 32px;
     }
 
     .logo-passerelle {
-    max-height: 45px; /* Réduit le logo pour qu'il tienne à droite */
-    width: auto;
-    flex-shrink: 0;
+        max-height: 45px;
+        width: auto;
+        flex-shrink: 0;
     }
 }
 
@@ -1243,8 +1133,10 @@ body[data-page^="proj-"] .lien-passerelle {
     }
 }
 
-.hero-intro h1, .hero-intro h2, .hero-intro p {
-    color: #000000; /* Ou #1e293b pour un noir légèrement adouci */
+.hero-intro h1,
+.hero-intro h2,
+.hero-intro p {
+    color: #000000;
 }
 
 .hero-intro h1 {
