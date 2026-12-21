@@ -1,3 +1,16 @@
+// ==========================================================================
+// 0. GOOGLE TAG / ANALYTICS (GTM-PVJ9SV59)
+// ==========================================================================
+(function () {
+    const gtmScript = document.createElement('script');
+    gtmScript.async = true;
+    gtmScript.src = 'https://googletagmanager.com';
+    document.head.appendChild(gtmScript);
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+})();
 document.addEventListener('DOMContentLoaded', () => {
     const pageDirectories = ['experiences', 'competences', 'formations', 'projets'];
     const pathSegments = window.location.pathname.split('/').filter(Boolean);
