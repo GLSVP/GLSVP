@@ -194,6 +194,7 @@ def build_nav(base: str) -> str:
                 <a href="{base}projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
         </div>
+        </div>
     </nav>"""
 
 
