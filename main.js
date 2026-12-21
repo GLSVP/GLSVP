@@ -401,14 +401,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ==========================================================================
+        // ==========================================================================
     // 2. LOGIQUE DU DIAPORAMA GLOBAL (IMAGES ALÉATOIRES FLUIDES)
     // ==========================================================================
-    // On s'assure que le tableau "images" existe via votre fichier externe images.js
-    // On récupère le nom de la page via l'attribut data-page du <body> (par défaut : 'accueil')
     const pageActuelle = document.body.dataset.page || 'index';
     const images = (typeof catalogueImages !== 'undefined' && catalogueImages[pageActuelle])
-        ? catalogueImages[pageActuelle]
+        ? [...catalogueImages[pageActuelle]]
         : [];
 
     if (images.length > 0) {
@@ -419,18 +417,22 @@ document.addEventListener('DOMContentLoaded', () => {
             let activeLayerIndex = 0;
             let currentIndex = 0;
 
-            // Mélange initial du catalogue d'images
-            images.sort(() => Math.random() - 0.5);
+            // Mélange de Fisher-Yates (distribution aléatoire uniforme)
+            for (let i = images.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [images[i], images[j]] = [images[j], images[i]];
+            }
             
             if (layers.length > 0) {
                 layers[activeLayerIndex].style.backgroundImage = `url('${images[0]}')`;
             }
 
             function preloadImage(url) {
-                return new Promise((resolve) => {
+                return new Promise((resolve, reject) => {
                     const img = new Image();
-                    img.src = url;
                     img.onload = () => resolve(url);
+                    img.onerror = () => reject(new Error(`Image introuvable : ${url}`));
+                    img.src = url;
                 });
             }
 
@@ -441,16 +443,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 const nextImageUrl = images[currentIndex];
                 const nextLayerIndex = activeLayerIndex === 0 ? 1 : 0;
 
-                await preloadImage(nextImageUrl);
-
-                layers[nextLayerIndex].style.backgroundImage = `url('${nextImageUrl}')`;
-                layers[activeLayerIndex].classList.remove('active');
-                layers[nextLayerIndex].classList.add('active');
-
-                activeLayerIndex = nextLayerIndex;
+                try {
+                    await preloadImage(nextImageUrl);
+                    layers[nextLayerIndex].style.backgroundImage = `url('${nextImageUrl}')`;
+                    layers[activeLayerIndex].classList.remove('active');
+                    layers[nextLayerIndex].classList.add('active');
+                    activeLayerIndex = nextLayerIndex;
+                } catch {
+                    // Ignore l'image défaillante et continue au cycle suivant
+                }
             }, 4000);
         }
     }
+
 
 
     // ==========================================================================

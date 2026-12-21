@@ -19,7 +19,7 @@ header {
 
 main {
     position: relative !important;
-    overflow: visible !important; /* Laisse dépasser les menus déroulants */
+    overflow: visible !important;
     box-sizing: border-box;
     width: 100% !important;
     max-width: 750px;
@@ -32,19 +32,16 @@ main {
     color: #141cb4;
 }
 
-/* Éléments de premier plan à l'intérieur du main */
 main > :not(.bug-container) {
     position: relative;
     z-index: 3;
 }
 
-/* Force le conteneur du bouton de votre CV à remonter d'un niveau au survol */
 main .dropdown:hover {
     z-index: 99999 !important;
     position: relative !important;
 }
 
-/* Le supplément avec la carte du monde */
 .planisphere-container {
     display: block !important;
     background-image: url("cartemonde.jpg");
@@ -124,7 +121,6 @@ body[data-page^="proj-"] .bug-container::after {
     opacity: 1;
 }
 
-/* Style de l'image d'illustration au centre */
 main img {
     border-radius: 8px;
     display: block;
@@ -139,6 +135,17 @@ main img {
 
 main img:hover {
     opacity: 1 !important;
+}
+
+.hero-intro h1,
+.hero-intro h2,
+.hero-intro p {
+    color: #000000;
+}
+
+.hero-intro h1 {
+    font-size: 1.5em;
+    margin-block: 0.83em;
 }
 
 /* ==========================================================================
@@ -160,6 +167,10 @@ main img:hover {
 /* ==========================================================================
    SYSTÈME DE MENUS DÉROULANTS & BOÎTES FIXES
    ========================================================================== */
+.top-floating-nav {
+    display: contents;
+}
+
 .dropdown {
     position: relative;
     display: inline-block;
@@ -216,21 +227,22 @@ main img:hover {
     font-size: 10px;
     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
     font-family: 'Segoe UI', sans-serif;
-    transition: transform 0.2s, background-color 0.2s;
-    opacity: 0.4;
-    margin-right: 130px;
+    transition: transform 0.2s, background-color 0.2s, opacity 0.2s;
+    opacity: 0.75;
+    margin-right: 0;
 }
 
 .lang-floating-box button.lang-link:hover {
     background-color: #05138a !important;
     transform: scale(1.05);
+    opacity: 1;
 }
 
 .lang-floating-box .dropdown-content {
     right: 0;
     left: auto;
     top: 100%;
-    margin-top: 0px;
+    margin-top: 0;
 }
 
 /* Flottant haut gauche : CV */
@@ -239,10 +251,6 @@ main img:hover {
     top: 20px;
     left: 20px;
     z-index: 999999 !important;
-}
-
-.top-floating-nav {
-    display: contents;
 }
 
 .btn-cv {
@@ -256,31 +264,29 @@ main img:hover {
     font-size: 10px;
     cursor: pointer;
     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
-    transition: transform 0.2s, background-color 0.2s;
-    opacity: 0.4;
-    margin-left: 110px;
+    transition: transform 0.2s, background-color 0.2s, opacity 0.2s;
+    opacity: 0.75;
+    margin-left: 0;
 }
 
 .btn-cv:hover {
     background-color: #05138a;
     transform: scale(1.05);
+    opacity: 1;
 }
 
 .cv-floating-box .dropdown-content {
     left: 0;
     top: 100%;
-    margin-top: 0px;
+    margin-top: 0;
 }
 
+/* Flottant haut gauche : Contact */
 .contact-floating-box {
     position: fixed !important;
     top: 20px;
-    left: 250px;
+    left: 160px;
     z-index: 999999 !important;
-}
-
-.contact-floating-box > .btn-cv {
-    margin-left: 0;
 }
 
 .contact-floating-box .dropdown-content {
@@ -305,43 +311,6 @@ main img:hover {
     width: 16px;
     height: 16px;
     flex: 0 0 16px;
-}
-
-@media (max-width: 600px) {
-    .top-floating-nav {
-        display: flex;
-        flex-direction: row-reverse;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        box-sizing: border-box;
-        width: 100%;
-        padding: 10px 12px;
-        flex-wrap: wrap;
-    }
-
-    .top-floating-nav .lang-floating-box,
-    .top-floating-nav .cv-floating-box,
-    .top-floating-nav .contact-floating-box {
-        position: relative !important;
-        top: auto;
-        right: auto;
-        bottom: auto;
-        left: auto;
-        min-width: 0;
-    }
-
-    .top-floating-nav button.lang-link {
-        margin-right: 0;
-    }
-
-    .top-floating-nav .btn-cv {
-        margin-left: 0;
-    }
-
-    body[data-page="index"] .periodic-header {
-        margin-top: 0;
-    }
 }
 
 /* ==========================================================================
@@ -405,24 +374,18 @@ main img:hover {
 .nav-dropdown-menu {
     display: none;
     position: absolute;
-    top: 100%;
+    top: auto;
+    bottom: 100%;
     left: 0;
     z-index: 1000;
     min-width: 280px;
     max-width: min(360px, calc(100vw - 24px));
+    margin-bottom: 8px;
     padding: 6px;
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 8px;
     background: #10162c;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-}
-
-@media (min-width: 681px) {
-    .discipline-link .nav-dropdown-menu {
-        top: auto;
-        bottom: 100%;
-        margin-bottom: 8px;
-    }
 }
 
 .nav-dropdown.is-open .nav-dropdown-menu {
@@ -533,8 +496,40 @@ main img:hover {
     line-height: 1.7;
 }
 
+.carte-discipline {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    background-color: #141cb4;
+}
+
+.carte-discipline #bg-slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.carte-discipline #bg-slideshow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 25, 110, 0.7);
+}
+
+.carte-discipline h1 {
+    margin-top: 0;
+    font-size: 2.1rem;
+    color: #ffffff;
+    border-left: 5px solid #f97316;
+    padding-left: 1rem;
+    background-color: transparent;
+}
+
 /* ==========================================================================
-   MUR DE QUESTIONS / COMMENTAIRES
+   MUR DE QUESTIONS / COMMENTAIRES (À SUPPRIMER LORS DU RETRAIT FIREBASE)
    ========================================================================== */
 .questions-wall {
     box-sizing: border-box;
@@ -650,94 +645,6 @@ main img:hover {
     margin: 0;
     color: #ffffff;
     font-size: 0.9rem;
-}
-
-@media (max-width: 680px) {
-    .discipline-link {
-        width: calc(100% - 24px);
-        gap: 8px;
-        margin: 14px auto;
-    }
-
-    .btn-discipline {
-        min-width: 0;
-        min-height: 56px;
-        padding: 8px;
-        font-size: 0.75rem;
-    }
-
-    .nav-dropdown {
-        flex: 1 1 calc(50% - 8px);
-    }
-
-    .nav-dropdown-menu {
-        position: static;
-        min-width: 0;
-        max-width: none;
-        margin-top: 4px;
-    }
-
-    .nav-dropdown-menu.nav-experience-menu {
-        width: 92vw;
-        min-width: min(320px, 92vw);
-        max-width: 92vw;
-    }
-
-    .experience-card {
-        padding: 1rem;
-    }
-
-    .questions-wall {
-        padding: 1rem;
-    }
-}
-
-@media (max-width: 420px) {
-    .discipline-link {
-        max-width: 520px;
-    }
-
-    .btn-discipline {
-        min-height: 46px;
-        font-size: 0.85rem;
-    }
-
-    .nav-dropdown {
-        flex-basis: calc(50% - 8px);
-    }
-}
-
-.carte-discipline {
-    position: relative; /* Indispensable pour contenir le fond */
-    overflow: hidden;   /* Coupe les images aux bords de la carte */
-    z-index: 1;
-    background-color: #141cb4;
-}
-
-.carte-discipline #bg-slideshow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;        /* Place le diaporama derrière le texte */
-}
-
-/* Voile sombre pour garder le texte bien lisible */
-.carte-discipline #bg-slideshow::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(10, 25, 110, 0.7); /* Bleu semi-transparent */
-}
-
-.carte-discipline h1 {
-    margin-top: 0;
-    font-size: 2.1rem;
-    color: #ffff;
-    border-left: 5px solid #f97316;
-    padding-left: 1rem;
-    background-color: transparent;
 }
 
 /* ==========================================================================
@@ -893,90 +800,59 @@ main img:hover {
 /* ==========================================================================
    CODES COULEURS HARMONISÉS PAR FAMILLES CHIMIQUES (Effet Néon)
    ========================================================================== */
-.alkali       { color: #ff9c6e; text-shadow: 0 0 8px rgba(255, 156, 110, 0.5); } /* Alcalins */
-.alkaline     { color: #52c41a; text-shadow: 0 0 8px rgba(82, 196, 26, 0.5); }  /* Alcalino-terreux */
-.transition   { color: #ffa940; text-shadow: 0 0 6px rgba(255, 169, 64, 0.3); }  /* Métaux de transition */
-.boron-group  { color: #ffec3d; text-shadow: 0 0 6px rgba(255, 236, 61, 0.3); }  /* Cristallogènes / Icosagènes */
+.alkali       { color: #ff9c6e; text-shadow: 0 0 8px rgba(255, 156, 110, 0.5); }
+.alkaline     { color: #52c41a; text-shadow: 0 0 8px rgba(82, 196, 26, 0.5); }
+.transition   { color: #ffa940; text-shadow: 0 0 6px rgba(255, 169, 64, 0.3); }
+.boron-group  { color: #ffec3d; text-shadow: 0 0 6px rgba(255, 236, 61, 0.3); }
 .carbon-group { color: #40a9ff; text-shadow: 0 0 6px rgba(64, 169, 255, 0.3); }
 .pnictogen    { color: #ff4d4f; text-shadow: 0 0 6px rgba(255, 77, 79, 0.3); }
 .chalcogen    { color: #9254de; text-shadow: 0 0 6px rgba(146, 84, 222, 0.3); }
-.halogen      { color: #13c2c2; text-shadow: 0 0 8px rgba(19, 194, 194, 0.5); }  /* Halogènes */
-.noble        { color: #b37feb; text-shadow: 0 0 8px rgba(179, 127, 235, 0.5); }  /* Gaz nobles */
+.halogen      { color: #13c2c2; text-shadow: 0 0 8px rgba(19, 194, 194, 0.5); }
+.noble        { color: #b37feb; text-shadow: 0 0 8px rgba(179, 127, 235, 0.5); }
 
-/* Conteneur principal qui sépare le bloc musique (gauche) et le logo (droite) */
+/* ==========================================================================
+   BARRE INFÉRIEURE : MUSIQUE, VIDÉO & PARTENAIRE
+   ========================================================================== */
 .choix-musique {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
-    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
     margin: 20px 0;
     padding: 8px 20px;
     font-family: sans-serif;
 }
 
 .groupe-audio-gauche {
-    transform: scale(0.7);
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    min-width: 0;
+    transform: scale(0.75);
     transform-origin: left center;
-    margin-right: -100px;
-    flex-shrink: 0;
 }
 
 .video-centre {
-    width: 260px;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 260px;
     height: 75px;
     overflow: hidden;
     border-radius: 6px;
-    flex-shrink: 0;
-}
-
-.lien-passerelle {
-    display: flex;
-    align-items: center;
 }
 
 body[data-page^="exp-"] .video-centre,
 body[data-page^="comp-"] .video-centre,
 body[data-page^="form-"] .video-centre,
 body[data-page^="proj-"] .video-centre {
-    box-sizing: border-box;
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: center;
-    width: 100%;
-    max-width: 260px;
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-left: 3px solid #f97316;
     border-radius: 12px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-body[data-page^="exp-"] .choix-musique,
-body[data-page^="comp-"] .choix-musique,
-body[data-page^="form-"] .choix-musique,
-body[data-page^="proj-"] .choix-musique {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    box-sizing: border-box;
-    width: 100%;
-    padding: 8px 20px;
-}
-
-body[data-page^="exp-"] .groupe-audio-gauche,
-body[data-page^="comp-"] .groupe-audio-gauche,
-body[data-page^="form-"] .groupe-audio-gauche,
-body[data-page^="proj-"] .groupe-audio-gauche {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: start;
-    min-width: 0;
-}
-
-body[data-page^="exp-"] .lien-passerelle,
-body[data-page^="comp-"] .lien-passerelle,
-body[data-page^="form-"] .lien-passerelle,
-body[data-page^="proj-"] .lien-passerelle {
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: end;
 }
 
 .video-centre video {
@@ -987,8 +863,16 @@ body[data-page^="proj-"] .lien-passerelle {
     display: block;
 }
 
+.lien-passerelle {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+}
+
 .logo-passerelle {
-    max-height: 120px;
+    max-height: 110px;
     width: auto;
     display: block;
     filter: invert(1);
@@ -1001,145 +885,53 @@ body[data-page^="proj-"] .lien-passerelle {
 }
 
 /* ==========================================================================
-   ADAPTATION MOBILE OPTIMISÉE (Grille compacte de 12 colonnes)
+   ADAPTATION ÉCRANS PAYSAGE RÉDUITS (SMARTPHONES À L'HORIZONTALE)
    ========================================================================== */
-@media (max-width: 768px) {
+@media (max-height: 500px) and (orientation: landscape) {
     .periodic-header {
-        grid-template-columns: repeat(12, minmax(20px, 1fr));
-        grid-template-rows: repeat(3, 1fr);
-        height: 230px;
-        gap: 14px 4px;
-        padding: 60px 15px 32px;
+        height: 195px;
+        gap: 6px 2px;
+        padding: 46px 12px 24px;
     }
-
-    .periodic-header .chem-el[style*="--r: 4"] {
-        display: none !important;
-    }
-
-    .periodic-header .chem-el[style*="--c: 1;"]  { grid-column: 1; }
-    .periodic-header .chem-el[style*="--c: 2;"]  { grid-column: 2; }
-    .periodic-header .chem-el[style*="--c: 13;"] { grid-column: 3; }
-    .periodic-header .chem-el[style*="--c: 14;"] { grid-column: 4; }
-    .periodic-header .chem-el[style*="--c: 15;"] { grid-column: 9; }
-    .periodic-header .chem-el[style*="--c: 16;"] { grid-column: 10; }
-    .periodic-header .chem-el[style*="--c: 17;"] { grid-column: 11; }
-    .periodic-header .chem-el[style*="--c: 18;"] { grid-column: 12; }
 
     .periodic-header > .header-slogan {
-        top: 22px !important;
-        left: 50%;
-        right: auto;
-        width: 45%;
-        max-width: 160px;
-        transform: translateX(-50%);
-        font-size: 0.95rem !important;
-        line-height: 1.2;
+        top: 14px !important;
+        font-size: 0.9rem;
     }
 
     .chem-el {
-        font-size: 0.95rem;
+        font-size: 0.9rem;
     }
 
     .chem-el span {
         font-size: 0.55rem;
     }
 
-    .choix-musique {
+    .logo-passerelle {
+        max-height: 65px;
+    }
+}
+
+/* ==========================================================================
+   MESSAGE ROTATION ÉCRAN (PETITS ÉCRANS EN MODE PORTRAIT)
+   ========================================================================== */
+@media (max-width: 680px) and (orientation: portrait) {
+    body::before {
+        content: "📱↻\A\ATournez votre écran pour une plus large pixélométrie !";
+        white-space: pre-wrap;
+        position: fixed;
+        inset: 0;
+        z-index: 2147483646;
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        padding: 5px;
-        gap: 5px;
+        justify-content: center;
+        padding: 2rem;
+        background: rgba(10, 18, 60, 0.96);
+        color: #ffffff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 1.35rem;
+        font-weight: bold;
+        text-align: center;
+        line-height: 1.5;
     }
-
-    body[data-page="index"] .choix-musique {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        box-sizing: border-box;
-        width: 100%;
-        padding: 5px 12px;
-        gap: 6px;
-    }
-
-    body[data-page="index"] .groupe-audio-gauche {
-        grid-column: 1;
-        grid-row: 1;
-        justify-self: start;
-        min-width: 0;
-        margin-right: 0;
-        transform: none;
-    }
-
-    body[data-page="index"] #select-audio,
-    body[data-page="index"] #fond-sonore {
-        box-sizing: border-box;
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        margin-left: 0;
-    }
-
-    body[data-page="index"] .video-centre {
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: center;
-        box-sizing: border-box;
-        width: 100%;
-        max-width: 260px;
-    }
-
-    body[data-page="index"] .lien-passerelle {
-        grid-column: 3;
-        grid-row: 1;
-        justify-self: end;
-    }
-
-    body[data-page^="exp-"] .choix-musique,
-    body[data-page^="comp-"] .choix-musique,
-    body[data-page^="form-"] .choix-musique,
-    body[data-page^="proj-"] .choix-musique {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        padding: 5px;
-    }
-
-    .groupe-audio-gauche {
-        flex: 1;
-        min-width: 0;
-        z-index: 100;
-    }
-
-    .groupe-audio-gauche label,
-    .groupe-audio-gauche select {
-        font-size: 0.75rem;
-    }
-
-    .groupe-audio-gauche audio {
-        width: 100%;
-        max-width: 210px;
-        height: 32px;
-    }
-
-    .logo-passerelle {
-        max-height: 45px;
-        width: auto;
-        flex-shrink: 0;
-    }
-}
-
-@media (max-width: 599px) {
-    .element-tooltip {
-        max-width: calc(100vw - 24px);
-    }
-}
-
-.hero-intro h1,
-.hero-intro h2,
-.hero-intro p {
-    color: #000000;
-}
-
-.hero-intro h1 {
-    font-size: 1.5em;
-    margin-block: 0.83em;
 }
