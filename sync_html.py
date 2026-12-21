@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Synchronise les blocs communs et corrige le HTML sur toutes les pages du site."""
 
+import html
+import json
 import re
 from pathlib import Path
+
 
 ROOT = Path(__file__).resolve().parent
 EXCLUDED_FILES = {"googleef307a398e12bc6d.html"}
@@ -224,7 +227,27 @@ def build_audio_bar(base: str) -> str:
     </div>\n\n"""
 
 
-def sync_file(html_path: Path) -> None:
+def load_french_translations() -> dict[str, str]:
+    lang_file = ROOT / "langue.json"
+    data = json.loads(lang_file.read_text(encoding="utf-8"))
+    return data.get("fr", {})
+
+
+def apply_french_json(content: str, fr_texts: dict[str, str]) -> str:
+    pattern = re.compile(
+        r'<([a-zA-Z0-9-]+)([^>]*\bdata-translate="([^"]+)"[^>]*)>[^<]*</\1>'
+    )
+
+    def replace_tag(match: re.Match) -> str:
+        tag, attrs, key = match.group(1), match.group(2), match.group(3)
+        if key not in fr_texts:
+            return match.group(0)
+        escaped_text = html.escape(fr_texts[key], quote=False)
+        return f"<{tag}{attrs}>{escaped_text}</{tag}>"
+
+    return pattern.sub(replace_tag, content)
+
+def sync_file(html_path: Path, fr_texts: dict[str, str]) -> None:
     depth = len(html_path.relative_to(ROOT).parts) - 1
     base = "../" * depth
     content = html_path.read_text(encoding="utf-8")
@@ -236,9 +259,8 @@ def sync_file(html_path: Path) -> None:
     # 2. Mise à jour de la version CSS
     content = re.sub(r'(href="[^"]*style\.css)\?v=[^"]*"', rf'\1?v={CSS_VERSION}"', content)
 
-    # 3. Correction des coquilles de texte brut
-    content = content.replace("la metallurgie", "la métallurgie")
-    content = content.replace("adaptaption", "adaptation")
+    # 3. Synchronisation de tous les textes français depuis langue.json
+    content = apply_french_json(content, fr_texts)
 
     # 4. Remplacement des 4 blocs communs
     content = re.sub(
@@ -273,13 +295,13 @@ def sync_file(html_path: Path) -> None:
     html_path.write_text(content, encoding="utf-8")
     print(f"OK : {html_path.relative_to(ROOT)}")
 
-
 def main() -> None:
+    fr_texts = load_french_translations()
     html_files = sorted(
         path for path in ROOT.rglob("*.html") if path.name not in EXCLUDED_FILES
     )
     for html_path in html_files:
-        sync_file(html_path)
+        sync_file(html_path, fr_texts)
     print(f"\nTerminé : {len(html_files)} pages synchronisées.")
 
 
