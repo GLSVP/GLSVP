@@ -27,6 +27,8 @@ const catalogueImages = {
   "exp-weiss": imagesDiaporama,
   "comp-automatisme": imagesDiaporama,
   "comp-process": imagesDiaporama,
+  "comp-electricite": imagesDiaporama,
+  "comp-instrumentation": imagesDiaporama,
   "comp-qhse": imagesDiaporama,
   "form-diplomes": imagesDiaporama,
   "form-habilitations": imagesDiaporama,

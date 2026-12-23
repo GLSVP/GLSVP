@@ -179,7 +179,9 @@ def build_nav(base: str) -> str:
                 <a href="{base}competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="{base}competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="{base}competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="{base}competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="{base}competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">

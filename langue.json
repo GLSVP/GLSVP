@@ -15,7 +15,7 @@
     "share_title": "Partager un document",
     "share_desc": "Pour envoyer un fichier en toute sécurité, cliquez juste :",
     "share_btn": "📄 Déposer un fichier",
-    "music_label": "      Bonjour, ...",
+    "music_label": "Bonjour, ...",
     "btn_accueil": "Accueil",
     "btn_experiences": "Expériences",
     "btn_competences": "Compétences techniques",
@@ -183,7 +183,15 @@
     "element_As": "Asperger (L'autiste)",
     "element_Se": "Seelex",
     "element_Br": "Brave",
-    "element_Kr": "Kryptonite"
+    "element_Kr": "Kryptonite",
+    "comp-instrumentation_title": "Instrumentation industrielle",
+    "comp-instrumentation_heading": " Mise en service et réglages de capteurs, actionneurs et systèmes de contrôle",
+    "comp-instrumentation_text": "Mise en service et réglages de capteurs, actionneurs, systèmes de contrôle et régulation pour les procédés industriels.",
+    "btn_comp_elec": "Electricité",
+    "btn_comp_instru": "Instrumentation",
+    "comp-electricite_title": "Electricité",
+    "comp-electricite_heading": "Electricité",
+    "comp-electricite_text": "Lecture schéma électrique, câblage, dépannage et maintenance des installations électriques industrielles."
   },
   "en": {
     "title": "To infinity and beyond",
@@ -369,7 +377,15 @@
     "element_As": "Asperger (Autistic)",
     "element_Se": "Seelex",
     "element_Br": "Brave",
-    "element_Kr": "Kryptonite"
+    "element_Kr": "Kryptonite",
+    "comp-instrumentation_title": "Instrumentation industrielle",
+    "comp-instrumentation_heading": " Mise en service et réglages de capteurs, actionneurs et systèmes de contrôle",
+    "comp-instrumentation_text": "Mise en service et réglages de capteurs, actionneurs, systèmes de contrôle et régulation pour les procédés industriels.",
+    "btn_comp_elec": "Electricité",
+    "btn_comp_instru": "Instrumentation",
+    "comp-electricite_title": "Electricité",
+    "comp-electricite_heading": "Electricité",
+    "comp-electricite_text": "Lecture schéma électrique, câblage, dépannage et maintenance des installations électriques industrielles."
   },
   "pt": {
     "title": "Ao infinito e além",
@@ -555,7 +571,15 @@
     "element_As": "Asperger (O autista)",
     "element_Se": "Seelex",
     "element_Br": "Bravo",
-    "element_Kr": "Kryptonita"
+    "element_Kr": "Kryptonita",
+    "comp-instrumentation_title": "Instrumentation industrielle",
+    "comp-instrumentation_heading": " Mise en service et réglages de capteurs, actionneurs et systèmes de contrôle",
+    "comp-instrumentation_text": "Mise en service et réglages de capteurs, actionneurs, systèmes de contrôle et régulation pour les procédés industriels.",
+    "btn_comp_elec": "Electricité",
+    "btn_comp_instru": "Instrumentation",
+    "comp-electricite_title": "Electricité",
+    "comp-electricite_heading": "Electricité",
+    "comp-electricite_text": "Lecture schéma électrique, câblage, dépannage et maintenance des installations électriques industrielles."
   },
   "de": {
     "title": "Bis zur Unendlichkeit und noch viel weiter",
@@ -741,7 +765,15 @@
     "element_As": "Asperger (Der Autist)",
     "element_Se": "Seelex",
     "element_Br": "Mutig",
-    "element_Kr": "Kryptonit"
+    "element_Kr": "Kryptonit",
+    "comp-instrumentation_title": "Instrumentation industrielle",
+    "comp-instrumentation_heading": " Mise en service et réglages de capteurs, actionneurs et systèmes de contrôle",
+    "comp-instrumentation_text": "Mise en service et réglages de capteurs, actionneurs, systèmes de contrôle et régulation pour les procédés industriels.",
+    "btn_comp_elec": "Electricité",
+    "btn_comp_instru": "Instrumentation",
+    "comp-electricite_title": "Electricité",
+    "comp-electricite_heading": "Electricité",
+    "comp-electricite_text": "Lecture schéma électrique, câblage, dépannage et maintenance des installations électriques industrielles."
   },
   "es": {
     "title": "Hasta el infinito y más allá",
@@ -927,7 +959,15 @@
     "element_As": "Asperger (El autista)",
     "element_Se": "Seelex",
     "element_Br": "Valiente",
-    "element_Kr": "Kryptonita"
+    "element_Kr": "Kryptonita",
+    "comp-instrumentation_title": "Instrumentation industrielle",
+    "comp-instrumentation_heading": " Mise en service et réglages de capteurs, actionneurs et systèmes de contrôle",
+    "comp-instrumentation_text": "Mise en service et réglages de capteurs, actionneurs, systèmes de contrôle et régulation pour les procédés industriels.",
+    "btn_comp_elec": "Electricité",
+    "btn_comp_instru": "Instrumentation",
+    "comp-electricite_title": "Electricité",
+    "comp-electricite_heading": "Electricité",
+    "comp-electricite_text": "Lecture schéma électrique, câblage, dépannage et maintenance des installations électriques industrielles."
   },
   "nl": {
     "title": "Naar het oneindige en daarbuiten",
@@ -1113,6 +1153,14 @@
     "element_As": "Asperger (De autist)",
     "element_Se": "Seelex",
     "element_Br": "Dapper",
-    "element_Kr": "Kryptoniet"
+    "element_Kr": "Kryptoniet",
+    "comp-instrumentation_title": "Instrumentation industrielle",
+    "comp-instrumentation_heading": " Mise en service et réglages de capteurs, actionneurs et systèmes de contrôle",
+    "comp-instrumentation_text": "Mise en service et réglages de capteurs, actionneurs, systèmes de contrôle et régulation pour les procédés industriels.",
+    "btn_comp_elec": "Electricité",
+    "btn_comp_instru": "Instrumentation",
+    "comp-electricite_title": "Electricité",
+    "comp-electricite_heading": "Electricité",
+    "comp-electricite_text": "Lecture schéma électrique, câblage, dépannage et maintenance des installations électriques industrielles."
   }
 }
