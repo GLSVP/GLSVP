@@ -114,8 +114,9 @@ def build_top_nav(base: str) -> str:
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>\n\n"""
+            </div>
+        </div>
+        </div>\n\n"""
 
 def build_header(base: str) -> str:
     tiles = "\n".join(
@@ -196,7 +197,6 @@ def build_nav(base: str) -> str:
                 <a href="{base}projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="{base}projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>"""
 

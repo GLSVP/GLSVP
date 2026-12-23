@@ -7,154 +7,12 @@ document.addEventListener('DOMContentLoaded', () => {
         : pathSegments.length - rootDirectoryIndex - 1;
     const basePath = '../'.repeat(directoryDepth);
 
-    function renderMainNavigation() {
+    // ==========================================================================
+    // 1. NAVIGATION PRINCIPALE (ÉTAT ACTIF & MENUS DÉROULANTS)
+    // ==========================================================================
+    function initMainNavigation() {
         const navigation = document.querySelector('nav.discipline-link');
         if (!navigation) return;
-
-        const groups = [
-            {
-                key: 'btn_experiences',
-                label: 'Expériences',
-                directory: 'experiences',
-                periods: [
-                    {
-                        directory: '2022-2026',
-                        key: 'btn_exp_period_2022_2026',
-                        label: '2022 – 2026',
-                        pages: [
-                            ['exp-seelex.html', 'btn_exp_seelex', '02/2023–10/2026 | Consultant | SEELEX'],
-                            ['exp-cea.html', 'btn_exp_cea', '04/2022–09/2022 | Ingénieur recherche | CEA']
-                        ]
-                    },
-                    {
-                        directory: '2018-2021',
-                        key: 'btn_exp_period_2018_2021',
-                        label: '2018 – 2021',
-                        pages: [
-                            ['exp-cegelec.html', 'btn_exp_cegelec', '06/2021–09/2021 | Ingénieur mise en service | Cegelec'],
-                            ['exp-academie-guyane.html', 'btn_exp_academie_guyane', '01/2021 | Enseignant | Académie de Guyane'],
-                            ['exp-compter.html', 'btn_exp_compter', '08/2020–12/2020 | Mise en service | Compte-R'],
-                            ['exp-cnim.html', 'btn_exp_cnim', '01/2020–03/2020 | Mise en service | CNIM'],
-                            ['exp-tereos.html', 'btn_exp_tereos', '05/2019–09/2019 | Coordinateur de chantier | Tereos']
-                        ]
-                    },
-                    {
-                        directory: '2013-2018',
-                        key: 'btn_exp_period_2013_2018',
-                        label: '2013 – 2018',
-                        pages: [
-                            ['exp-john-cockerill.html', 'btn_exp_john_cockerill', '06/2018–09/2018 | SAV | John Cockerill'],
-                            ['exp-leroux-lotz.html', 'btn_exp_leroux_lotz', '07/2017–09/2017 | Supervision montage | Leroux et Lotz'],
-                            ['exp-vyncke.html', 'btn_exp_vyncke', '11/2013–06/2017 | Field Supervisor | Vyncke'],
-                            ['exp-weiss.html', 'btn_exp_weiss', '03/2013–08/2013 | Stage de fin d’étude | WEISS France']
-                        ]
-                    }
-                ]
-            },
-            {
-                key: 'btn_competences',
-                label: 'Compétences techniques',
-                directory: 'competences',
-                pages: [
-                    ['comp-automatisme.html', 'btn_comp_automatisme', 'Automatisme'],
-                    ['comp-process.html', 'btn_comp_process', 'Process industriel'],
-                    ['comp-qhse.html', 'btn_comp_qhse', 'QHSE']
-                ]
-            },
-            {
-                key: 'btn_formations',
-                label: 'Formations et diplômes',
-                directory: 'formations',
-                pages: [
-                    ['form-diplomes.html', 'btn_form_diplomes', 'Diplômes'],
-                    ['form-habilitations.html', 'btn_form_habilitations', 'Habilitations']
-                ]
-            },
-            {
-                key: 'btn_projets',
-                label: 'Projets et installations',
-                directory: 'projets',
-                pages: [
-                    ['proj-nucleaire-spatial.html', 'btn_proj_nucleaire_spatial', 'Nucléaire et spatial'],
-                    ['proj-energie-biomasse.html', 'btn_proj_energie_biomasse', 'Énergie et biomasse'],
-                    ['proj-industrie-metallurgie.html', 'btn_proj_industrie_metallurgie', 'Industrie et métallurgie']
-                ]
-            }
-        ];
-
-        if (navigation.children.length === 0) {
-            const homeLink = document.createElement('a');
-            homeLink.href = `${basePath}index.html`;
-            homeLink.className = 'btn-discipline';
-            homeLink.dataset.translate = 'btn_accueil';
-            homeLink.textContent = 'Accueil';
-            navigation.appendChild(homeLink);
-
-            groups.forEach(group => {
-                const dropdown = document.createElement('div');
-                dropdown.className = 'nav-dropdown';
-
-                const toggle = document.createElement('button');
-                toggle.type = 'button';
-                toggle.className = 'btn-discipline nav-dropdown-toggle';
-                toggle.dataset.translate = group.key;
-                toggle.textContent = group.label;
-                toggle.setAttribute('aria-haspopup', 'true');
-                toggle.setAttribute('aria-expanded', 'false');
-
-                const menu = document.createElement('div');
-                menu.className = 'nav-dropdown-menu';
-
-                const addPageLink = (filename, translationKey, label, parent) => {
-                    const link = document.createElement('a');
-                    const directory = parent
-                        ? `${group.directory}/${parent.directory}/`
-                        : `${group.directory}/`;
-                    link.href = `${basePath}${directory}${filename}`;
-                    link.className = 'btn-discipline';
-                    link.dataset.translate = translationKey;
-                    link.textContent = label;
-                    (parent ? parent.list : menu).appendChild(link);
-                };
-
-                if (group.periods) {
-                    menu.classList.add('nav-experience-menu');
-                    group.periods.forEach(period => {
-                        const periodContainer = document.createElement('section');
-                        periodContainer.className = 'nav-period';
-
-                        const periodButton = document.createElement('button');
-                        periodButton.type = 'button';
-                        periodButton.className = 'nav-period-toggle';
-                        periodButton.dataset.translate = period.key;
-                        periodButton.textContent = period.label;
-                        periodButton.setAttribute('aria-expanded', 'false');
-
-                        const periodList = document.createElement('div');
-                        periodList.className = 'nav-period-list';
-                        periodList.id = `nav-period-${period.directory}`;
-                        periodButton.setAttribute('aria-controls', periodList.id);
-
-                        period.pages.forEach(([filename, translationKey, label]) => {
-                            addPageLink(filename, translationKey, label, {
-                                directory: period.directory,
-                                list: periodList
-                            });
-                        });
-
-                        periodContainer.append(periodButton, periodList);
-                        menu.appendChild(periodContainer);
-                    });
-                } else {
-                    group.pages.forEach(([filename, translationKey, label]) => {
-                        addPageLink(filename, translationKey, label, null);
-                    });
-                }
-
-                dropdown.append(toggle, menu);
-                navigation.appendChild(dropdown);
-            });
-        }
 
         navigation.querySelectorAll('.active').forEach(element => element.classList.remove('active'));
         navigation.querySelectorAll('[aria-current="page"]').forEach(
@@ -171,8 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const directoryIndex = window.location.pathname.endsWith('/')
             && !pathSegments.some(segment => pageDirectories.includes(segment));
-        const currentLinks = navigation.querySelectorAll('a[href]');
-        currentLinks.forEach(link => {
+
+        navigation.querySelectorAll('a[href]').forEach(link => {
             const linkPath = new URL(link.href, window.location.href).pathname;
             const isCurrentHome = link.dataset.translate === 'btn_accueil'
                 && (pathSegments.length === 0
@@ -210,6 +68,13 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
+        const closeAllDropdowns = () => {
+            navigation.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+                dropdown.classList.remove('is-open');
+                dropdown.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
+            });
+        };
+
         navigation.querySelectorAll('.nav-dropdown').forEach(dropdown => {
             const toggle = dropdown.querySelector('.nav-dropdown-toggle');
             const setOpen = open => {
@@ -222,10 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
                 const shouldOpen = !dropdown.classList.contains('is-open');
-                navigation.querySelectorAll('.nav-dropdown').forEach(other => {
-                    other.classList.remove('is-open');
-                    other.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
-                });
+                closeAllDropdowns();
                 setOpen(shouldOpen);
             });
             dropdown.addEventListener('pointerenter', event => {
@@ -253,40 +115,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         document.addEventListener('click', event => {
-            if (!navigation.contains(event.target)) {
-                navigation.querySelectorAll('.nav-dropdown').forEach(dropdown => {
-                    dropdown.classList.remove('is-open');
-                    dropdown.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
-                });
-            }
+            if (!navigation.contains(event.target)) closeAllDropdowns();
         });
         document.addEventListener('keydown', event => {
-            if (event.key === 'Escape') {
-                navigation.querySelectorAll('.nav-dropdown').forEach(dropdown => {
-                    dropdown.classList.remove('is-open');
-                    dropdown.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
-                });
-            }
+            if (event.key === 'Escape') closeAllDropdowns();
         });
     }
 
-    renderMainNavigation();
+    initMainNavigation();
 
     // ==========================================================================
-    // 1. CONFIGURATION & LOGIQUE AUDIO (MÉLANGE ALEATOIRE SANS REDONDANCE)
+    // 2. LOGIQUE AUDIO (MÉLANGE ALÉATOIRE SANS REDONDANCE)
     // ==========================================================================
     const selectAudio = document.getElementById('select-audio');
     const audioSource = document.getElementById('audio-source');
     const fondSonore = document.getElementById('fond-sonore');
 
     const pistesAudio = [
-        { fichier: `${basePath}musiques_opt/Visiteurs.mp3`, nom: "Visiteurs" },
-        { fichier: `${basePath}musiques_opt/Les_portes.mp3`, nom: "Les portes" },
-        { fichier: `${basePath}musiques_opt/Broderie.mp3`, nom: "Broderie" },
-        { fichier: `${basePath}musiques_opt/Menestrel.mp3`, nom: "Menestrel" },
-        { fichier: `${basePath}musiques_opt/Le_passage.mp3`, nom: "Le passage" },
-        { fichier: `${basePath}musiques_opt/Emile.mp3`, nom: "Emile" },
-        { fichier: `${basePath}musiques_opt/Interdits.mp3`, nom: "Interdits" },
+        { fichier: `${basePath}musiques_opt/Visiteurs.mp3`, nom: 'Visiteurs' },
+        { fichier: `${basePath}musiques_opt/Les_portes.mp3`, nom: 'Les portes' },
+        { fichier: `${basePath}musiques_opt/Broderie.mp3`, nom: 'Broderie' },
+        { fichier: `${basePath}musiques_opt/Menestrel.mp3`, nom: 'Menestrel' },
+        { fichier: `${basePath}musiques_opt/Le_passage.mp3`, nom: 'Le passage' },
+        { fichier: `${basePath}musiques_opt/Emile.mp3`, nom: 'Emile' },
+        { fichier: `${basePath}musiques_opt/Interdits.mp3`, nom: 'Interdits' },
     ];
     const identifiantAudio = fichier => fichier.replace(/^(\.\.\/)+/, '');
 
@@ -308,17 +160,14 @@ document.addEventListener('DOMContentLoaded', () => {
         audioSource.src = piste.fichier;
         fondSonore.load();
 
-        // Caler la musique à la seconde exacte sauvegardée
         if (tempsDebut > 0) {
             fondSonore.addEventListener('loadedmetadata', () => {
                 fondSonore.currentTime = tempsDebut;
             }, { once: true });
         }
 
-        // Ne relancer la lecture que si elle n'était pas en pause
         if (!etaitEnPause) {
             fondSonore.play().catch(() => {
-                console.log("Lecture automatique bloquée par le navigateur. En attente d'un clic.");
                 document.body.addEventListener('click', () => {
                     fondSonore.play();
                 }, { once: true });
@@ -327,11 +176,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (selectAudio && audioSource && fondSonore) {
-        // Paramètres initiaux du lecteur
         fondSonore.volume = 0.35;
         fondSonore.playbackRate = 1;
 
-        // Génération dynamique des options du menu déroulant
         selectAudio.innerHTML = '';
         pistesAudio.forEach(piste => {
             const option = document.createElement('option');
@@ -340,10 +187,8 @@ document.addEventListener('DOMContentLoaded', () => {
             selectAudio.appendChild(option);
         });
 
-        // Préparation de la playlist aléatoire
         melangerPlaylist();
 
-        // Vérification d'une lecture en cours depuis la page précédente
         const fichierSauvegarde = sessionStorage.getItem('glsvp_audio_fichier');
         const tempsSauvegarde = parseFloat(sessionStorage.getItem('glsvp_audio_temps')) || 0;
         const etaitEnPause = sessionStorage.getItem('glsvp_audio_pause') === 'true';
@@ -353,29 +198,23 @@ document.addEventListener('DOMContentLoaded', () => {
         );
 
         if (pisteReprise) {
-            // Synchroniser l'index de la playlist avec la piste reprise
             const indexReprise = fileDeLecture.findIndex(p => p.fichier === pisteReprise.fichier);
             if (indexReprise !== -1) indexActuelDansFile = indexReprise;
-            
             chargerEtJouerMusique(pisteReprise, tempsSauvegarde, etaitEnPause);
         } else {
-            // Premier chargement du site : lancement aléatoire normal
-            const premierePiste = fileDeLecture[indexActuelDansFile];
-            chargerEtJouerMusique(premierePiste);
+            chargerEtJouerMusique(fileDeLecture[indexActuelDansFile]);
         }
 
-        // Sauvegarde automatique juste avant de changer de page
         window.addEventListener('beforeunload', () => {
             sessionStorage.setItem('glsvp_audio_fichier', identifiantAudio(selectAudio.value));
             sessionStorage.setItem('glsvp_audio_temps', fondSonore.currentTime);
             sessionStorage.setItem('glsvp_audio_pause', fondSonore.paused);
         });
-        
-        // Écouteur : Changement manuel par l'utilisateur
-        selectAudio.addEventListener('change', (event) => {
+
+        selectAudio.addEventListener('change', event => {
             const nouvellePisteFichier = event.target.value;
             const pisteTrouvee = pistesAudio.find(p => p.fichier === nouvellePisteFichier);
-            
+
             if (pisteTrouvee) {
                 const indexDansFile = fileDeLecture.findIndex(p => p.fichier === nouvellePisteFichier);
                 if (indexDansFile !== -1) {
@@ -383,12 +222,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 chargerEtJouerMusique(pisteTrouvee);
             }
-        }); 
+        });
 
-        // Écouteur : Fin de piste -> Enchaînement automatique intelligent
         fondSonore.addEventListener('ended', () => {
-            indexActuelDansFile++; 
-            
+            indexActuelDansFile++;
+
             if (indexActuelDansFile >= fileDeLecture.length) {
                 const dernierePisteFichier = fileDeLecture[fileDeLecture.length - 1].fichier;
                 do {
@@ -396,33 +234,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 } while (fileDeLecture[0].fichier === dernierePisteFichier && fileDeLecture.length > 1);
             }
 
-            const prochainePiste = fileDeLecture[indexActuelDansFile];
-            chargerEtJouerMusique(prochainePiste);
+            chargerEtJouerMusique(fileDeLecture[indexActuelDansFile]);
         });
     }
 
-        // ==========================================================================
-    // 2. LOGIQUE DU DIAPORAMA GLOBAL (IMAGES ALÉATOIRES FLUIDES)
+    // ==========================================================================
+    // 3. DIAPORAMA GLOBAL (20 IMAGES ALÉATOIRES PAR PAGE POUR LIMITER LE RÉSEAU)
     // ==========================================================================
     const pageActuelle = document.body.dataset.page || 'index';
-    const images = (typeof catalogueImages !== 'undefined' && catalogueImages[pageActuelle])
+    const cataloguePage = (typeof catalogueImages !== 'undefined' && catalogueImages[pageActuelle])
         ? [...catalogueImages[pageActuelle]]
         : [];
 
-    if (images.length > 0) {
+    if (cataloguePage.length > 0) {
         const container = document.getElementById('bg-slideshow');
-        
+
         if (container) {
             const layers = container.getElementsByClassName('slideshow-layer');
             let activeLayerIndex = 0;
             let currentIndex = 0;
 
-            // Mélange de Fisher-Yates (distribution aléatoire uniforme)
-            for (let i = images.length - 1; i > 0; i--) {
+            for (let i = cataloguePage.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
-                [images[i], images[j]] = [images[j], images[i]];
+                [cataloguePage[i], cataloguePage[j]] = [cataloguePage[j], cataloguePage[i]];
             }
-            
+            const images = cataloguePage.slice(0, 20);
+
             if (layers.length > 0) {
                 layers[activeLayerIndex].style.backgroundImage = `url('${images[0]}')`;
             }
@@ -437,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             setInterval(async () => {
-                if (images.length === 0 || layers.length < 2) return;
+                if (images.length < 2 || layers.length < 2) return;
 
                 currentIndex = (currentIndex + 1) % images.length;
                 const nextImageUrl = images[currentIndex];
@@ -456,37 +293,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-
-
     // ==========================================================================
-    // 3. LOGIQUE INTERNATIONALE (GESTION DE TRADUCTION SANS ONCLICK INLINE)
+    // 4. LOGIQUE INTERNATIONALE (GESTION DE TRADUCTION SANS ONCLICK INLINE)
     // ==========================================================================
     let currentLang = localStorage.getItem('userLanguage') || 'fr';
     let translations = {};
-
-    async function loadTranslations() {
-    try {
-        const response = await fetch(`${basePath}langue.json`);
-        if (!response.ok) throw new Error('Erreur de chargement du fichier de langues');
-        translations = await response.json();
-
-        const savedEdits = getSavedTranslationEdits();
-        Object.keys(savedEdits).forEach(lang => {
-            if (!translations[lang] || !savedEdits[lang] || typeof savedEdits[lang] !== 'object') return;
-            Object.keys(savedEdits[lang]).forEach(key => {
-                if (Object.prototype.hasOwnProperty.call(translations[lang], key)
-                    && typeof savedEdits[lang][key] === 'string') {
-                    translations[lang][key] = savedEdits[lang][key];
-                }
-            });
-        });
-
-        applyTranslations(currentLang);
-        window.dispatchEvent(new CustomEvent('glsvp-translations-loaded'));
-    } catch (error) {
-        console.error('Impossible de charger les traductions:', error);
-    }
-    }
 
     function getSavedTranslationEdits() {
         const saved = localStorage.getItem('glsvp_translation_edits');
@@ -501,21 +312,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function applyTranslations(lang) {
-    const elementsToTranslate = document.querySelectorAll('[data-translate]');
-    elementsToTranslate.forEach(element => {
-        const key = element.getAttribute('data-translate');
-        if (translations[lang] && Object.prototype.hasOwnProperty.call(translations[lang], key)) {
-            element.textContent = translations[lang][key];
-        }
-    });
-    document.documentElement.lang = lang;
+        const elementsToTranslate = document.querySelectorAll('[data-translate]');
+        elementsToTranslate.forEach(element => {
+            const key = element.getAttribute('data-translate');
+            if (translations[lang] && Object.prototype.hasOwnProperty.call(translations[lang], key)) {
+                element.textContent = translations[lang][key];
+            }
+        });
+        document.documentElement.lang = lang;
     }
 
-    window.changeLanguage = function(lang) {
-    currentLang = lang;
-    localStorage.setItem('userLanguage', lang);
-    applyTranslations(lang);
-    window.dispatchEvent(new CustomEvent('glsvp-language-changed', { detail: { lang } }));
+    async function loadTranslations() {
+        try {
+            const response = await fetch(`${basePath}langue.json`);
+            if (!response.ok) throw new Error('Erreur de chargement du fichier de langues');
+            translations = await response.json();
+
+            const savedEdits = getSavedTranslationEdits();
+            Object.keys(savedEdits).forEach(lang => {
+                if (!translations[lang] || !savedEdits[lang] || typeof savedEdits[lang] !== 'object') return;
+                Object.keys(savedEdits[lang]).forEach(key => {
+                    if (Object.prototype.hasOwnProperty.call(translations[lang], key)
+                        && typeof savedEdits[lang][key] === 'string') {
+                        translations[lang][key] = savedEdits[lang][key];
+                    }
+                });
+            });
+
+            applyTranslations(currentLang);
+            window.dispatchEvent(new CustomEvent('glsvp-translations-loaded'));
+        } catch (error) {
+            console.error('Impossible de charger les traductions:', error);
+        }
+    }
+
+    window.changeLanguage = function (lang) {
+        currentLang = lang;
+        localStorage.setItem('userLanguage', lang);
+        applyTranslations(lang);
+        window.dispatchEvent(new CustomEvent('glsvp-language-changed', { detail: { lang } }));
     };
 
     window.glsvpTranslationManager = {
@@ -538,12 +373,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Lancement initial des langues
     window.glsvpTranslationManager.ready = loadTranslations();
 
-    // ======================================================================
-    // 4. TABLEAU PÉRIODIQUE INTERACTIF
-    // ======================================================================
+    // ==========================================================================
+    // 5. TABLEAU PÉRIODIQUE INTERACTIF
+    // ==========================================================================
     const elementTooltip = document.getElementById('element-tooltip');
     const chemicalElements = document.querySelectorAll('.periodic-header .chem-el');
     let activeChemicalElement = null;
@@ -627,30 +461,25 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', () => {
         if (activeChemicalElement) positionElementTooltip(activeChemicalElement);
     });
-    window.addEventListener('glsvp-language-changed', () => {
-        if (activeChemicalElement) {
-            updateElementTooltip(activeChemicalElement);
-            positionElementTooltip(activeChemicalElement);
-        }
-    });
-    window.addEventListener('glsvp-translations-loaded', () => {
-        if (activeChemicalElement) {
-            updateElementTooltip(activeChemicalElement);
-            positionElementTooltip(activeChemicalElement);
-        }
+    ['glsvp-language-changed', 'glsvp-translations-loaded'].forEach(eventName => {
+        window.addEventListener(eventName, () => {
+            if (activeChemicalElement) {
+                updateElementTooltip(activeChemicalElement);
+                positionElementTooltip(activeChemicalElement);
+            }
+        });
     });
 
-    // Redirection mobile passerelle
-    const lienPasserelle = document.querySelector(".lien-passerelle");
+    // Redirection mobile Passerelle Portage
+    const lienPasserelle = document.querySelector('.lien-passerelle');
 
     if (lienPasserelle) {
-        lienPasserelle.addEventListener("click", (event) => {
-            if (window.matchMedia("(max-width: 768px)").matches) {
+        lienPasserelle.addEventListener('click', event => {
+            if (window.matchMedia('(max-width: 768px)').matches) {
                 event.preventDefault();
-                // Remplacez l'URL ci-dessous par le bon lien pour mobile
-                const urlMobile = "https://passerelleportage.fr/qui-sommes-nous/#:~:text=Nous%20voyons";
-                window.open(urlMobile, "_blank");
-                }
+                const urlMobile = 'https://passerelleportage.fr/qui-sommes-nous/#:~:text=Nous%20voyons';
+                window.open(urlMobile, '_blank');
+            }
         });
     }
-   });
+});
