@@ -1,0 +1,68 @@
+{
+  "fr": {
+    "element_Ne": "Neutre",
+    "btn_comp_elec": "Electricité",
+    "btn_comp_instru": "Instrumentation",
+    "comp-electricite_title": "Electricité",
+    "comp-electricite_heading": "Electricité",
+    "comp-electricite_text": "Lecture schéma électrique, câblage, dépannage et maintenance des installations électriques industrielles.",
+    "comp-instrumentation_title": "Instrumentation industrielle",
+    "comp-instrumentation_heading": "Mise en service et réglages de capteurs, actionneurs et systèmes de contrôle",
+    "comp-instrumentation_text": "Mise en service et réglages de capteurs, actionneurs, systèmes de contrôle et régulation pour les procédés industriels."
+  },
+  "en": {
+    "element_Ne": "Neutral",
+    "btn_comp_elec": "Electricity",
+    "btn_comp_instru": "Instrumentation",
+    "comp-electricite_title": "Electricity",
+    "comp-electricite_heading": "Electricity",
+    "comp-electricite_text": "Electrical schematic reading, wiring, troubleshooting, and maintenance of industrial electrical installations.",
+    "comp-instrumentation_title": "Industrial Instrumentation",
+    "comp-instrumentation_heading": "Commissioning and tuning of sensors, actuators, and control systems",
+    "comp-instrumentation_text": "Commissioning and tuning of sensors, actuators, control systems, and regulation loops for industrial processes."
+  },
+  "pt": {
+    "element_Ne": "Neutro",
+    "btn_comp_elec": "Eletricidade",
+    "btn_comp_instru": "Instrumentação",
+    "comp-electricite_title": "Eletricidade",
+    "comp-electricite_heading": "Eletricidade",
+    "comp-electricite_text": "Leitura de esquemas elétricos, cabeamento, diagnóstico de falhas e manutenção de instalações elétricas industriais.",
+    "comp-instrumentation_title": "Instrumentação industrial",
+    "comp-instrumentation_heading": "Comissionamento e ajuste de sensores, atuadores e sistemas de controle",
+    "comp-instrumentation_text": "Comissionamento e ajuste de sensores, atuadores, sistemas de controle e regulação para processos industriais."
+  },
+  "de": {
+    "element_Ne": "Neutral",
+    "btn_comp_elec": "Elektrotechnik",
+    "btn_comp_instru": "Instrumentierung",
+    "comp-electricite_title": "Elektrotechnik",
+    "comp-electricite_heading": "Elektrotechnik",
+    "comp-electricite_text": "Lesen von Schaltplänen, Verkabelung, Störungsbehebung und Wartung industrieller elektrischer Anlagen.",
+    "comp-instrumentation_title": "Industrielle Instrumentierung",
+    "comp-instrumentation_heading": "Inbetriebnahme und Einstellung von Sensoren, Aktoren und Steuerungssystemen",
+    "comp-instrumentation_text": "Inbetriebnahme und Einstellung von Sensoren, Aktoren, Steuerungssystemen und Regelkreisen für industrielle Prozesse."
+  },
+  "es": {
+    "element_Ne": "Neutro",
+    "btn_comp_elec": "Electricidad",
+    "btn_comp_instru": "Instrumentación",
+    "comp-electricite_title": "Electricidad",
+    "comp-electricite_heading": "Electricidad",
+    "comp-electricite_text": "Lectura de esquemas eléctricos, cableado, resolución de averías y mantenimiento de instalaciones eléctricas industriales.",
+    "comp-instrumentation_title": "Instrumentación industrial",
+    "comp-instrumentation_heading": "Puesta en marcha y ajuste de sensores, actuadores y sistemas de control",
+    "comp-instrumentation_text": "Puesta en marcha y ajuste de sensores, actuadores, sistemas de control y regulación para procesos industriales."
+  },
+  "nl": {
+    "element_Ne": "Neutraal",
+    "btn_comp_elec": "Elektriciteit",
+    "btn_comp_instru": "Instrumentatie",
+    "comp-electricite_title": "Elektriciteit",
+    "comp-electricite_heading": "Elektriciteit",
+    "comp-electricite_text": "Lezen van elektrische schema's, bekabeling, storingsopsporing en onderhoud van industriële elektrische installaties.",
+    "comp-instrumentation_title": "Industriële instrumentatie",
+    "comp-instrumentation_heading": "Inbedrijfstelling en afstelling van sensoren, actuatoren en besturingssystemen",
+    "comp-instrumentation_text": "Inbedrijfstelling en afstelling van sensoren, actuatoren, besturingssystemen en regelingen voor industriële processen."
+  }
+}
