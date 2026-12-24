@@ -1,226 +1,223 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://sitemaps.org">
-  <!-- Pages Françaises (FR) -->
   <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
+    <loc>https://glsvp.github.io/GLSVP/competences/comp-automatisme.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/competences/comp-electricite.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/competences/comp-instrumentation.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/competences/comp-process.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/competences/comp-qhse.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/experiences/2013-2018/exp-john-cockerill.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/experiences/2013-2018/exp-leroux-lotz.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/experiences/2013-2018/exp-vyncke.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/experiences/2013-2018/exp-weiss.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/experiences/2018-2021/exp-academie-guyane.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/experiences/2018-2021/exp-cegelec.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/experiences/2018-2021/exp-cnim.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/experiences/2018-2021/exp-compter.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/experiences/2018-2021/exp-tereos.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/experiences/2022-2026/exp-cea.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/experiences/2022-2026/exp-seelex.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/formations/form-diplomes.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/formations/form-habilitations.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
+    <loc>https://glsvp.github.io/GLSVP/projets/proj-energie-biomasse.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
+    <loc>https://glsvp.github.io/GLSVP/projets/proj-industrie-metallurgie.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
+    <loc>https://glsvp.github.io/GLSVP/projets/proj-nucleaire-spatial.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
+    <loc>https://glsvp.github.io/GLSVP/en/competences/comp-automatisme.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
+    <loc>https://glsvp.github.io/GLSVP/en/competences/comp-electricite.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
+    <loc>https://glsvp.github.io/GLSVP/en/competences/comp-instrumentation.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
+    <loc>https://glsvp.github.io/GLSVP/en/competences/comp-process.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
+    <loc>https://glsvp.github.io/GLSVP/en/competences/comp-qhse.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
+    <loc>https://glsvp.github.io/GLSVP/en/experiences/2013-2018/exp-john-cockerill.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/en/experiences/2013-2018/exp-leroux-lotz.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/en/experiences/2013-2018/exp-vyncke.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/en/experiences/2013-2018/exp-weiss.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/en/experiences/2018-2021/exp-academie-guyane.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/en/experiences/2018-2021/exp-cegelec.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/en/experiences/2018-2021/exp-cnim.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/en/experiences/2018-2021/exp-compter.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/en/experiences/2018-2021/exp-tereos.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/en/experiences/2022-2026/exp-cea.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/en/experiences/2022-2026/exp-seelex.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/en/formations/form-diplomes.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
+    <loc>https://glsvp.github.io/GLSVP/en/formations/form-habilitations.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Pages Anglaises (EN) -->
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
+    <loc>https://glsvp.github.io/GLSVP/en/</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
+    <loc>https://glsvp.github.io/GLSVP/en/projets/proj-energie-biomasse.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
+    <loc>https://glsvp.github.io/GLSVP/en/projets/proj-industrie-metallurgie.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
+    <loc>https://glsvp.github.io/GLSVP/en/projets/proj-nucleaire-spatial.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://glsvp.github.io/GLSVP</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.7</priority>
   </url>
 </urlset>

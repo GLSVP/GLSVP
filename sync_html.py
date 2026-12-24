@@ -375,6 +375,34 @@ def sync_english_file(fr_html_path: Path, en_texts: dict[str, str]) -> None:
     en_html_path.write_text(content, encoding="utf-8")
     print(f"OK [EN] : {en_html_path.relative_to(ROOT)}")
 
+from datetime import date
+
+def generate_sitemap(html_files: list[Path]) -> None:
+    today = date.today().isoformat()
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://sitemaps.org">']
+
+    for prefix, is_en in [("", False), ("/en", True)]:
+        for html_path in html_files:
+            rel_posix = html_path.relative_to(ROOT).as_posix()
+            if rel_posix == "index.html":
+                loc = f"{SITE_URL}{prefix}/"
+                priority = "0.9" if is_en else "1.0"
+            else:
+                loc = f"{SITE_URL}{prefix}/{rel_posix}"
+                priority = "0.7" if rel_posix.startswith("experiences/") else "0.8"
+
+            lines.extend([
+                "  <url>",
+                f"    <loc>{loc}</loc>",
+                f"    <lastmod>{today}</lastmod>",
+                f"    <priority>{priority}</priority>",
+                "  </url>",
+            ])
+
+    lines.append("</urlset>\n")
+    (ROOT / "sitemap_glsvp.xml").write_text("\n".join(lines), encoding="utf-8")
+    print(f"OK : sitemap_glsvp.xml généré ({len(html_files) * 2} URLs).")
+
 
 def main() -> None:
     data = json.loads((ROOT / "langue.json").read_text(encoding="utf-8"))
@@ -391,6 +419,8 @@ def main() -> None:
         rel_posix = html_path.relative_to(ROOT).as_posix()
         html_path.write_text(inject_hreflang(html_path.read_text(encoding="utf-8"), rel_posix), encoding="utf-8")
         sync_english_file(html_path, en_texts)
+
+    generate_sitemap(html_files) 
 
     print(f"\nTerminé : {len(html_files)} pages FR et {len(html_files)} pages EN synchronisées.")
 
