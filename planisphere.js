@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const routeElements = [];
     const nodeElements = new Map();
 
-    // Création des tracés courbes
+     // Création des tracés courbes
     for (let i = 1; i < steps.length; i++) {
         const prev = places[steps[i - 1].place];
         const curr = places[steps[i].place];
