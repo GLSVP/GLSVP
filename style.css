@@ -42,21 +42,192 @@ main .dropdown:hover {
     position: relative !important;
 }
 
-.planisphere-container {
-    display: block !important;
-    background-image: url("cartemonde.jpg");
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: contain;
-    background-color: #03152a;
-    width: 100% !important;
+/* ==========================================================================
+   PLANISPHÈRE INTERACTIF (1986 - 2026)
+   ========================================================================== */
+.planisphere-wrapper {
+    width: 100%;
     max-width: 750px;
-    height: 60vh;
+    margin: 0 auto 40px auto;
     border-radius: 12px;
     overflow: hidden;
-    margin: 0 auto 40px auto !important;
-    padding: 0;
+    background-color: #03152a;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     box-sizing: border-box;
+}
+
+.planisphere-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 540;
+    overflow: hidden;
+    transition: opacity 0.8s ease;
+}
+
+.planisphere-stage.is-fading {
+    opacity: 0.15;
+}
+
+.planisphere-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+}
+
+#planisphere-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.map-route {
+    fill: none;
+    stroke: #f97316;
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.85;
+    filter: drop-shadow(0 0 4px rgba(249, 115, 22, 0.7));
+}
+
+.map-route.is-transit {
+    stroke: #38bdf8;
+    stroke-dasharray: 4 4;
+    opacity: 0.7;
+}
+
+.map-node {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.map-node circle.node-dot {
+    fill: #f97316;
+    stroke: #ffffff;
+    stroke-width: 1.5;
+}
+
+.map-node.is-active circle.node-dot {
+    fill: #ffec3d;
+    r: 6;
+}
+
+.map-node circle.node-pulse {
+    fill: none;
+    stroke: #f97316;
+    stroke-width: 1.5;
+    opacity: 0;
+}
+
+.map-node.is-active circle.node-pulse {
+    animation: mapPulse 1.6s infinite ease-out;
+}
+
+@keyframes mapPulse {
+    0% { r: 4; opacity: 0.9; }
+    100% { r: 16; opacity: 0; }
+}
+
+.map-label {
+    fill: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    paint-order: stroke;
+    stroke: #03152a;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.planisphere-year-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(3, 21, 42, 0.82);
+    border: 1px solid rgba(249, 115, 22, 0.6);
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+    pointer-events: none;
+}
+
+#planisphere-year {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #f97316;
+    line-height: 1.1;
+}
+
+#planisphere-current-label {
+    font-size: 0.78rem;
+    color: #e2e8f0;
+}
+
+.planisphere-tooltip {
+    position: absolute;
+    z-index: 10;
+    max-width: 250px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid #f97316;
+    color: #ffffff;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    transform: translate(-50%, -115%);
+}
+
+.planisphere-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: #071d36;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 0.82rem;
+}
+
+.planisphere-btn {
+    padding: 4px 10px;
+    border: 1px solid #f97316;
+    border-radius: 6px;
+    background: #102a4c;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.planisphere-btn:hover {
+    background: #f97316;
+    color: #03152a;
+}
+
+#planisphere-scrubber {
+    flex: 1;
+    accent-color: #f97316;
+    cursor: pointer;
+}
+
+.planisphere-range-labels {
+    font-variant-numeric: tabular-nums;
+    color: #cbd5e1;
+    white-space: nowrap;
 }
 
 /* ==========================================================================

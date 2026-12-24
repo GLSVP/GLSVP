@@ -160,40 +160,6 @@
         <span class="element-tooltip-name"></span>
     </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <!-- Premier Main : Diaporama et Illustration -->
     <main>
         <div class="bug-container" id="bg-slideshow">
@@ -210,10 +176,29 @@
         </div>
     </main>
 
-    <!-- Deuxième Main : Supplément Planisphère géré par le CSS -->
-    <div class="planisphere-container">
-    
+    <section class="planisphere-wrapper" aria-label="Parcours géographique 1986–2026">
+    <div class="planisphere-stage" id="planisphere-stage">
+        <img src="cartemonde.jpg" alt="Carte du monde retraçant mes déplacements professionnels et personnels de 1986 à 2026" class="planisphere-bg">
+        <svg id="planisphere-svg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+
+        <!-- Compteur d'années synchronisé -->
+        <div class="planisphere-year-badge">
+            <span id="planisphere-year">1986</span>
+            <small id="planisphere-current-label">Nantes</small>
+        </div>
+
+        <!-- Infobulle interactive -->
+        <div id="planisphere-tooltip" class="planisphere-tooltip" role="tooltip" hidden></div>
     </div>
+
+    <!-- Barre de contrôle (Lecture/Pause + Frise chronologique) -->
+    <div class="planisphere-controls">
+        <button type="button" id="planisphere-toggle" class="planisphere-btn" aria-label="Mettre en pause l'animation">⏸ Pause</button>
+        <input type="range" id="planisphere-scrubber" min="0" max="1000" value="0" aria-label="Naviguer dans la chronologie 1986–2026">
+        <span class="planisphere-range-labels">1986 — 2026</span>
+    </div>
+</section>
+
     <nav class="discipline-link" aria-label="Navigation principale">
         <a href="index.html" class="btn-discipline" data-translate="btn_accueil">Accueil</a>
 
@@ -303,40 +288,6 @@
         </a>
     </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <!-- Pied de page avec arrière-plan vidéo
     <footer>
       
@@ -357,5 +308,5 @@
             });
         });
     </script>
-    
+     <script src="planisphere.js"></script>
 </body></html>
