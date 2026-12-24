@@ -3,9 +3,10 @@ const imagePathSegments = window.location.pathname.split('/').filter(Boolean);
 const imageRootDirectoryIndex = imagePathSegments.findIndex(
   segment => ['en','experiences', 'competences', 'formations', 'projets'].includes(segment),
 );
+const imageHasTrailingSlash = window.location.pathname.endsWith('/');
 const imageDirectoryDepth = imageRootDirectoryIndex === -1
   ? 0
-  : imagePathSegments.length - imageRootDirectoryIndex - 1;
+  : imagePathSegments.length - imageRootDirectoryIndex - (imageHasTrailingSlash ? 0 : 1);
 const imageBasePath = '../'.repeat(imageDirectoryDepth);
 const imagesDiaporama = Array.from(
   { length: 333 },

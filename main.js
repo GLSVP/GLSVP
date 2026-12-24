@@ -2,9 +2,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageDirectories = ['en','experiences', 'competences', 'formations', 'projets'];
     const pathSegments = window.location.pathname.split('/').filter(Boolean);
     const rootDirectoryIndex = pathSegments.findIndex(segment => pageDirectories.includes(segment));
+    const hasTrailingSlash = window.location.pathname.endsWith('/');
     const directoryDepth = rootDirectoryIndex === -1
         ? 0
-        : pathSegments.length - rootDirectoryIndex - 1;
+        : pathSegments.length - rootDirectoryIndex - (hasTrailingSlash ? 0 : 1);
     const basePath = '../'.repeat(directoryDepth);
 
     // ==========================================================================
@@ -27,15 +28,15 @@ document.addEventListener('DOMContentLoaded', () => {
             period.querySelector('.nav-period-toggle').setAttribute('aria-expanded', 'false');
         });
 
-        const directoryIndex = window.location.pathname.endsWith('/')
-            && !pathSegments.some(segment => pageDirectories.includes(segment));
+        const isHomeUrl = hasTrailingSlash
+            && (rootDirectoryIndex === -1 || rootDirectoryIndex === pathSegments.length - 1);
 
         navigation.querySelectorAll('a[href]').forEach(link => {
             const linkPath = new URL(link.href, window.location.href).pathname;
             const isCurrentHome = link.dataset.translate === 'btn_accueil'
                 && (pathSegments.length === 0
                     || pathSegments[pathSegments.length - 1] === 'index.html'
-                    || directoryIndex);
+                    || isHomeUrl);
             if (linkPath !== window.location.pathname && !isCurrentHome) return;
 
             link.classList.add('active');

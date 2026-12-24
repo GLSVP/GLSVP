@@ -321,13 +321,28 @@ def sync_english_file(fr_html_path: Path, en_texts: dict[str, str]) -> None:
 
     depth_en = len(rel_path.parts)
     base_en = "../" * depth_en
+    en_nav_base = "../" * (depth_en - 1)
     page_path = "" if rel_posix == "index.html" else rel_posix
+    page_key = "index" if rel_posix == "index.html" else rel_path.stem
     en_url = f"{SITE_URL}/en/{page_path}"
 
     content = fr_html_path.read_text(encoding="utf-8")
     content = re.sub(r'<html lang="[^"]+">', '<html lang="en">', content, count=1)
     content = re.sub(r'(<link rel="canonical" href=")[^"]+(")', rf"\1{en_url}\2", content, count=1)
     content = re.sub(r'(<meta property="og:url" content=")[^"]+(")', rf"\1{en_url}\2", content, count=1)
+    for selector, value in (
+        ('name="description"', en_texts[f"{page_key}_description"]),
+        ('property="og:title"', en_texts[f"{page_key}_title"]),
+        ('property="og:description"', en_texts[f"{page_key}_description"]),
+    ):
+        content, replacements = re.subn(
+            rf'(<meta {selector} content=")[^"]*(")',
+            lambda match: f'{match.group(1)}{html.escape(value, quote=True)}{match.group(2)}',
+            content,
+            count=1,
+        )
+        if replacements != 1:
+            raise ValueError(f"Balise meta {selector} introuvable dans {rel_path}")
 
     # Décalage d'un niveau des chemins relatifs locaux
     content = re.sub(
@@ -355,7 +370,7 @@ def sync_english_file(fr_html_path: Path, en_texts: dict[str, str]) -> None:
     )
     content = re.sub(
         r'\s*<nav class="discipline-link"[^>]*>.*?</nav>',
-        "\n" + build_nav(base_en),
+        "\n" + build_nav(en_nav_base),
         content,
         count=1,
         flags=re.DOTALL,
