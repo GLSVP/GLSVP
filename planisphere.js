@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!stage || !svg) return;
 
-    // Coordonnées sur viewBox 1000x540
+       // Coordonnées sur viewBox 1000x540
     const places = {
         nantes:      { x: 474, y: 183, name: 'Nantes', dx: -8, dy: -8, anchor: 'end' },
         vannes:      { x: 470, y: 180, name: 'Vannes', dx: -8, dy: 4, anchor: 'end' },
@@ -27,61 +27,97 @@ document.addEventListener('DOMContentLoaded', () => {
         ghana:       { x: 475, y: 312, name: 'Ghana', dx: -8, dy: 4, anchor: 'end' },
         congo:       { x: 532, y: 350, name: 'Congo', dx: 8, dy: 4, anchor: 'start' },
         lemans:      { x: 478, y: 181, name: 'Le Mans', dx: -8, dy: -2, anchor: 'end' },
-        martigues:   { x: 492, y: 197, name: 'Martigues / PACA', dx: 8, dy: 8, anchor: 'start' },
+        paca:        { x: 493, y: 196, name: 'PACA (ITER / CEA / Martigues)', dx: 8, dy: 8, anchor: 'start' },
         compiegne:   { x: 484, y: 175, name: 'Compiègne', dx: 8, dy: -4, anchor: 'start' },
         panama:      { x: 256, y: 306, name: 'Panama (Transit)', dx: -8, dy: 4, anchor: 'end' },
         stdomingue:  { x: 286, y: 274, name: 'Saint-Domingue', dx: -8, dy: -4, anchor: 'end' },
         guadeloupe:  { x: 312, y: 282, name: 'Guadeloupe', dx: 8, dy: -2, anchor: 'start' },
         arlanc:      { x: 486, y: 191, name: 'Arlanc', dx: -8, dy: 6, anchor: 'end' },
         angleterre:  { x: 472, y: 162, name: 'Angleterre', dx: -8, dy: -6, anchor: 'end' },
-        guyane:      { x: 338, y: 316, name: 'Guyane (Kourou)', dx: 8, dy: 2, anchor: 'start' },
-        cadarache:   { x: 494, y: 195, name: 'CEA Cadarache', dx: 8, dy: 4, anchor: 'start' },
+        guyane:      { x: 338, y: 316, name: 'Guyane', dx: 8, dy: 2, anchor: 'start' },
         maroc:       { x: 458, y: 232, name: 'Maroc', dx: -8, dy: 4, anchor: 'end' },
-        franceEst:   { x: 493, y: 179, name: 'Nevers / Alsace', dx: 8, dy: -2, anchor: 'start' }
+        nevers:      { x: 485, y: 185, name: 'Nevers', dx: -8, dy: 2, anchor: 'end' },
+        alsace:      { x: 496, y: 178, name: 'Alsace', dx: 8, dy: -2, anchor: 'start' }
     };
 
-    // Étapes chronologiques (weight = durée relative dans l'animation : accéléré de 1986 à 2013)
+    // Étapes chronologiques complètes avec retours aux bases et escales
     const steps = [
+        // 1986 - 2013 : Racines et études
         { year: 1986, place: 'nantes', weight: 1.2, info: '1986–1999 : Naissance à Nantes, école René Descartes & collège La Coutancière.' },
         { year: 1999, place: 'vannes', weight: 1.0, info: '1999–2003 : Vannes (Collège Cousteau & Lycée Alain-René Lesage).' },
         { year: 2003, place: 'nantes', weight: 1.2, info: '2003–2013 : Nantes (Lycée Monge & Université des Sciences). Passages en Allemagne et Suisse.' },
-        { year: 2013, place: 'ugine', weight: 1.0, info: '03/2013–08/2013 : Stage de fin d’études chez WEISS France à Ugine (chaudières bois).' },
+        { year: 2013, place: 'ugine', weight: 1.0, info: '03/2013–08/2013 : Stage de fin d’études chez WEISS France à Ugine.' },
+
+        // 2013 - 2017 : Vyncke (base Kortrijk, Belgique)
         { year: 2013, place: 'kortrijk', weight: 1.0, info: '11/2013 : Début chez Vyncke (Kortrijk, Belgique) — International Field Supervisor.' },
-        { year: 2014, place: 'werlte', weight: 0.9, info: '2014 : Visite de l’installation industrielle de méthanisation Audi à Werlte (Allemagne).' },
-        { year: 2015, place: 'goiania', weight: 1.0, info: '09/2015 : 1er séjour au Brésil (Goiânia, 3 sem.) & route vers Curitiba.' },
-        { year: 2015, place: 'curitiba', weight: 0.9, info: '09/2015 : Curitiba — Traduction juridique et visite de deux installations Vyncke.' },
-        { year: 2015, place: 'goiania', weight: 0.9, info: '11/2015 & 02/2016 : 2e et 3e séjours à Goiânia (Brésil).' },
-        { year: 2016, place: 'livorno', weight: 0.9, info: '06/2016 : Déplacement en Italie jusqu’à Livorno.' },
-        { year: 2016, place: 'suisse', weight: 0.6, transit: true, info: '06/2016 : Retour par la Suisse vers la Belgique.' },
-        { year: 2016, place: 'nigeria', weight: 1.0, info: '06/2016 : Mission d’une semaine au Nigeria (Vyncke).' },
-        { year: 2016, place: 'istanbul', weight: 0.6, transit: true, info: '07/2016 : Escale internationale à Istanbul en route vers l’Asie.' },
-        { year: 2016, place: 'bangladesh', weight: 1.1, info: '07/2016 : Mission de 3 semaines au Bangladesh.' },
-        { year: 2016, place: 'doha', weight: 0.7, transit: true, info: '07/2016 : Retour via Doha (Qatar) après l’accident.' },
-        { year: 2016, place: 'ghana', weight: 1.1, info: '09/2016–12/2016 : Mission de 4 mois au Ghana avec Vyncke.' },
-        { year: 2017, place: 'goiania', weight: 0.9, info: '01/2017 : 4e séjour à Goiânia (1 sem.) avant départ pour l’Afrique centrale.' },
-        { year: 2017, place: 'congo', weight: 1.1, info: '01/2017–04/2017 : Mission de 4 mois au Congo.' },
-        { year: 2017, place: 'istanbul', weight: 0.6, transit: true, info: '04/2017 : Escale retour à Istanbul.' },
-        { year: 2017, place: 'goiania', weight: 0.9, info: '05/2017–06/2017 : 5e séjour à Goiânia (2 mois).' },
-        { year: 2017, place: 'lemans', weight: 1.0, info: '07/2017–09/2017 : Leroux et Lotz au Mans (traitement catalytique NOx).' },
-        { year: 2017, place: 'goiania', weight: 0.9, info: '10/2017–12/2017 & 04–05/2018 : 6e et 7e séjours à Goiânia.' },
-        { year: 2018, place: 'martigues', weight: 1.0, info: '06/2018–09/2018 : John Cockerill — Centrale EDF cycle combiné à Martigues.' },
-        { year: 2019, place: 'goiania', weight: 0.8, info: '04/2019 : 8e séjour à Goiânia (1 mois).' },
-        { year: 2019, place: 'compiegne', weight: 1.0, info: '05/2019–09/2019 : Tereos à Compiègne (chaudières gaz 2x11 MWth).' },
-        { year: 2019, place: 'goiania', weight: 0.9, info: '10/2019–12/2019 : 9e séjour à Goiânia (3 mois).' },
-        { year: 2020, place: 'panama', weight: 0.6, transit: true, info: '01/01/2020 : Transit aéroport au Panama.' },
-        { year: 2020, place: 'stdomingue', weight: 0.6, transit: true, info: '01/01/2020 : Escale à Saint-Domingue.' },
-        { year: 2020, place: 'guadeloupe', weight: 1.1, info: '01/2020–03/2020 : CNIM en Guadeloupe (désulfuration 2x30 MWth).' },
-        { year: 2020, place: 'arlanc', weight: 0.9, info: '08/2020–12/2020 : Compte-R à Arlanc (chaudières biomasse).' },
-        { year: 2020, place: 'angleterre', weight: 1.0, info: '09/2020–11/2020 : Mission en Angleterre pour Compte-R.' },
-        { year: 2021, place: 'guyane', weight: 1.2, info: '2021 : Guyane — Enseignement à St-Laurent puis projet Ariane 6 (ELA 4) avec Cegelec à Kourou.' },
-        { year: 2021, place: 'goiania', weight: 1.0, info: '10/2021–03/2022 : 10e séjour à Goiânia (6 mois).' },
-        { year: 2022, place: 'cadarache', weight: 1.1, info: '04/2022–09/2022 : Ingénieur recherche au CEA Cadarache.' },
-        { year: 2023, place: 'maroc', weight: 1.0, info: '2023 : Début missions Consultant SEELEX — Intervention au Maroc.' },
-        { year: 2023, place: 'goiania', weight: 0.9, info: '10/2023 : 11e séjour à Goiânia (Goiás).' },
-        { year: 2024, place: 'guyane', weight: 0.9, info: '2024 : Nouvelle mission industrielle en Guyane (SEELEX).' },
-        { year: 2025, place: 'franceEst', weight: 1.0, info: '2025 : Missions SEELEX à Nevers puis en Alsace.' },
-        { year: 2026, place: 'martigues', weight: 1.2, info: '2026 : Mission SEELEX à Salon-de-Provence.' }
+        { year: 2014, place: 'werlte', weight: 0.8, info: '2014 : Visite de l’installation industrielle de méthanisation Audi à Werlte (Allemagne).' },
+        { year: 2014, place: 'kortrijk', weight: 0.4, transit: true, info: '2014 : Retour base Vyncke (Belgique).' },
+
+        { year: 2015, place: 'goiania', weight: 0.9, info: '09/2015 : 1er séjour au Brésil (Goiânia, 3 sem.).' },
+        { year: 2015, place: 'curitiba', weight: 0.8, info: '09/2015 : Trajet Goiânia → Curitiba (traduction juridique et visite de 2 installations Vyncke).' },
+        { year: 2015, place: 'goiania', weight: 0.5, transit: true, info: '09/2015 : Retour à Goiânia.' },
+        { year: 2015, place: 'kortrijk', weight: 0.4, transit: true, info: '09/2015 : Retour Belgique.' },
+
+        { year: 2015, place: 'goiania', weight: 0.8, info: '11/2015 : 2e séjour au Brésil (Goiânia, 2 sem.).' },
+        { year: 2015, place: 'kortrijk', weight: 0.4, transit: true, info: '11/2015 : Retour Belgique.' },
+
+        { year: 2016, place: 'goiania', weight: 0.8, info: '02/2016 : 3e séjour au Brésil (Goiânia, 1 sem.).' },
+        { year: 2016, place: 'kortrijk', weight: 0.4, transit: true, info: '02/2016 : Retour Belgique.' },
+
+        { year: 2016, place: 'livorno', weight: 0.8, info: '06/2016 : Déplacement en Italie jusqu’à Livorno.' },
+        { year: 2016, place: 'suisse', weight: 0.5, transit: true, info: '06/2016 : Passage par la Suisse au retour d’Italie.' },
+        { year: 2016, place: 'kortrijk', weight: 0.4, transit: true, info: '06/2016 : Retour Belgique.' },
+
+        { year: 2016, place: 'nigeria', weight: 0.9, info: '06/2016 : Mission d’une semaine au Nigeria (Vyncke).' },
+        { year: 2016, place: 'kortrijk', weight: 0.4, transit: true, info: '06/2016 : Retour Belgique avant le départ pour l’Asie.' },
+
+        { year: 2016, place: 'istanbul', weight: 0.5, transit: true, info: '07/2016 : Transit aéroport international d’Istanbul.' },
+        { year: 2016, place: 'bangladesh', weight: 1.0, info: '07/2016 : Mission de 3 semaines au Bangladesh.' },
+        { year: 2016, place: 'doha', weight: 0.6, transit: true, info: '07/2016 : Retour via Doha (Qatar) après l’accident.' },
+        { year: 2016, place: 'kortrijk', weight: 0.4, transit: true, info: '07/2016 : Retour Belgique.' },
+
+        { year: 2016, place: 'ghana', weight: 1.0, info: '09/2016–12/2016 : Mission de 4 mois au Ghana avec Vyncke.' },
+        { year: 2016, place: 'kortrijk', weight: 0.4, transit: true, info: '12/2016 : Retour Belgique.' },
+
+        { year: 2017, place: 'goiania', weight: 0.8, info: '01/2017 : 4e séjour au Brésil (Goiânia, 1 sem.) avant départ au Congo.' },
+        { year: 2017, place: 'congo', weight: 1.0, info: '01/2017–04/2017 : Mission de 4 mois au Congo.' },
+        { year: 2017, place: 'istanbul', weight: 0.5, transit: true, info: '04/2017 : Escale retour à Istanbul.' },
+        { year: 2017, place: 'kortrijk', weight: 0.4, transit: true, info: '04/2017 : Retour Belgique.' },
+
+        { year: 2017, place: 'goiania', weight: 0.8, info: '05/2017–06/2017 : 5e séjour au Brésil (Goiânia, 2 mois).' },
+
+        // 2017 - 2022 : Missions France, Caraïbes & séjours Brésil
+        { year: 2017, place: 'lemans', weight: 0.9, info: '07/2017–09/2017 : Leroux et Lotz au Mans (traitement catalytique NOx).' },
+        { year: 2017, place: 'goiania', weight: 0.8, info: '10/2017–12/2017 : 6e séjour au Brésil (Goiânia, 3 mois).' },
+        { year: 2018, place: 'paca', weight: 0.4, transit: true, info: '01/2018 : Retour en France.' },
+        { year: 2018, place: 'goiania', weight: 0.8, info: '04/2018–05/2018 : 7e séjour au Brésil (Goiânia, 2 mois).' },
+        { year: 2018, place: 'paca', weight: 0.9, info: '06/2018–09/2018 : John Cockerill — Centrale EDF cycle combiné à Martigues.' },
+        { year: 2019, place: 'goiania', weight: 0.8, info: '04/2019 : 8e séjour au Brésil (Goiânia, 1 mois).' },
+        { year: 2019, place: 'compiegne', weight: 0.9, info: '05/2019–09/2019 : Tereos à Compiègne (chaudières gaz 2x11 MWth).' },
+        { year: 2019, place: 'goiania', weight: 0.8, info: '10/2019–12/2019 : 9e séjour au Brésil (Goiânia, 3 mois).' },
+
+        { year: 2020, place: 'panama', weight: 0.5, transit: true, info: '01/01/2020 : Transit aéroport au Panama.' },
+        { year: 2020, place: 'stdomingue', weight: 0.5, transit: true, info: '01/01/2020 : Escale à Saint-Domingue.' },
+        { year: 2020, place: 'guadeloupe', weight: 1.0, info: '01/2020–03/2020 : CNIM au Moule en Guadeloupe (désulfuration 2x30 MWth).' },
+        { year: 2020, place: 'arlanc', weight: 0.8, info: '08/2020–12/2020 : Compte-R à Arlanc (chaudières biomasse).' },
+        { year: 2020, place: 'angleterre', weight: 0.9, info: '09/2020–11/2020 : Mission en Angleterre pour Compte-R.' },
+        { year: 2020, place: 'arlanc', weight: 0.4, transit: true, info: '11/2020 : Retour à Arlanc.' },
+
+        { year: 2021, place: 'guyane', weight: 1.1, info: '01/2021–09/2021 : Guyane — Enseignement à St-Laurent puis Ariane 6 (ELA 4) avec Cegelec à Kourou.' },
+        { year: 2021, place: 'goiania', weight: 0.9, info: '10/2021–03/2022 : 10e séjour au Brésil (Goiânia, 6 mois).' },
+        { year: 2022, place: 'paca', weight: 1.0, info: '04/2022–09/2022 : Ingénieur recherche au CEA Cadarache (PACA).' },
+
+        // 2023 - 2026 : SEELEX & retour PACA (ITER / CEA)
+        { year: 2023, place: 'maroc', weight: 1.0, info: '02/2023–05/2023 : Consultant SEELEX — Mission au Maroc.' },
+        { year: 2023, place: 'paca', weight: 0.4, transit: true, info: '05/2023 : Retour en France.' },
+        { year: 2023, place: 'guyane', weight: 1.0, info: '06/2023–09/2023 : Mission industrielle en Guyane (SEELEX).' },
+        { year: 2023, place: 'goiania', weight: 0.9, info: '10/2023 : 11e séjour au Brésil (Goiânia, Goiás).' },
+        { year: 2023, place: 'nevers', weight: 0.9, info: '11/2023 : Retour en France — Mission à Nevers (SEELEX).' },
+        { year: 2023, place: 'paca', weight: 0.8, info: '11/2023–04/2024 : Retour en région PACA.' },
+        { year: 2024, place: 'alsace', weight: 1.0, info: '04/2024–11/2024 : Mission industrielle en Alsace (SEELEX).' },
+        { year: 2024, place: 'paca', weight: 1.3, info: '11/2024–2026 : Retour en PACA (Salon-de-Provence, proche ITER et CEA Cadarache).' }
     ];
+
 
     const NS = svg.namespaceURI;
     const DEPLOY_DURATION = 22000; // 22 secondes de déploiement
