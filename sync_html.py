@@ -312,6 +312,43 @@ def inject_hreflang(content: str, rel_posix: str) -> str:
     content = re.sub(r'\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n?', "\n", content)
     return content.replace("</head>", f"{hreflang_block}</head>", 1)
 
+def translate_english_static_html(content: str) -> str:
+    def translate_jsonld(match: re.Match) -> str:
+        data = json.loads(match.group(1))
+        data["jobTitle"] = "Commissioning Engineer & International Site Supervisor"
+        data["knowsAbout"] = [
+            "Industrial commissioning",
+            "Siemens and Schneider automation",
+            "Biomass boilers and superheated steam",
+            "Nuclear energy and space",
+            "Instrumentation and PID control",
+            "QHSE",
+        ]
+        return f'<script type="application/ld+json">\n{json.dumps(data, ensure_ascii=False, indent=2)}\n</script>'
+
+    content = re.sub(
+        r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>',
+        translate_jsonld,
+        content,
+        count=1,
+        flags=re.DOTALL,
+    )
+
+    replacements = [
+        ('<button class="lang-link">Langues</button>', '<button class="lang-link">Languages</button>'),
+        ('Détails Diplômes (PDF)', 'Degree Details (PDF)'),
+        ('alt="Illustration professionnelle"', 'alt="Professional illustration"'),
+        ('aria-label="Navigation principale"', 'aria-label="Main navigation"'),
+        ('Chargement des questions…', 'Loading questions…'),
+        ('Prénom / pseudo ou entreprise (facultatif)', 'First name / nickname or company (optional)'),
+        ('Votre question (500 caractères maximum)', 'Your question (500 characters maximum)'),
+        ('>Publier la question</button>', '>Post question</button>'),
+    ]
+    for fr_str, en_str in replacements:
+        content = content.replace(fr_str, en_str)
+
+    return content
+
 
 def sync_english_file(fr_html_path: Path, en_texts: dict[str, str]) -> None:
     rel_path = fr_html_path.relative_to(ROOT)
@@ -386,6 +423,10 @@ def sync_english_file(fr_html_path: Path, en_texts: dict[str, str]) -> None:
     # Forcer la langue anglaise par défaut à l'ouverture d'une page /en/
     init_en_script = "    <script>if (!localStorage.getItem('userLanguage')) localStorage.setItem('userLanguage', 'en');</script>\n"
     content = content.replace('<script src="../', f'{init_en_script}    <script src="../', 1)
+
+    content = translate_english_static_html(content)
+    en_html_path.write_text(content, encoding="utf-8")
+
 
     en_html_path.write_text(content, encoding="utf-8")
     print(f"OK [EN] : {en_html_path.relative_to(ROOT)}")

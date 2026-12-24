@@ -295,10 +295,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================================================
-    // 4. LOGIQUE INTERNATIONALE (GESTION DE TRADUCTION SANS ONCLICK INLINE)
+    // 4. LOGIQUE INTERNATIONALE (SYNCHRONISÉE AVEC L'URL POUR LE SEO)
     // ==========================================================================
-    let currentLang = localStorage.getItem('userLanguage') || 'fr';
+    const isEnglishPath = rootDirectoryIndex !== -1 && pathSegments[rootDirectoryIndex] === 'en';
+    const dynamicLanguages = ['pt', 'de', 'es', 'nl'];
+    const savedLanguage = localStorage.getItem('userLanguage');
+
+    let currentLang = isEnglishPath
+        ? 'en'
+        : (dynamicLanguages.includes(savedLanguage) ? savedLanguage : 'fr');
+
+    localStorage.setItem('userLanguage', currentLang);
     let translations = {};
+
+    function getLocalizedUrl(targetLang) {
+        const subSegments = rootDirectoryIndex === -1
+            ? []
+            : pathSegments.slice(isEnglishPath ? rootDirectoryIndex + 1 : rootDirectoryIndex);
+
+        if (subSegments.length > 0 && subSegments[subSegments.length - 1] === 'index.html') {
+            subSegments.pop();
+        }
+
+        const relativeTarget = subSegments.join('/');
+        return targetLang === 'en'
+            ? `${basePath}en/${relativeTarget}`
+            : `${basePath}${relativeTarget}`;
+    }
 
     function getSavedTranslationEdits() {
         const saved = localStorage.getItem('glsvp_translation_edits');
@@ -348,8 +371,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     window.changeLanguage = function (lang) {
-        currentLang = lang;
+        const isEditMode = new URLSearchParams(window.location.search).get('edit') === 'true';
         localStorage.setItem('userLanguage', lang);
+
+        if (!isEditMode) {
+            if (lang === 'en' && !isEnglishPath) {
+                window.location.href = getLocalizedUrl('en');
+                return;
+            }
+            if (lang !== 'en' && isEnglishPath) {
+                window.location.href = getLocalizedUrl(lang);
+                return;
+            }
+        }
+
+        currentLang = lang;
         applyTranslations(lang);
         window.dispatchEvent(new CustomEvent('glsvp-language-changed', { detail: { lang } }));
     };
