@@ -1,7 +1,7 @@
 // Catalogue complet des images utilisées par les diaporamas.
 const imagePathSegments = window.location.pathname.split('/').filter(Boolean);
 const imageRootDirectoryIndex = imagePathSegments.findIndex(
-  segment => ['experiences', 'competences', 'formations', 'projets'].includes(segment),
+  segment => ['en','experiences', 'competences', 'formations', 'projets'].includes(segment),
 );
 const imageDirectoryDepth = imageRootDirectoryIndex === -1
   ? 0

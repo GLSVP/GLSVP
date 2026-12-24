@@ -935,3 +935,4 @@ body[data-page^="proj-"] .video-centre {
         line-height: 1.5;
     }
 }
+.experience-card ul { color: #ffffff; line-height: 1.7; padding-left: 1.25rem; }

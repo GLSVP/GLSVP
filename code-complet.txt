@@ -68,8 +68,9 @@
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -117,6 +118,12 @@
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -192,7 +199,9 @@
                 <a href="../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -210,7 +219,6 @@
                 <a href="../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -238,6 +246,590 @@
             <img src="../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Pied de page avec arrière-plan vidéo
+    <footer>
+      
+    </footer>  -->
+
+    <!-- CHARGEMENT DES LOGIQUES -->
+    <script src="../images.js"></script>
+    <script src="../main.js"></script>
+    <script src="../editor.js"></script>
+    <script type="module" src="../questions.js"></script>
+    <script>
+        // Gestion propre de l'écouteur de traduction pour remplacer les anciens onclick
+        document.querySelectorAll('[data-lang]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (typeof changeLanguage === 'function') {
+                    changeLanguage(link.getAttribute('data-lang'));
+                }
+            });
+        });
+    </script>
+    
+</body></html>
+
+===== competences\comp-electricite.html =====
+<!DOCTYPE html>
+<html lang="fr"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="comp-process_title">Process industriel</title>
+    <!-- Chargement de la feuille de style épurée -->
+    <link rel="stylesheet" href="../style.css?v=4.0">
+    <link rel="canonical" href="https://glsvp.github.io/GLSVP/competences/comp-electricite.html">
+    <meta name="description" content="Electricité : Lecture schéma électrique, câblage, dépannage et maintenance des installations électriques industrielles.">
+    <meta property="og:site_name" content="GLSVP">
+    <meta property="og:title" content="Electricité">
+    <meta property="og:description" content="Electricité : Lecture schéma électrique, câblage, dépannage et maintenance des installations électriques industrielles.">
+    <meta property="og:url" content="https://glsvp.github.io/GLSVP/competences/comp-electricite.html">
+    <meta property="og:image" content="https://glsvp.github.io/GLSVP/home.jpg">
+</head>
+<body data-page="comp-electricite">
+    <div class="top-floating-nav">
+        <div class="dropdown lang-floating-box">
+            <button class="lang-link">Langues</button>
+            <div class="dropdown-content">
+                <a href="#" data-lang="en">GB English</a>
+                <a href="#" data-lang="pt">BR Português</a>
+                <a href="#" data-lang="fr">FR Français</a>
+                <a href="#" data-lang="de">DE Deutsch</a>
+                <a href="#" data-lang="es">ES Español</a>
+                <a href="#" data-lang="nl">NL Nederlands</a>
+            </div>
+        </div>
+
+        <div class="dropdown cv-floating-box">
+            <button class="btn-cv">
+                <span data-translate="cv_btn">Bouton CV</span>
+            </button>
+            <div class="dropdown-content">
+                <a href="../CV_GLSVP-fr.pdf" target="_blank">Version Française (PDF)</a>
+                <a href="../CV_GLSVP-eng.pdf" target="_blank">English Version (PDF)</a>
+                <a href="../diplomes_details.pdf" target="_blank">Détails Diplômes (PDF)</a>
+            </div>
+        </div>
+
+        <div class="dropdown contact-floating-box">
+            <button class="btn-cv">
+                <span data-translate="contact_btn">Me contacter</span>
+            </button>
+            <div class="dropdown-content">
+                <a href="mailto:gael.steinbach@gmail.com" class="contact-link">
+                    <svg class="contact-icon contact-icon-email" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path d="M2 3h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" fill="#fff"/>
+                        <path d="M1.5 4 8 9l6.5-5" fill="none" stroke="#4285f4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M1.5 4 8 9" fill="none" stroke="#ea4335" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="m8 9 6.5-5" fill="none" stroke="#34a853" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M1.5 12V4" fill="none" stroke="#fbbc04" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M14.5 12V4" fill="none" stroke="#4285f4" stroke-width="1.7" stroke-linecap="round"/>
+                    </svg>
+                    <span>gael.steinbach@gmail.com</span>
+                </a>
+                <a href="https://www.linkedin.com/in/ga%C3%ABl-steinbach-0364835b/" target="_blank" rel="noopener noreferrer" class="contact-link">
+                    <svg class="contact-icon contact-icon-linkedin" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <circle cx="8" cy="5" r="2.5" fill="none" stroke="#0a66c2" stroke-width="1.6"/>
+                        <path d="M3.5 14c.35-2.6 2.1-4 4.5-4s4.15 1.4 4.5 4" fill="none" stroke="#0a66c2" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="tel:+33616131771" class="contact-link">
+                    <svg class="contact-icon contact-icon-phone" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path d="M4.2 1.5h2.1l1 3.2-1.6 1.4a10.1 10.1 0 0 0 4.2 4.2l1.4-1.6 3.2 1v2.1a1.7 1.7 0 0 1-1.8 1.7A11.2 11.2 0 0 1 2.5 3.3 1.7 1.7 0 0 1 4.2 1.5Z" fill="none" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>+33 6 16 13 17 71</span>
+                </a>
+            </div>
+        </div>
+        </div>
+    <!-- En-tête Vidéo principal -->
+    <header class="periodic-header">
+        <video autoplay loop muted playsinline class="bg-video">
+            <source src="../videos_opt/Flamme.mp4" type="video/mp4">
+        </video>
+        <p class="header-slogan" data-translate="title" style="position: absolute; top: 20px;">Vers l'infini et l'au-delà</p>
+        <div class="chem-el alkali" style="--c: 1; --r: 1;" data-element-name="Hydrogène"><span>1</span>H</div>
+        <div class="chem-el noble" style="--c: 18; --r: 1;" data-element-name="Hélium"><span>2</span>He</div>
+        <div class="chem-el alkali" style="--c: 1; --r: 2;" data-element-name="Lithium"><span>3</span>Li</div>
+        <div class="chem-el alkaline" style="--c: 2; --r: 2;" data-element-name="Béryllium"><span>4</span>Be</div>
+        <div class="chem-el boron-group" style="--c: 13; --r: 2;" data-element-name="Bore"><span>5</span>B</div>
+        <div class="chem-el carbon-group" style="--c: 14; --r: 2;" data-element-name="Carbone"><span>6</span>C</div>
+        <div class="chem-el pnictogen" style="--c: 15; --r: 2;" data-element-name="Azote"><span>7</span>N</div>
+        <div class="chem-el chalcogen" style="--c: 16; --r: 2;" data-element-name="Oxygène"><span>8</span>O</div>
+        <div class="chem-el halogen" style="--c: 17; --r: 2;" data-element-name="Fluor"><span>9</span>F</div>
+        <div class="chem-el noble" style="--c: 18; --r: 2;" data-element-name="Néon"><span>10</span>Ne</div>
+        <div class="chem-el alkali" style="--c: 1; --r: 3;" data-element-name="Sodium"><span>11</span>Na</div>
+        <div class="chem-el alkaline" style="--c: 2; --r: 3;" data-element-name="Magnésium"><span>12</span>Mg</div>
+        <div class="chem-el boron-group" style="--c: 13; --r: 3;" data-element-name="Aluminium"><span>13</span>Al</div>
+        <div class="chem-el carbon-group" style="--c: 14; --r: 3;" data-element-name="Silicium"><span>14</span>Si</div>
+        <div class="chem-el pnictogen" style="--c: 15; --r: 3;" data-element-name="Phosphore"><span>15</span>P</div>
+        <div class="chem-el chalcogen" style="--c: 16; --r: 3;" data-element-name="Soufre"><span>16</span>S</div>
+        <div class="chem-el halogen" style="--c: 17; --r: 3;" data-element-name="Chlore"><span>17</span>Cl</div>
+        <div class="chem-el noble" style="--c: 18; --r: 3;" data-element-name="Argon"><span>18</span>Ar</div>
+        <div class="chem-el alkali" style="--c: 1; --r: 4;" data-element-name="Potassium"><span>19</span>K</div>
+        <div class="chem-el alkaline" style="--c: 2; --r: 4;" data-element-name="Calcium"><span>20</span>Ca</div>
+        <div class="chem-el transition" style="--c: 3; --r: 4;" data-element-name="Scandium"><span>21</span>Sc</div>
+        <div class="chem-el transition" style="--c: 4; --r: 4;" data-element-name="Titane"><span>22</span>Ti</div>
+        <div class="chem-el transition" style="--c: 5; --r: 4;" data-element-name="Vanadium"><span>23</span>V</div>
+        <div class="chem-el transition" style="--c: 6; --r: 4;" data-element-name="Chrome"><span>24</span>Cr</div>
+        <div class="chem-el transition" style="--c: 7; --r: 4;" data-element-name="Manganèse"><span>25</span>Mn</div>
+        <div class="chem-el transition" style="--c: 8; --r: 4;" data-element-name="Fer"><span>26</span>Fe</div>
+        <div class="chem-el transition" style="--c: 9; --r: 4;" data-element-name="Cobalt"><span>27</span>Co</div>
+        <div class="chem-el transition" style="--c: 10; --r: 4;" data-element-name="Nickel"><span>28</span>Ni</div>
+        <div class="chem-el transition" style="--c: 11; --r: 4;" data-element-name="Cuivre"><span>29</span>Cu</div>
+        <div class="chem-el transition" style="--c: 12; --r: 4;" data-element-name="Zinc"><span>30</span>Zn</div>
+        <div class="chem-el boron-group" style="--c: 13; --r: 4;" data-element-name="Gallium"><span>31</span>Ga</div>
+        <div class="chem-el carbon-group" style="--c: 14; --r: 4;" data-element-name="Germanium"><span>32</span>Ge</div>
+        <div class="chem-el pnictogen" style="--c: 15; --r: 4;" data-element-name="Arsenic"><span>33</span>As</div>
+        <div class="chem-el chalcogen" style="--c: 16; --r: 4;" data-element-name="Sélénium"><span>34</span>Se</div>
+        <div class="chem-el halogen" style="--c: 17; --r: 4;" data-element-name="Brome"><span>35</span>Br</div>
+        <div class="chem-el noble" style="--c: 18; --r: 4;" data-element-name="Krypton"><span>36</span>Kr</div>
+        <p class="periodic-hint" data-translate="periodic_hint">Survolez les cases pour en savoir plus</p>
+    </header>
+    <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
+        <span class="element-tooltip-name"></span>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <!-- Premier Main : Diaporama et Illustration -->
+        <main>
+        <article class="carte-discipline experience-card">
+            <div class="bug-container" id="bg-slideshow">
+                <div class="slideshow-layer active"></div>
+                <div class="slideshow-layer"></div>
+            </div>
+            <h1 data-translate="comp-electricite_title">Electricité</h1>
+            <section><h2 data-translate="comp-electricite_heading">Electricité</h2><p data-translate="comp-electricite_text">Lecture schéma électrique, câblage, dépannage et maintenance des installations électriques industrielles.</p></section>
+        </article>
+    </main>
+
+    <section class="questions-wall" aria-labelledby="questions-title">
+        <h2 id="questions-title" data-translate="questions_title">Questions / Commentaires :</h2>
+        <div id="questions-list" class="questions-list" aria-live="polite"></div>
+        <p id="questions-list-status" class="questions-status" role="status">Chargement des questions…</p>
+        <form id="questions-form" class="questions-form">
+            <input type="text" name="name" maxlength="80" placeholder="Prénom / pseudo ou entreprise (facultatif)" aria-label="Prénom / pseudo ou entreprise (facultatif)">
+            <textarea name="message" maxlength="500" required placeholder="Votre question (500 caractères maximum)" aria-label="Votre question (500 caractères maximum)" aria-describedby="questions-form-status"></textarea>
+            <button type="submit">Publier la question</button>
+            <p id="questions-form-status" class="questions-status" role="status" aria-live="polite"></p>
+        </form>
+    </section>
+    <nav class="discipline-link" aria-label="Navigation principale">
+        <a href="../index.html" class="btn-discipline" data-translate="btn_accueil">Accueil</a>
+
+        <div class="nav-dropdown">
+            <button type="button" class="btn-discipline nav-dropdown-toggle" data-translate="btn_experiences" aria-haspopup="true" aria-expanded="false">Expériences</button>
+            <div class="nav-dropdown-menu nav-experience-menu">
+                <section class="nav-period">
+                    <button type="button" class="nav-period-toggle" data-translate="btn_exp_period_2022_2026" aria-expanded="false" aria-controls="nav-period-2022-2026">2022 – 2026</button>
+                    <div class="nav-period-list" id="nav-period-2022-2026">
+                        <a href="../experiences/2022-2026/exp-seelex.html" class="btn-discipline" data-translate="btn_exp_seelex">02/2023–10/2026 | Consultant | SEELEX</a>
+                        <a href="../experiences/2022-2026/exp-cea.html" class="btn-discipline" data-translate="btn_exp_cea">04/2022–09/2022 | Ingénieur recherche | CEA</a>
+                    </div>
+                </section>
+                <section class="nav-period">
+                    <button type="button" class="nav-period-toggle" data-translate="btn_exp_period_2018_2021" aria-expanded="false" aria-controls="nav-period-2018-2021">2018 – 2021</button>
+                    <div class="nav-period-list" id="nav-period-2018-2021">
+                        <a href="../experiences/2018-2021/exp-cegelec.html" class="btn-discipline" data-translate="btn_exp_cegelec">06/2021–09/2021 | Cadre scientifique / Ingénieur mise en service | Cegelec Projet espace</a>
+                        <a href="../experiences/2018-2021/exp-academie-guyane.html" class="btn-discipline" data-translate="btn_exp_academie_guyane">01/2021 | Enseignant contractuel Physique/Chimie | Académie de Guyane</a>
+                        <a href="../experiences/2018-2021/exp-compter.html" class="btn-discipline" data-translate="btn_exp_compter">08/2020–12/2020 | Ingénieur / Technicien mise en service | Compte-R</a>
+                        <a href="../experiences/2018-2021/exp-cnim.html" class="btn-discipline" data-translate="btn_exp_cnim">01/2020–03/2020 | Responsable mise en service | CNIM</a>
+                        <a href="../experiences/2018-2021/exp-tereos.html" class="btn-discipline" data-translate="btn_exp_tereos">05/2019–09/2019 | Coordinateur de chantier | Tereos</a>
+                    </div>
+                </section>
+                <section class="nav-period">
+                    <button type="button" class="nav-period-toggle" data-translate="btn_exp_period_2013_2018" aria-expanded="false" aria-controls="nav-period-2013-2018">2013 – 2018</button>
+                    <div class="nav-period-list" id="nav-period-2013-2018">
+                        <a href="../experiences/2013-2018/exp-john-cockerill.html" class="btn-discipline" data-translate="btn_exp_john_cockerill">06/2018–09/2018 | Ingénieur service après-vente | John Cockerill</a>
+                        <a href="../experiences/2013-2018/exp-leroux-lotz.html" class="btn-discipline" data-translate="btn_exp_leroux_lotz">07/2017–09/2017 | Assistance supervision montage et mise en route | Leroux et Lotz</a>
+                        <a href="../experiences/2013-2018/exp-vyncke.html" class="btn-discipline" data-translate="btn_exp_vyncke">11/2013–06/2017 | International Field Supervisor / Engineer | Vyncke</a>
+                        <a href="../experiences/2013-2018/exp-weiss.html" class="btn-discipline" data-translate="btn_exp_weiss">03/2013–08/2013 | Stage de fin d’étude | WEISS France</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <button type="button" class="btn-discipline nav-dropdown-toggle" data-translate="btn_competences" aria-haspopup="true" aria-expanded="false">Compétences techniques</button>
+            <div class="nav-dropdown-menu">
+                <a href="../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
+                <a href="../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
+                <a href="../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
+                <a href="../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <button type="button" class="btn-discipline nav-dropdown-toggle" data-translate="btn_formations" aria-haspopup="true" aria-expanded="false">Formations et diplômes</button>
+            <div class="nav-dropdown-menu">
+                <a href="../formations/form-diplomes.html" class="btn-discipline" data-translate="btn_form_diplomes">Diplômes</a>
+                <a href="../formations/form-habilitations.html" class="btn-discipline" data-translate="btn_form_habilitations">Habilitations</a>
+            </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <button type="button" class="btn-discipline nav-dropdown-toggle" data-translate="btn_projets" aria-haspopup="true" aria-expanded="false">Projets et installations</button>
+            <div class="nav-dropdown-menu">
+                <a href="../projets/proj-nucleaire-spatial.html" class="btn-discipline" data-translate="btn_proj_nucleaire_spatial">Nucléaire et spatial</a>
+                <a href="../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
+                <a href="../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Sélecteur musical & Lecteur audio intégré -->
+    <div class="choix-musique">
+        <div class="groupe-audio-gauche">
+            <label for="select-audio" data-translate="music_label" style="color: #fff; margin-left: 4px;">Bonjour, ...</label>
+            <select id="select-audio">
+                <option value="../musiques_opt/Menestrel.mp3">Menestrel</option>
+                <option value="../musiques_opt/Les_portes.mp3">Les portes</option>
+                <option value="../musiques_opt/Broderie.mp3">Broderie</option>
+                <option value="../musiques_opt/Visiteurs.mp3">Visiteurs</option>
+                <option value="../musiques_opt/Le_passage.mp3">Le passage</option>
+                <option value="../musiques_opt/Interdits.mp3">Interdits</option>
+                <option value="../musiques_opt/Emile.mp3">Emile</option>
+            </select>
+            <br>
+            <audio id="fond-sonore" controls>
+                <source id="audio-source" src="../musiques_opt/Menestrel.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+        <div class="video-centre">
+            <video autoplay loop muted playsinline src="../videos_opt/Videoalu.mp4"></video>
+        </div>
+        <a href="https://passerelleportage.fr" target="_blank" class="lien-passerelle">
+            <img src="../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
+        </a>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Pied de page avec arrière-plan vidéo
+    <footer>
+      
+    </footer>  -->
+
+    <!-- CHARGEMENT DES LOGIQUES -->
+    <script src="../images.js"></script>
+    <script src="../main.js"></script>
+    <script src="../editor.js"></script>
+    <script type="module" src="../questions.js"></script>
+    <script>
+        // Gestion propre de l'écouteur de traduction pour remplacer les anciens onclick
+        document.querySelectorAll('[data-lang]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (typeof changeLanguage === 'function') {
+                    changeLanguage(link.getAttribute('data-lang'));
+                }
+            });
+        });
+    </script>
+    
+</body></html>
+
+===== competences\comp-instrumentation.html =====
+<!DOCTYPE html>
+<html lang="fr"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="comp-instrumentation_title">Instrumentation industrielle</title>
+    <!-- Chargement de la feuille de style épurée -->
+    <link rel="stylesheet" href="../style.css?v=4.0">
+    <link rel="canonical" href="https://glsvp.github.io/GLSVP/competences/comp-instrumentation.html">
+    <meta name="description" content="Instrumentation industrielle : Mise en service et réglages de capteurs, actionneurs, systèmes de contrôle et régulation pour les procédés industriels.">
+    <meta property="og:site_name" content="GLSVP">
+    <meta property="og:title" content="Instrumentation industrielle">
+    <meta property="og:description" content="Instrumentation industrielle : Mise en service et réglages de capteurs, actionneurs, systèmes de contrôle et régulation pour les procédés industriels.">
+    <meta property="og:url" content="https://glsvp.github.io/GLSVP/competences/comp-instrumentation.html">
+    <meta property="og:image" content="https://glsvp.github.io/GLSVP/home.jpg">
+</head>
+<body data-page="comp-instrumentation">
+    <div class="top-floating-nav">
+        <div class="dropdown lang-floating-box">
+            <button class="lang-link">Langues</button>
+            <div class="dropdown-content">
+                <a href="#" data-lang="en">GB English</a>
+                <a href="#" data-lang="pt">BR Português</a>
+                <a href="#" data-lang="fr">FR Français</a>
+                <a href="#" data-lang="de">DE Deutsch</a>
+                <a href="#" data-lang="es">ES Español</a>
+                <a href="#" data-lang="nl">NL Nederlands</a>
+            </div>
+        </div>
+
+        <div class="dropdown cv-floating-box">
+            <button class="btn-cv">
+                <span data-translate="cv_btn">Bouton CV</span>
+            </button>
+            <div class="dropdown-content">
+                <a href="../CV_GLSVP-fr.pdf" target="_blank">Version Française (PDF)</a>
+                <a href="../CV_GLSVP-eng.pdf" target="_blank">English Version (PDF)</a>
+                <a href="../diplomes_details.pdf" target="_blank">Détails Diplômes (PDF)</a>
+            </div>
+        </div>
+
+        <div class="dropdown contact-floating-box">
+            <button class="btn-cv">
+                <span data-translate="contact_btn">Me contacter</span>
+            </button>
+            <div class="dropdown-content">
+                <a href="mailto:gael.steinbach@gmail.com" class="contact-link">
+                    <svg class="contact-icon contact-icon-email" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path d="M2 3h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" fill="#fff"/>
+                        <path d="M1.5 4 8 9l6.5-5" fill="none" stroke="#4285f4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M1.5 4 8 9" fill="none" stroke="#ea4335" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="m8 9 6.5-5" fill="none" stroke="#34a853" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M1.5 12V4" fill="none" stroke="#fbbc04" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M14.5 12V4" fill="none" stroke="#4285f4" stroke-width="1.7" stroke-linecap="round"/>
+                    </svg>
+                    <span>gael.steinbach@gmail.com</span>
+                </a>
+                <a href="https://www.linkedin.com/in/ga%C3%ABl-steinbach-0364835b/" target="_blank" rel="noopener noreferrer" class="contact-link">
+                    <svg class="contact-icon contact-icon-linkedin" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <circle cx="8" cy="5" r="2.5" fill="none" stroke="#0a66c2" stroke-width="1.6"/>
+                        <path d="M3.5 14c.35-2.6 2.1-4 4.5-4s4.15 1.4 4.5 4" fill="none" stroke="#0a66c2" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="tel:+33616131771" class="contact-link">
+                    <svg class="contact-icon contact-icon-phone" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path d="M4.2 1.5h2.1l1 3.2-1.6 1.4a10.1 10.1 0 0 0 4.2 4.2l1.4-1.6 3.2 1v2.1a1.7 1.7 0 0 1-1.8 1.7A11.2 11.2 0 0 1 2.5 3.3 1.7 1.7 0 0 1 4.2 1.5Z" fill="none" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>+33 6 16 13 17 71</span>
+                </a>
+            </div>
+        </div>
+        </div>
+    <!-- En-tête Vidéo principal -->
+    <header class="periodic-header">
+        <video autoplay loop muted playsinline class="bg-video">
+            <source src="../videos_opt/Flamme.mp4" type="video/mp4">
+        </video>
+        <p class="header-slogan" data-translate="title" style="position: absolute; top: 20px;">Vers l'infini et l'au-delà</p>
+        <div class="chem-el alkali" style="--c: 1; --r: 1;" data-element-name="Hydrogène"><span>1</span>H</div>
+        <div class="chem-el noble" style="--c: 18; --r: 1;" data-element-name="Hélium"><span>2</span>He</div>
+        <div class="chem-el alkali" style="--c: 1; --r: 2;" data-element-name="Lithium"><span>3</span>Li</div>
+        <div class="chem-el alkaline" style="--c: 2; --r: 2;" data-element-name="Béryllium"><span>4</span>Be</div>
+        <div class="chem-el boron-group" style="--c: 13; --r: 2;" data-element-name="Bore"><span>5</span>B</div>
+        <div class="chem-el carbon-group" style="--c: 14; --r: 2;" data-element-name="Carbone"><span>6</span>C</div>
+        <div class="chem-el pnictogen" style="--c: 15; --r: 2;" data-element-name="Azote"><span>7</span>N</div>
+        <div class="chem-el chalcogen" style="--c: 16; --r: 2;" data-element-name="Oxygène"><span>8</span>O</div>
+        <div class="chem-el halogen" style="--c: 17; --r: 2;" data-element-name="Fluor"><span>9</span>F</div>
+        <div class="chem-el noble" style="--c: 18; --r: 2;" data-element-name="Néon"><span>10</span>Ne</div>
+        <div class="chem-el alkali" style="--c: 1; --r: 3;" data-element-name="Sodium"><span>11</span>Na</div>
+        <div class="chem-el alkaline" style="--c: 2; --r: 3;" data-element-name="Magnésium"><span>12</span>Mg</div>
+        <div class="chem-el boron-group" style="--c: 13; --r: 3;" data-element-name="Aluminium"><span>13</span>Al</div>
+        <div class="chem-el carbon-group" style="--c: 14; --r: 3;" data-element-name="Silicium"><span>14</span>Si</div>
+        <div class="chem-el pnictogen" style="--c: 15; --r: 3;" data-element-name="Phosphore"><span>15</span>P</div>
+        <div class="chem-el chalcogen" style="--c: 16; --r: 3;" data-element-name="Soufre"><span>16</span>S</div>
+        <div class="chem-el halogen" style="--c: 17; --r: 3;" data-element-name="Chlore"><span>17</span>Cl</div>
+        <div class="chem-el noble" style="--c: 18; --r: 3;" data-element-name="Argon"><span>18</span>Ar</div>
+        <div class="chem-el alkali" style="--c: 1; --r: 4;" data-element-name="Potassium"><span>19</span>K</div>
+        <div class="chem-el alkaline" style="--c: 2; --r: 4;" data-element-name="Calcium"><span>20</span>Ca</div>
+        <div class="chem-el transition" style="--c: 3; --r: 4;" data-element-name="Scandium"><span>21</span>Sc</div>
+        <div class="chem-el transition" style="--c: 4; --r: 4;" data-element-name="Titane"><span>22</span>Ti</div>
+        <div class="chem-el transition" style="--c: 5; --r: 4;" data-element-name="Vanadium"><span>23</span>V</div>
+        <div class="chem-el transition" style="--c: 6; --r: 4;" data-element-name="Chrome"><span>24</span>Cr</div>
+        <div class="chem-el transition" style="--c: 7; --r: 4;" data-element-name="Manganèse"><span>25</span>Mn</div>
+        <div class="chem-el transition" style="--c: 8; --r: 4;" data-element-name="Fer"><span>26</span>Fe</div>
+        <div class="chem-el transition" style="--c: 9; --r: 4;" data-element-name="Cobalt"><span>27</span>Co</div>
+        <div class="chem-el transition" style="--c: 10; --r: 4;" data-element-name="Nickel"><span>28</span>Ni</div>
+        <div class="chem-el transition" style="--c: 11; --r: 4;" data-element-name="Cuivre"><span>29</span>Cu</div>
+        <div class="chem-el transition" style="--c: 12; --r: 4;" data-element-name="Zinc"><span>30</span>Zn</div>
+        <div class="chem-el boron-group" style="--c: 13; --r: 4;" data-element-name="Gallium"><span>31</span>Ga</div>
+        <div class="chem-el carbon-group" style="--c: 14; --r: 4;" data-element-name="Germanium"><span>32</span>Ge</div>
+        <div class="chem-el pnictogen" style="--c: 15; --r: 4;" data-element-name="Arsenic"><span>33</span>As</div>
+        <div class="chem-el chalcogen" style="--c: 16; --r: 4;" data-element-name="Sélénium"><span>34</span>Se</div>
+        <div class="chem-el halogen" style="--c: 17; --r: 4;" data-element-name="Brome"><span>35</span>Br</div>
+        <div class="chem-el noble" style="--c: 18; --r: 4;" data-element-name="Krypton"><span>36</span>Kr</div>
+        <p class="periodic-hint" data-translate="periodic_hint">Survolez les cases pour en savoir plus</p>
+    </header>
+    <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
+        <span class="element-tooltip-name"></span>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <!-- Premier Main : Diaporama et Illustration -->
+        <main>
+        <article class="carte-discipline experience-card">
+            <div class="bug-container" id="bg-slideshow">
+                <div class="slideshow-layer active"></div>
+                <div class="slideshow-layer"></div>
+            </div>
+            <h1 data-translate="comp-instrumentation_title">Instrumentation industrielle</h1>
+            <section><h2 data-translate="comp-instrumentation_heading">Mise en service et réglages de capteurs, actionneurs et systèmes de contrôle</h2><p data-translate="comp-instrumentation_text">Mise en service et réglages de capteurs, actionneurs, systèmes de contrôle et régulation pour les procédés industriels.</p></section>
+        </article>
+    </main>
+
+    <section class="questions-wall" aria-labelledby="questions-title">
+        <h2 id="questions-title" data-translate="questions_title">Questions / Commentaires :</h2>
+        <div id="questions-list" class="questions-list" aria-live="polite"></div>
+        <p id="questions-list-status" class="questions-status" role="status">Chargement des questions…</p>
+        <form id="questions-form" class="questions-form">
+            <input type="text" name="name" maxlength="80" placeholder="Prénom / pseudo ou entreprise (facultatif)" aria-label="Prénom / pseudo ou entreprise (facultatif)">
+            <textarea name="message" maxlength="500" required placeholder="Votre question (500 caractères maximum)" aria-label="Votre question (500 caractères maximum)" aria-describedby="questions-form-status"></textarea>
+            <button type="submit">Publier la question</button>
+            <p id="questions-form-status" class="questions-status" role="status" aria-live="polite"></p>
+        </form>
+    </section>
+    <nav class="discipline-link" aria-label="Navigation principale">
+        <a href="../index.html" class="btn-discipline" data-translate="btn_accueil">Accueil</a>
+
+        <div class="nav-dropdown">
+            <button type="button" class="btn-discipline nav-dropdown-toggle" data-translate="btn_experiences" aria-haspopup="true" aria-expanded="false">Expériences</button>
+            <div class="nav-dropdown-menu nav-experience-menu">
+                <section class="nav-period">
+                    <button type="button" class="nav-period-toggle" data-translate="btn_exp_period_2022_2026" aria-expanded="false" aria-controls="nav-period-2022-2026">2022 – 2026</button>
+                    <div class="nav-period-list" id="nav-period-2022-2026">
+                        <a href="../experiences/2022-2026/exp-seelex.html" class="btn-discipline" data-translate="btn_exp_seelex">02/2023–10/2026 | Consultant | SEELEX</a>
+                        <a href="../experiences/2022-2026/exp-cea.html" class="btn-discipline" data-translate="btn_exp_cea">04/2022–09/2022 | Ingénieur recherche | CEA</a>
+                    </div>
+                </section>
+                <section class="nav-period">
+                    <button type="button" class="nav-period-toggle" data-translate="btn_exp_period_2018_2021" aria-expanded="false" aria-controls="nav-period-2018-2021">2018 – 2021</button>
+                    <div class="nav-period-list" id="nav-period-2018-2021">
+                        <a href="../experiences/2018-2021/exp-cegelec.html" class="btn-discipline" data-translate="btn_exp_cegelec">06/2021–09/2021 | Cadre scientifique / Ingénieur mise en service | Cegelec Projet espace</a>
+                        <a href="../experiences/2018-2021/exp-academie-guyane.html" class="btn-discipline" data-translate="btn_exp_academie_guyane">01/2021 | Enseignant contractuel Physique/Chimie | Académie de Guyane</a>
+                        <a href="../experiences/2018-2021/exp-compter.html" class="btn-discipline" data-translate="btn_exp_compter">08/2020–12/2020 | Ingénieur / Technicien mise en service | Compte-R</a>
+                        <a href="../experiences/2018-2021/exp-cnim.html" class="btn-discipline" data-translate="btn_exp_cnim">01/2020–03/2020 | Responsable mise en service | CNIM</a>
+                        <a href="../experiences/2018-2021/exp-tereos.html" class="btn-discipline" data-translate="btn_exp_tereos">05/2019–09/2019 | Coordinateur de chantier | Tereos</a>
+                    </div>
+                </section>
+                <section class="nav-period">
+                    <button type="button" class="nav-period-toggle" data-translate="btn_exp_period_2013_2018" aria-expanded="false" aria-controls="nav-period-2013-2018">2013 – 2018</button>
+                    <div class="nav-period-list" id="nav-period-2013-2018">
+                        <a href="../experiences/2013-2018/exp-john-cockerill.html" class="btn-discipline" data-translate="btn_exp_john_cockerill">06/2018–09/2018 | Ingénieur service après-vente | John Cockerill</a>
+                        <a href="../experiences/2013-2018/exp-leroux-lotz.html" class="btn-discipline" data-translate="btn_exp_leroux_lotz">07/2017–09/2017 | Assistance supervision montage et mise en route | Leroux et Lotz</a>
+                        <a href="../experiences/2013-2018/exp-vyncke.html" class="btn-discipline" data-translate="btn_exp_vyncke">11/2013–06/2017 | International Field Supervisor / Engineer | Vyncke</a>
+                        <a href="../experiences/2013-2018/exp-weiss.html" class="btn-discipline" data-translate="btn_exp_weiss">03/2013–08/2013 | Stage de fin d’étude | WEISS France</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <button type="button" class="btn-discipline nav-dropdown-toggle" data-translate="btn_competences" aria-haspopup="true" aria-expanded="false">Compétences techniques</button>
+            <div class="nav-dropdown-menu">
+                <a href="../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
+                <a href="../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
+                <a href="../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
+                <a href="../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <button type="button" class="btn-discipline nav-dropdown-toggle" data-translate="btn_formations" aria-haspopup="true" aria-expanded="false">Formations et diplômes</button>
+            <div class="nav-dropdown-menu">
+                <a href="../formations/form-diplomes.html" class="btn-discipline" data-translate="btn_form_diplomes">Diplômes</a>
+                <a href="../formations/form-habilitations.html" class="btn-discipline" data-translate="btn_form_habilitations">Habilitations</a>
+            </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <button type="button" class="btn-discipline nav-dropdown-toggle" data-translate="btn_projets" aria-haspopup="true" aria-expanded="false">Projets et installations</button>
+            <div class="nav-dropdown-menu">
+                <a href="../projets/proj-nucleaire-spatial.html" class="btn-discipline" data-translate="btn_proj_nucleaire_spatial">Nucléaire et spatial</a>
+                <a href="../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
+                <a href="../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Sélecteur musical & Lecteur audio intégré -->
+    <div class="choix-musique">
+        <div class="groupe-audio-gauche">
+            <label for="select-audio" data-translate="music_label" style="color: #fff; margin-left: 4px;">Bonjour, ...</label>
+            <select id="select-audio">
+                <option value="../musiques_opt/Menestrel.mp3">Menestrel</option>
+                <option value="../musiques_opt/Les_portes.mp3">Les portes</option>
+                <option value="../musiques_opt/Broderie.mp3">Broderie</option>
+                <option value="../musiques_opt/Visiteurs.mp3">Visiteurs</option>
+                <option value="../musiques_opt/Le_passage.mp3">Le passage</option>
+                <option value="../musiques_opt/Interdits.mp3">Interdits</option>
+                <option value="../musiques_opt/Emile.mp3">Emile</option>
+            </select>
+            <br>
+            <audio id="fond-sonore" controls>
+                <source id="audio-source" src="../musiques_opt/Menestrel.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+        <div class="video-centre">
+            <video autoplay loop muted playsinline src="../videos_opt/Videoalu.mp4"></video>
+        </div>
+        <a href="https://passerelleportage.fr" target="_blank" class="lien-passerelle">
+            <img src="../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
+        </a>
+    </div>
+
+
+
+
+
+
 
 
 
@@ -343,8 +935,9 @@
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -392,6 +985,12 @@
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -467,7 +1066,9 @@
                 <a href="../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -485,7 +1086,6 @@
                 <a href="../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -513,6 +1113,12 @@
             <img src="../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -618,8 +1224,9 @@
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -667,6 +1274,12 @@
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -742,7 +1355,9 @@
                 <a href="../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -760,7 +1375,6 @@
                 <a href="../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -788,6 +1402,12 @@
             <img src="../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -1176,8 +1796,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -1225,6 +1846,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -1304,7 +1931,9 @@ if __name__ == "__main__":
                 <a href="../../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -1322,7 +1951,6 @@ if __name__ == "__main__":
                 <a href="../../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -1350,6 +1978,12 @@ if __name__ == "__main__":
             <img src="../../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -1455,8 +2089,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -1504,6 +2139,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -1583,7 +2224,9 @@ if __name__ == "__main__":
                 <a href="../../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -1601,7 +2244,6 @@ if __name__ == "__main__":
                 <a href="../../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -1629,6 +2271,12 @@ if __name__ == "__main__":
             <img src="../../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -1734,8 +2382,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -1783,6 +2432,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -1862,7 +2517,9 @@ if __name__ == "__main__":
                 <a href="../../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -1880,7 +2537,6 @@ if __name__ == "__main__":
                 <a href="../../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -1908,6 +2564,12 @@ if __name__ == "__main__":
             <img src="../../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -2013,8 +2675,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -2062,6 +2725,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -2141,7 +2810,9 @@ if __name__ == "__main__":
                 <a href="../../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -2159,7 +2830,6 @@ if __name__ == "__main__":
                 <a href="../../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -2187,6 +2857,12 @@ if __name__ == "__main__":
             <img src="../../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -2292,8 +2968,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -2341,6 +3018,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -2420,7 +3103,9 @@ if __name__ == "__main__":
                 <a href="../../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -2438,7 +3123,6 @@ if __name__ == "__main__":
                 <a href="../../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -2466,6 +3150,12 @@ if __name__ == "__main__":
             <img src="../../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -2571,8 +3261,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -2620,6 +3311,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -2699,7 +3396,9 @@ if __name__ == "__main__":
                 <a href="../../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -2717,7 +3416,6 @@ if __name__ == "__main__":
                 <a href="../../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -2745,6 +3443,12 @@ if __name__ == "__main__":
             <img src="../../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -2850,8 +3554,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -2899,6 +3604,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -2978,7 +3689,9 @@ if __name__ == "__main__":
                 <a href="../../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -2996,7 +3709,6 @@ if __name__ == "__main__":
                 <a href="../../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -3024,6 +3736,12 @@ if __name__ == "__main__":
             <img src="../../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -3129,8 +3847,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -3178,6 +3897,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -3257,7 +3982,9 @@ if __name__ == "__main__":
                 <a href="../../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -3275,7 +4002,6 @@ if __name__ == "__main__":
                 <a href="../../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -3303,6 +4029,12 @@ if __name__ == "__main__":
             <img src="../../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -3408,8 +4140,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -3457,6 +4190,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -3536,7 +4275,9 @@ if __name__ == "__main__":
                 <a href="../../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -3554,7 +4295,6 @@ if __name__ == "__main__":
                 <a href="../../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -3582,6 +4322,12 @@ if __name__ == "__main__":
             <img src="../../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -3687,8 +4433,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -3736,6 +4483,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -3815,7 +4568,9 @@ if __name__ == "__main__":
                 <a href="../../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -3833,7 +4588,6 @@ if __name__ == "__main__":
                 <a href="../../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -3861,6 +4615,12 @@ if __name__ == "__main__":
             <img src="../../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -3966,8 +4726,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -4015,6 +4776,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -4093,7 +4860,9 @@ if __name__ == "__main__":
                 <a href="../../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -4111,7 +4880,6 @@ if __name__ == "__main__":
                 <a href="../../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -4150,6 +4918,12 @@ if __name__ == "__main__":
 
 
 
+
+
+
+
+
+
     <!-- Pied de page avec arrière-plan vidéo
     <footer>
       
@@ -4173,6 +4947,111 @@ if __name__ == "__main__":
     </script>
     
 </body></html>
+
+===== extract_html_json.py =====
+#!/usr/bin/env python3
+"""Extrait les balises data-translate d'une ou plusieurs pages HTML vers langue.json."""
+
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent
+LANG_FILE = ROOT / "langue.json"
+EXCLUDED_FILES = {"googleef307a398e12bc6d.html"}
+
+
+class TranslateExtractor(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.extracted: dict[str, str] = {}
+        self._current_tag: str | None = None
+        self._current_key: str | None = None
+        self._buffer: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if self._current_key is not None:
+            return
+        attr_dict = dict(attrs)
+        key = attr_dict.get("data-translate")
+        if key:
+            self._current_tag = tag
+            self._current_key = key
+            self._buffer = []
+
+    def handle_data(self, data: str) -> None:
+        if self._current_key is not None:
+            self._buffer.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self._current_key is not None and tag == self._current_tag:
+            text = "".join(self._buffer)
+            if text.strip():
+                self.extracted[self._current_key] = text
+            self._current_tag = None
+            self._current_key = None
+            self._buffer = []
+
+
+def extract_from_file(html_path: Path) -> dict[str, str]:
+    parser = TranslateExtractor()
+    parser.feed(html_path.read_text(encoding="utf-8"))
+    return parser.extracted
+
+
+def main() -> None:
+    if not LANG_FILE.exists():
+        print(f"Erreur : {LANG_FILE.name} introuvable.")
+        return
+
+    if len(sys.argv) > 1:
+        targets = [Path(arg).resolve() for arg in sys.argv[1:]]
+    else:
+        targets = sorted(
+            p for p in ROOT.rglob("*.html") if p.name not in EXCLUDED_FILES
+        )
+
+    extracted_all: dict[str, str] = {}
+    for path in targets:
+        if not path.exists():
+            print(f"Fichier ignoré (introuvable) : {path}")
+            continue
+        extracted_all.update(extract_from_file(path))
+
+    data = json.loads(LANG_FILE.read_text(encoding="utf-8"))
+    fr_dict = data.setdefault("fr", {})
+
+    added_keys = []
+    updated_keys = []
+
+    for key, text in extracted_all.items():
+        if key not in fr_dict:
+            added_keys.append(key)
+        elif fr_dict[key] != text:
+            updated_keys.append(key)
+
+        fr_dict[key] = text
+
+        # Ajoute la clé dans les autres langues si elle n'existe pas encore
+        # (indispensable pour qu'elle soit modifiable via editor.js)
+        for lang, lang_dict in data.items():
+            if lang != "fr" and isinstance(lang_dict, dict) and key not in lang_dict:
+                lang_dict[key] = text
+
+    LANG_FILE.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    print(f"Terminé : {len(added_keys)} ajoutée(s), {len(updated_keys)} mise(s) à jour.")
+    if added_keys:
+        print("Nouvelles clés :", ", ".join(added_keys))
+
+
+if __name__ == "__main__":
+    main()
+
 
 ===== formations\form-diplomes.html =====
 <!DOCTYPE html>
@@ -4244,8 +5123,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -4293,6 +5173,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -4368,7 +5254,9 @@ if __name__ == "__main__":
                 <a href="../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -4386,7 +5274,6 @@ if __name__ == "__main__":
                 <a href="../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -4414,6 +5301,12 @@ if __name__ == "__main__":
             <img src="../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -4519,8 +5412,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -4568,6 +5462,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -4643,7 +5543,9 @@ if __name__ == "__main__":
                 <a href="../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -4661,7 +5563,6 @@ if __name__ == "__main__":
                 <a href="../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -4689,6 +5590,12 @@ if __name__ == "__main__":
             <img src="../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -4757,6 +5664,8 @@ const catalogueImages = {
   "exp-weiss": imagesDiaporama,
   "comp-automatisme": imagesDiaporama,
   "comp-process": imagesDiaporama,
+  "comp-electricite": imagesDiaporama,
+  "comp-instrumentation": imagesDiaporama,
   "comp-qhse": imagesDiaporama,
   "form-diplomes": imagesDiaporama,
   "form-habilitations": imagesDiaporama,
@@ -4850,8 +5759,9 @@ const catalogueImages = {
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -4899,6 +5809,12 @@ const catalogueImages = {
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -4971,7 +5887,9 @@ const catalogueImages = {
                 <a href="competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -4989,7 +5907,6 @@ const catalogueImages = {
                 <a href="projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -5017,6 +5934,12 @@ const catalogueImages = {
             <img src="logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -5069,7 +5992,7 @@ const catalogueImages = {
     "share_title": "Partager un document",
     "share_desc": "Pour envoyer un fichier en toute sécurité, cliquez juste :",
     "share_btn": "📄 Déposer un fichier",
-    "music_label": "      Bonjour, ...",
+    "music_label": "Bonjour, ...",
     "btn_accueil": "Accueil",
     "btn_experiences": "Expériences",
     "btn_competences": "Compétences techniques",
@@ -5211,7 +6134,7 @@ const catalogueImages = {
     "element_N": "Nomade",
     "element_O": "Ouvert",
     "element_F": "Fiable",
-    "element_Ne": "Négatif",
+    "element_Ne": "Neutre",
     "element_Na": "Naturel",
     "element_Mg": "Magie",
     "element_Al": "Alignement",
@@ -5237,7 +6160,15 @@ const catalogueImages = {
     "element_As": "Asperger (L'autiste)",
     "element_Se": "Seelex",
     "element_Br": "Brave",
-    "element_Kr": "Kryptonite"
+    "element_Kr": "Kryptonite",
+    "comp-instrumentation_title": "Instrumentation industrielle",
+    "comp-instrumentation_heading": "Mise en service et réglages de capteurs, actionneurs et systèmes de contrôle",
+    "comp-instrumentation_text": "Mise en service et réglages de capteurs, actionneurs, systèmes de contrôle et régulation pour les procédés industriels.",
+    "btn_comp_elec": "Electricité",
+    "btn_comp_instru": "Instrumentation",
+    "comp-electricite_title": "Electricité",
+    "comp-electricite_heading": "Electricité",
+    "comp-electricite_text": "Lecture schéma électrique, câblage, dépannage et maintenance des installations électriques industrielles."
   },
   "en": {
     "title": "To infinity and beyond",
@@ -5397,7 +6328,7 @@ const catalogueImages = {
     "element_N": "Nomad",
     "element_O": "Open",
     "element_F": "Reliable",
-    "element_Ne": "Negative",
+    "element_Ne": "Neutral",
     "element_Na": "Natural",
     "element_Mg": "Magic",
     "element_Al": "Alignment",
@@ -5423,7 +6354,15 @@ const catalogueImages = {
     "element_As": "Asperger (Autistic)",
     "element_Se": "Seelex",
     "element_Br": "Brave",
-    "element_Kr": "Kryptonite"
+    "element_Kr": "Kryptonite",
+    "comp-instrumentation_title": "Industrial Instrumentation",
+    "comp-instrumentation_heading": "Commissioning and tuning of sensors, actuators, and control systems",
+    "comp-instrumentation_text": "Commissioning and tuning of sensors, actuators, control systems, and regulation loops for industrial processes.",
+    "btn_comp_elec": "Electricity",
+    "btn_comp_instru": "Instrumentation",
+    "comp-electricite_title": "Electricity",
+    "comp-electricite_heading": "Electricity",
+    "comp-electricite_text": "Electrical schematic reading, wiring, troubleshooting, and maintenance of industrial electrical installations."
   },
   "pt": {
     "title": "Ao infinito e além",
@@ -5583,7 +6522,7 @@ const catalogueImages = {
     "element_N": "Nômade",
     "element_O": "Aberto",
     "element_F": "Confiável",
-    "element_Ne": "Negativo",
+    "element_Ne": "Neutro",
     "element_Na": "Natural",
     "element_Mg": "Magia",
     "element_Al": "Alinhamento",
@@ -5609,7 +6548,15 @@ const catalogueImages = {
     "element_As": "Asperger (O autista)",
     "element_Se": "Seelex",
     "element_Br": "Bravo",
-    "element_Kr": "Kryptonita"
+    "element_Kr": "Kryptonita",
+    "comp-instrumentation_title": "Instrumentação industrial",
+    "comp-instrumentation_heading": "Comissionamento e ajuste de sensores, atuadores e sistemas de controle",
+    "comp-instrumentation_text": "Comissionamento e ajuste de sensores, atuadores, sistemas de controle e regulação para processos industriais.",
+    "btn_comp_elec": "Eletricidade",
+    "btn_comp_instru": "Instrumentação",
+    "comp-electricite_title": "Eletricidade",
+    "comp-electricite_heading": "Eletricidade",
+    "comp-electricite_text": "Leitura de esquemas elétricos, cabeamento, diagnóstico de falhas e manutenção de instalações elétricas industriais."
   },
   "de": {
     "title": "Bis zur Unendlichkeit und noch viel weiter",
@@ -5769,7 +6716,7 @@ const catalogueImages = {
     "element_N": "Nomade",
     "element_O": "Offen",
     "element_F": "Zuverlässig",
-    "element_Ne": "Negativ",
+    "element_Ne": "Neutral",
     "element_Na": "Natürlich",
     "element_Mg": "Magie",
     "element_Al": "Ausrichtung",
@@ -5795,7 +6742,15 @@ const catalogueImages = {
     "element_As": "Asperger (Der Autist)",
     "element_Se": "Seelex",
     "element_Br": "Mutig",
-    "element_Kr": "Kryptonit"
+    "element_Kr": "Kryptonit",
+    "comp-instrumentation_title": "Industrielle Instrumentierung",
+    "comp-instrumentation_heading": "Inbetriebnahme und Einstellung von Sensoren, Aktoren und Steuerungssystemen",
+    "comp-instrumentation_text": "Inbetriebnahme und Einstellung von Sensoren, Aktoren, Steuerungssystemen und Regelkreisen für industrielle Prozesse.",
+    "btn_comp_elec": "Elektrotechnik",
+    "btn_comp_instru": "Instrumentierung",
+    "comp-electricite_title": "Elektrotechnik",
+    "comp-electricite_heading": "Elektrotechnik",
+    "comp-electricite_text": "Lesen von Schaltplänen, Verkabelung, Störungsbehebung und Wartung industrieller elektrischer Anlagen."
   },
   "es": {
     "title": "Hasta el infinito y más allá",
@@ -5955,7 +6910,7 @@ const catalogueImages = {
     "element_N": "Nómada",
     "element_O": "Abierto",
     "element_F": "Fiable",
-    "element_Ne": "Negativo",
+    "element_Ne": "Neutro",
     "element_Na": "Natural",
     "element_Mg": "Magia",
     "element_Al": "Alineación",
@@ -5981,7 +6936,15 @@ const catalogueImages = {
     "element_As": "Asperger (El autista)",
     "element_Se": "Seelex",
     "element_Br": "Valiente",
-    "element_Kr": "Kryptonita"
+    "element_Kr": "Kryptonita",
+    "comp-instrumentation_title": "Instrumentación industrial",
+    "comp-instrumentation_heading": "Puesta en marcha y ajuste de sensores, actuadores y sistemas de control",
+    "comp-instrumentation_text": "Puesta en marcha y ajuste de sensores, actuadores, sistemas de control y regulación para procesos industriales.",
+    "btn_comp_elec": "Electricidad",
+    "btn_comp_instru": "Instrumentación",
+    "comp-electricite_title": "Electricidad",
+    "comp-electricite_heading": "Electricidad",
+    "comp-electricite_text": "Lectura de esquemas eléctricos, cableado, resolución de averías y mantenimiento de instalaciones eléctricas industriales."
   },
   "nl": {
     "title": "Naar het oneindige en daarbuiten",
@@ -6141,7 +7104,7 @@ const catalogueImages = {
     "element_N": "Nomade",
     "element_O": "Open",
     "element_F": "Betrouwbaar",
-    "element_Ne": "Negatief",
+    "element_Ne": "Neutraal",
     "element_Na": "Natuurlijk",
     "element_Mg": "Magie",
     "element_Al": "Uitlijning",
@@ -6167,7 +7130,15 @@ const catalogueImages = {
     "element_As": "Asperger (De autist)",
     "element_Se": "Seelex",
     "element_Br": "Dapper",
-    "element_Kr": "Kryptoniet"
+    "element_Kr": "Kryptoniet",
+    "comp-instrumentation_title": "Industriële instrumentatie",
+    "comp-instrumentation_heading": "Inbedrijfstelling en afstelling van sensoren, actuatoren en besturingssystemen",
+    "comp-instrumentation_text": "Inbedrijfstelling en afstelling van sensoren, actuatoren, besturingssystemen en regelingen voor industriële processen.",
+    "btn_comp_elec": "Elektriciteit",
+    "btn_comp_instru": "Instrumentatie",
+    "comp-electricite_title": "Elektriciteit",
+    "comp-electricite_heading": "Elektriciteit",
+    "comp-electricite_text": "Lezen van elektrische schema's, bekabeling, storingsopsporing en onderhoud van industriële elektrische installaties."
   }
 }
 
@@ -6770,6 +7741,77 @@ if __name__ == "__main__":
     main()
 
 
+===== patch_langue.json =====
+{
+  "fr": {
+    "element_Ne": "Neutre",
+    "btn_comp_elec": "Electricité",
+    "btn_comp_instru": "Instrumentation",
+    "comp-electricite_title": "Electricité",
+    "comp-electricite_heading": "Electricité",
+    "comp-electricite_text": "Lecture schéma électrique, câblage, dépannage et maintenance des installations électriques industrielles.",
+    "comp-instrumentation_title": "Instrumentation industrielle",
+    "comp-instrumentation_heading": "Mise en service et réglages de capteurs, actionneurs et systèmes de contrôle",
+    "comp-instrumentation_text": "Mise en service et réglages de capteurs, actionneurs, systèmes de contrôle et régulation pour les procédés industriels."
+  },
+  "en": {
+    "element_Ne": "Neutral",
+    "btn_comp_elec": "Electricity",
+    "btn_comp_instru": "Instrumentation",
+    "comp-electricite_title": "Electricity",
+    "comp-electricite_heading": "Electricity",
+    "comp-electricite_text": "Electrical schematic reading, wiring, troubleshooting, and maintenance of industrial electrical installations.",
+    "comp-instrumentation_title": "Industrial Instrumentation",
+    "comp-instrumentation_heading": "Commissioning and tuning of sensors, actuators, and control systems",
+    "comp-instrumentation_text": "Commissioning and tuning of sensors, actuators, control systems, and regulation loops for industrial processes."
+  },
+  "pt": {
+    "element_Ne": "Neutro",
+    "btn_comp_elec": "Eletricidade",
+    "btn_comp_instru": "Instrumentação",
+    "comp-electricite_title": "Eletricidade",
+    "comp-electricite_heading": "Eletricidade",
+    "comp-electricite_text": "Leitura de esquemas elétricos, cabeamento, diagnóstico de falhas e manutenção de instalações elétricas industriais.",
+    "comp-instrumentation_title": "Instrumentação industrial",
+    "comp-instrumentation_heading": "Comissionamento e ajuste de sensores, atuadores e sistemas de controle",
+    "comp-instrumentation_text": "Comissionamento e ajuste de sensores, atuadores, sistemas de controle e regulação para processos industriais."
+  },
+  "de": {
+    "element_Ne": "Neutral",
+    "btn_comp_elec": "Elektrotechnik",
+    "btn_comp_instru": "Instrumentierung",
+    "comp-electricite_title": "Elektrotechnik",
+    "comp-electricite_heading": "Elektrotechnik",
+    "comp-electricite_text": "Lesen von Schaltplänen, Verkabelung, Störungsbehebung und Wartung industrieller elektrischer Anlagen.",
+    "comp-instrumentation_title": "Industrielle Instrumentierung",
+    "comp-instrumentation_heading": "Inbetriebnahme und Einstellung von Sensoren, Aktoren und Steuerungssystemen",
+    "comp-instrumentation_text": "Inbetriebnahme und Einstellung von Sensoren, Aktoren, Steuerungssystemen und Regelkreisen für industrielle Prozesse."
+  },
+  "es": {
+    "element_Ne": "Neutro",
+    "btn_comp_elec": "Electricidad",
+    "btn_comp_instru": "Instrumentación",
+    "comp-electricite_title": "Electricidad",
+    "comp-electricite_heading": "Electricidad",
+    "comp-electricite_text": "Lectura de esquemas eléctricos, cableado, resolución de averías y mantenimiento de instalaciones eléctricas industriales.",
+    "comp-instrumentation_title": "Instrumentación industrial",
+    "comp-instrumentation_heading": "Puesta en marcha y ajuste de sensores, actuadores y sistemas de control",
+    "comp-instrumentation_text": "Puesta en marcha y ajuste de sensores, actuadores, sistemas de control y regulación para procesos industriales."
+  },
+  "nl": {
+    "element_Ne": "Neutraal",
+    "btn_comp_elec": "Elektriciteit",
+    "btn_comp_instru": "Instrumentatie",
+    "comp-electricite_title": "Elektriciteit",
+    "comp-electricite_heading": "Elektriciteit",
+    "comp-electricite_text": "Lezen van elektrische schema's, bekabeling, storingsopsporing en onderhoud van industriële elektrische installaties.",
+    "comp-instrumentation_title": "Industriële instrumentatie",
+    "comp-instrumentation_heading": "Inbedrijfstelling en afstelling van sensoren, actuatoren en besturingssystemen",
+    "comp-instrumentation_text": "Inbedrijfstelling en afstelling van sensoren, actuatoren, besturingssystemen en regelingen voor industriële processen."
+  }
+}
+
+
 ===== projets\proj-energie-biomasse.html =====
 <!DOCTYPE html>
 <html lang="fr"><head>
@@ -6840,8 +7882,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -6889,6 +7932,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -6964,7 +8013,9 @@ if __name__ == "__main__":
                 <a href="../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -6982,7 +8033,6 @@ if __name__ == "__main__":
                 <a href="../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -7010,6 +8060,12 @@ if __name__ == "__main__":
             <img src="../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -7115,8 +8171,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -7164,6 +8221,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -7239,7 +8302,9 @@ if __name__ == "__main__":
                 <a href="../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -7257,7 +8322,6 @@ if __name__ == "__main__":
                 <a href="../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -7285,6 +8349,12 @@ if __name__ == "__main__":
             <img src="../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -7390,8 +8460,9 @@ if __name__ == "__main__":
                     </svg>
                     <span>+33 6 16 13 17 71</span>
                 </a>
-                    </div>
-    </div>
+            </div>
+        </div>
+        </div>
     <!-- En-tête Vidéo principal -->
     <header class="periodic-header">
         <video autoplay loop muted playsinline class="bg-video">
@@ -7439,6 +8510,12 @@ if __name__ == "__main__":
     <div id="element-tooltip" class="element-tooltip" role="tooltip" aria-hidden="true">
         <span class="element-tooltip-name"></span>
     </div>
+
+
+
+
+
+
 
 
 
@@ -7514,7 +8591,9 @@ if __name__ == "__main__":
                 <a href="../competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="../competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="../competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="../competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="../competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">
@@ -7532,7 +8611,6 @@ if __name__ == "__main__":
                 <a href="../projets/proj-energie-biomasse.html" class="btn-discipline" data-translate="btn_proj_energie_biomasse">Énergie et biomasse</a>
                 <a href="../projets/proj-industrie-metallurgie.html" class="btn-discipline" data-translate="btn_proj_industrie_metallurgie">Industrie et métallurgie</a>
             </div>
-        </div>
         </div>
     </nav>
     <!-- Sélecteur musical & Lecteur audio intégré -->
@@ -7560,6 +8638,12 @@ if __name__ == "__main__":
             <img src="../logo-passerelle.png" alt="Passerelle Portage" class="logo-passerelle">
         </a>
     </div>
+
+
+
+
+
+
 
 
 
@@ -7813,6 +8897,13 @@ Sitemap: https://glsvp.github.io/GLSVP/sitemap_glsvp.xml
   </url>
   <url>
     <loc>https://glsvp.github.io/GLSVP/competences/comp-automatisme.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://glsvp.github.io/GLSVP/competences/comp-electricite.html</loc>
+    <priority>0.8</priority>
+  </url><url>
+    <loc>https://glsvp.github.io/GLSVP/competences/comp-instrumentation.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
@@ -9012,7 +10103,9 @@ def build_nav(base: str) -> str:
                 <a href="{base}competences/comp-automatisme.html" class="btn-discipline" data-translate="btn_comp_automatisme">Automatisme</a>
                 <a href="{base}competences/comp-process.html" class="btn-discipline" data-translate="btn_comp_process">Process industriel</a>
                 <a href="{base}competences/comp-qhse.html" class="btn-discipline" data-translate="btn_comp_qhse">QHSE</a>
-            </div>
+                <a href="{base}competences/comp-electricite.html" class="btn-discipline" data-translate="btn_comp_elec">Electricité</a>
+                <a href="{base}competences/comp-instrumentation.html" class="btn-discipline" data-translate="btn_comp_instru">Instrumentation</a>
+              </div>
         </div>
 
         <div class="nav-dropdown">

@@ -297,14 +297,102 @@ def sync_file(html_path: Path, fr_texts: dict[str, str]) -> None:
     html_path.write_text(content, encoding="utf-8")
     print(f"OK : {html_path.relative_to(ROOT)}")
 
-def main() -> None:
-    fr_texts = load_french_translations()
-    html_files = sorted(
-        path for path in ROOT.rglob("*.html") if path.name not in EXCLUDED_FILES
+SITE_URL = "https://glsvp.github.io/GLSVP"
+
+
+def inject_hreflang(content: str, rel_posix: str) -> str:
+    page_path = "" if rel_posix == "index.html" else rel_posix
+    fr_url = f"{SITE_URL}/{page_path}"
+    en_url = f"{SITE_URL}/en/{page_path}"
+    hreflang_block = (
+        f'    <link rel="alternate" hreflang="fr" href="{fr_url}">\n'
+        f'    <link rel="alternate" hreflang="en" href="{en_url}">\n'
+        f'    <link rel="alternate" hreflang="x-default" href="{fr_url}">\n'
     )
+    content = re.sub(r'\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n?', "\n", content)
+    return content.replace("</head>", f"{hreflang_block}</head>", 1)
+
+
+def sync_english_file(fr_html_path: Path, en_texts: dict[str, str]) -> None:
+    rel_path = fr_html_path.relative_to(ROOT)
+    rel_posix = rel_path.as_posix()
+    en_html_path = ROOT / "en" / rel_path
+    en_html_path.parent.mkdir(parents=True, exist_ok=True)
+
+    depth_en = len(rel_path.parts)
+    base_en = "../" * depth_en
+    page_path = "" if rel_posix == "index.html" else rel_posix
+    en_url = f"{SITE_URL}/en/{page_path}"
+
+    content = fr_html_path.read_text(encoding="utf-8")
+    content = re.sub(r'<html lang="[^"]+">', '<html lang="en">', content, count=1)
+    content = re.sub(r'(<link rel="canonical" href=")[^"]+(")', rf"\1{en_url}\2", content, count=1)
+    content = re.sub(r'(<meta property="og:url" content=")[^"]+(")', rf"\1{en_url}\2", content, count=1)
+
+    # Décalage d'un niveau des chemins relatifs locaux
+    content = re.sub(
+        r'((?:href|src)=")((?:\.\./)*(?:style\.css|home\.jpg|images\.js|main\.js|editor\.js|questions\.js))',
+        r"\1../\2",
+        content,
+    )
+    content = content.replace("images_webp/", "../images_webp/")
+
+    # Traduction des textes et régénération des 4 blocs communs avec base_en
+    content = apply_french_json(content, en_texts)
+    content = re.sub(
+        r'\s*<div class="top-floating-nav">.*?(?=\s*<!--\s*En-tête|\s*<header class="periodic-header">)',
+        "\n" + build_top_nav(base_en),
+        content,
+        count=1,
+        flags=re.DOTALL,
+    )
+    content = re.sub(
+        r'\s*(?:<!--\s*En-tête Vidéo principal\s*-->\s*)?<header class="periodic-header">.*?(?=\s*<!--\s*Premier Main|\s*<main>)',
+        "\n    <!-- En-tête Vidéo principal -->\n" + build_header(base_en),
+        content,
+        count=1,
+        flags=re.DOTALL,
+    )
+    content = re.sub(
+        r'\s*<nav class="discipline-link"[^>]*>.*?</nav>',
+        "\n" + build_nav(base_en),
+        content,
+        count=1,
+        flags=re.DOTALL,
+    )
+    content = re.sub(
+        r'\s*(?:<!--\s*Sélecteur musical[^>]*-->\s*)?<div class="choix-musique">.*?(?=\s*<!--\s*(?:Pied de page|CHARGEMENT DES LOGIQUES))',
+        "\n" + build_audio_bar(base_en),
+        content,
+        count=1,
+        flags=re.DOTALL,
+    )
+
+    # Forcer la langue anglaise par défaut à l'ouverture d'une page /en/
+    init_en_script = "    <script>if (!localStorage.getItem('userLanguage')) localStorage.setItem('userLanguage', 'en');</script>\n"
+    content = content.replace('<script src="../', f'{init_en_script}    <script src="../', 1)
+
+    en_html_path.write_text(content, encoding="utf-8")
+    print(f"OK [EN] : {en_html_path.relative_to(ROOT)}")
+
+
+def main() -> None:
+    data = json.loads((ROOT / "langue.json").read_text(encoding="utf-8"))
+    fr_texts = data.get("fr", {})
+    en_texts = data.get("en", {})
+
+    html_files = sorted(
+        path for path in ROOT.rglob("*.html")
+        if path.name not in EXCLUDED_FILES and "en" not in path.relative_to(ROOT).parts
+    )
+
     for html_path in html_files:
         sync_file(html_path, fr_texts)
-    print(f"\nTerminé : {len(html_files)} pages synchronisées.")
+        rel_posix = html_path.relative_to(ROOT).as_posix()
+        html_path.write_text(inject_hreflang(html_path.read_text(encoding="utf-8"), rel_posix), encoding="utf-8")
+        sync_english_file(html_path, en_texts)
+
+    print(f"\nTerminé : {len(html_files)} pages FR et {len(html_files)} pages EN synchronisées.")
 
 
 if __name__ == "__main__":

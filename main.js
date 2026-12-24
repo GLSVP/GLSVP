@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const pageDirectories = ['experiences', 'competences', 'formations', 'projets'];
+    const pageDirectories = ['en','experiences', 'competences', 'formations', 'projets'];
     const pathSegments = window.location.pathname.split('/').filter(Boolean);
     const rootDirectoryIndex = pathSegments.findIndex(segment => pageDirectories.includes(segment));
     const directoryDepth = rootDirectoryIndex === -1
