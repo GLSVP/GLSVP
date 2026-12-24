@@ -379,7 +379,7 @@ from datetime import date
 
 def generate_sitemap(html_files: list[Path]) -> None:
     today = date.today().isoformat()
-    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://sitemaps.org">']
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',  '<urlset xmlns="http://sitemaps.org' + '/schemas/sitemap/0.9">']
 
     for prefix, is_en in [("", False), ("/en", True)]:
         for html_path in html_files:
