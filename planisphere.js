@@ -117,9 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { year: 2023, place: 'nevers', weight: 0.9, info: '11/2023 : Retour en France — Mission à Nevers (SEELEX).' },
         { year: 2023, place: 'paca', weight: 0.8, info: '11/2023–04/2024 : Retour en région PACA.' },
         { year: 2024, place: 'alsace', weight: 1.0, info: '04/2024–11/2024 : Mission industrielle en Alsace (SEELEX).' },
-        { year: 2024, place: 'paca', weight: 1.3, info: '11/2024–2026 : Retour en PACA (Salon-de-Provence, proche ITER et CEA Cadarache).' }
         { year: 2026, place: 'paca', weight: 1.3, info: '11/2024–2026 : Retour en PACA (Salon-de-Provence, proche ITER et CEA Cadarache).' }
-
     ];
 
     const NS = svg.namespaceURI;
