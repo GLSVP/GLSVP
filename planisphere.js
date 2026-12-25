@@ -131,9 +131,10 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     const NS = svg.namespaceURI;
-    const DEPLOY_DURATION = 22000; // 22 secondes de déploiement
-    const PAUSE_END = 4000;        // 4 secondes de pause finale
+    const DEPLOY_DURATION = 44000; // 44 secondes de déploiement
+    const PAUSE_END = 2000;        // 2 secondes de pause finale (passe à 8000 si tu veux aussi la doubler)
     const FADE_DURATION = 800;     // 0,8 seconde de fondu avant boucle
+
 
     // Calcul des poids cumulés
     const totalWeight = steps.reduce((sum, s) => sum + s.weight, 0);
