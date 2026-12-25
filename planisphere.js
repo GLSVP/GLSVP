@@ -80,11 +80,10 @@ document.addEventListener('DOMContentLoaded', () => {
         { year: 2016, place: 'ghana', weight: 1.0, info: '09/2016–12/2016 : Mission de 4 mois au Ghana avec Vyncke.' },
         { year: 2016, place: 'portugal', weight: 0.5, transit: true, info: '12/2016 : Escale au Portugal (1er départ depuis le Ghana).' },
         { year: 2016, place: 'goiania', weight: 0.8, info: '12/2016 : Séjour au Brésil (Goiânia).' },
-        { year: 2016, place: 'ghana', weight: 0.4, transit: true, info: '12/2016 : Retour au Ghana.' },
-        { year: 2016, place: 'kortrijk', weight: 0.5, info: '12/2016 : 2e départ du Ghana vers la Belgique (Kortrijk).' },
+        { year: 2016, from: 'ghana', place: 'kortrijk', weight: 0.5, info: '12/2016 : 2e départ du Ghana vers la Belgique (Kortrijk).' },
         { year: 2016, place: 'paysbas', weight: 0.6, info: '12/2016–01/2017 : Déplacement aux Pays-Bas.' },
         { year: 2017, place: 'kortrijk', weight: 0.4, transit: true, info: '01/2017 : Retour en Belgique (Kortrijk).' },
-        
+
         { year: 2017, place: 'goiania', weight: 0.8, info: '01/2017 : Séjour au Brésil (Goiânia, 1 sem.) avant départ au Congo.' },
         { year: 2017, place: 'congo', weight: 0.9, info: '01/2017–03/2017 : 1re partie de mission au Congo (Vyncke).' },
         { year: 2017, place: 'kortrijk', weight: 0.4, transit: true, info: '03/2017 : Retour intermédiaire à Kortrijk (Belgique).' },
@@ -147,17 +146,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const routeElements = [];
     const nodeElements = new Map();
+    const escales = new Set(['istanbul', 'doha', 'panama', 'stdomingue', 'suisse', 'portugal']);
 
-     // Création des tracés courbes
+
+        // Création des tracés courbes avec logique de couleur cohérente
     for (let i = 1; i < steps.length; i++) {
-        const prev = places[steps[i - 1].place];
-        const curr = places[steps[i].place];
+        const fromPlace = steps[i].from || steps[i - 1].place;
+        const toPlace = steps[i].place;
+        if (fromPlace === toPlace) continue;
+
+        const prev = places[fromPlace];
+        const curr = places[toPlace];
         const mx = (prev.x + curr.x) / 2;
         const my = (prev.y + curr.y) / 2 - Math.hypot(curr.x - prev.x, curr.y - prev.y) * 0.16;
 
+        // Bleu clair pointillé uniquement si le tronçon touche une escale de transit
+        const isEscaleLeg = escales.has(fromPlace) || escales.has(toPlace);
+
         const path = document.createElementNS(NS, 'path');
-        path.setAttribute('d', `M ${prev.x} ${prev.y} Q ${mx} ${my} ${curr.x} ${curr.y}`);
-        path.setAttribute('class', `map-route${steps[i].transit ? ' is-transit' : ''}`);
+        path.setAttribute('d', 'M ' + prev.x + ' ' + prev.y + ' Q ' + mx + ' ' + my + ' ' + curr.x + ' ' + curr.y);
+        path.setAttribute('class', isEscaleLeg ? 'map-route is-transit' : 'map-route');
         svg.appendChild(path);
 
         const length = path.getTotalLength();
@@ -165,6 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
         path.style.strokeDashoffset = length;
         routeElements.push({ path, length, stepIndex: i });
     }
+
 
     // Création des points et libellés uniques
     Object.entries(places).forEach(([key, p]) => {
