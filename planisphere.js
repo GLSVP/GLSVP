@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const path = document.createElementNS(NS, 'path');
         path.setAttribute('d', 'M ' + prev.x + ' ' + prev.y + ' Q ' + mx + ' ' + my + ' ' + curr.x + ' ' + curr.y);
-        path.setAttribute('class', isEscaleLeg ? 'map-route is-transit' : 'map-route');
+        path.setAttribute('class', 'map-route');
         svg.appendChild(path);
 
         const length = path.getTotalLength();
