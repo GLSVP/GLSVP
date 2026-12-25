@@ -15,6 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ugine:       { x: 494, y: 188, name: 'Ugine (Savoie)', dx: 8, dy: 2, anchor: 'start' },
         kortrijk:    { x: 486, y: 170, name: 'Belgique (Kortrijk)', dx: 6, dy: -8, anchor: 'start' },
         werlte:      { x: 500, y: 164, name: 'Allemagne (Werlte)', dx: 8, dy: -4, anchor: 'start' },
+        portugal:    { x: 456, y: 206, name: 'Portugal (Transit)', dx: -8, dy: 4, anchor: 'end' },
+        paysbas:     { x: 490, y: 163, name: 'Pays-Bas', dx: 8, dy: -6, anchor: 'start' },
         goiania:     { x: 348, y: 382, name: 'Brésil (Goiânia)', dx: -8, dy: 4, anchor: 'end' },
         curitiba:    { x: 345, y: 414, name: 'Curitiba', dx: -8, dy: 6, anchor: 'end' },
         livorno:     { x: 505, y: 196, name: 'Italie (Livorno)', dx: 8, dy: 6, anchor: 'start' },
@@ -76,10 +78,19 @@ document.addEventListener('DOMContentLoaded', () => {
         { year: 2016, place: 'kortrijk', weight: 0.4, transit: true, info: '07/2016 : Retour Belgique.' },
 
         { year: 2016, place: 'ghana', weight: 1.0, info: '09/2016–12/2016 : Mission de 4 mois au Ghana avec Vyncke.' },
-        { year: 2016, place: 'kortrijk', weight: 0.4, transit: true, info: '12/2016 : Retour Belgique.' },
-
-        { year: 2017, place: 'goiania', weight: 0.8, info: '01/2017 : 4e séjour au Brésil (Goiânia, 1 sem.) avant départ au Congo.' },
-        { year: 2017, place: 'congo', weight: 1.0, info: '01/2017–04/2017 : Mission de 4 mois au Congo.' },
+        { year: 2016, place: 'portugal', weight: 0.5, transit: true, info: '12/2016 : Escale au Portugal (1er départ depuis le Ghana).' },
+        { year: 2016, place: 'goiania', weight: 0.8, info: '12/2016 : Séjour au Brésil (Goiânia).' },
+        { year: 2016, place: 'ghana', weight: 0.4, transit: true, info: '12/2016 : Retour au Ghana.' },
+        { year: 2016, place: 'kortrijk', weight: 0.5, info: '12/2016 : 2e départ du Ghana vers la Belgique (Kortrijk).' },
+        { year: 2016, place: 'paysbas', weight: 0.6, info: '12/2016–01/2017 : Déplacement aux Pays-Bas.' },
+        { year: 2017, place: 'kortrijk', weight: 0.4, transit: true, info: '01/2017 : Retour en Belgique (Kortrijk).' },
+        
+        { year: 2017, place: 'goiania', weight: 0.8, info: '01/2017 : Séjour au Brésil (Goiânia, 1 sem.) avant départ au Congo.' },
+        { year: 2017, place: 'congo', weight: 0.9, info: '01/2017–03/2017 : 1re partie de mission au Congo (Vyncke).' },
+        { year: 2017, place: 'kortrijk', weight: 0.4, transit: true, info: '03/2017 : Retour intermédiaire à Kortrijk (Belgique).' },
+        { year: 2017, place: 'bretagne', weight: 0.6, info: '03/2017 : Séjour de 2 semaines en Bretagne.' },
+        { year: 2017, place: 'kortrijk', weight: 0.4, transit: true, info: '03/2017 : Retour à Kortrijk avant la 2e partie au Congo.' },
+        { year: 2017, place: 'congo', weight: 0.8, info: '03/2017–04/2017 : 2e partie de mission au Congo (3 semaines).' },
         { year: 2017, place: 'istanbul', weight: 0.5, transit: true, info: '04/2017 : Escale retour à Istanbul.' },
         { year: 2017, place: 'kortrijk', weight: 0.4, transit: true, info: '04/2017 : Retour Belgique.' },
 
